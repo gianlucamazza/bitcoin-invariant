@@ -14,7 +14,7 @@ The project actively tries to falsify its own hypotheses. A rigorous negative re
 
 ## Status
 
-Early research (milestones M0–M4). See [`STATUS.md`](STATUS.md) for verified results and open
+Cycle 1 complete (M0–M4). See [`STATUS.md`](STATUS.md) for verified results and open
 questions, [`ROADMAP.md`](ROADMAP.md) for milestones, and
 [`research/prior-art/novelty-assessment.md`](research/prior-art/novelty-assessment.md) for an
 honest account of what is and is not new.

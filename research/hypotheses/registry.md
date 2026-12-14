@@ -8,9 +8,9 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 
 | Id | Short name | Verdict | Evidence |
 |---|---|---|---|
-| H1 | Existing Script sufficiency | Open | — |
-| H2 | Covenant sufficiency | Open | — |
-| H3 | Minimal primitive | Open | — |
+| H1 | Existing Script sufficiency | Falsified (analytical; re-examine in M5) | `research/expressibility/cycle1-script-and-covenants.md` |
+| H2 | Covenant sufficiency | Open (expected: CCV + arithmetic suffices) | same file; M6 |
+| H3 | Minimal primitive | Open (no novelty gap found so far) | `research/prior-art/novelty-assessment.md` |
 | H4 | Local conservation | Supported | T1 (formal proof); EXP-001, EXP-004, EXP-007 (0 disagreements / 0 violations) |
 | H5 | Linear validation | Supported (fungible) | EXP-010 slopes 0.902 (n), 0.921 (s); graded max-flow slope 2.6 recorded separately (T3) |
 | H6 | Fragmentation independence | (a) Supported; (b) Falsified for real-time windows | C1, EXP-002; T4–T6, EXP-005 v2, CE-1..CE-3 |
