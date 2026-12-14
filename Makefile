@@ -1,7 +1,7 @@
 # All targets run inside the uv-managed environment pinned by uv.lock.
 UV ?= uv
 PY := $(UV) run --python 3.11
-LINT_PATHS := src tests
+LINT_PATHS := src tests formal
 
 .PHONY: setup fmt lint typecheck test exhaustive experiments verify check clean
 
