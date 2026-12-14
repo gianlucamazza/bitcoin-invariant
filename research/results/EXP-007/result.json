@@ -1,0 +1,57 @@
+{
+  "counterexamples": [],
+  "expected": {
+    "disagreements": 0
+  },
+  "hypotheses": [
+    "H4"
+  ],
+  "id": "EXP-007",
+  "observed": {
+    "disagreements": 0,
+    "per_mutation": {
+      "create-money": {
+        "generated": 17990,
+        "global_rejects": 17990,
+        "local_rejects": 17990
+      },
+      "drop-resources": {
+        "generated": 17989,
+        "global_rejects": 9500,
+        "local_rejects": 9500
+      },
+      "duplicate-input": {
+        "generated": 17992,
+        "global_rejects": 17992,
+        "local_rejects": 17992
+      },
+      "inflate-output": {
+        "generated": 17991,
+        "global_rejects": 17991,
+        "local_rejects": 17991
+      },
+      "missing-input": {
+        "generated": 17990,
+        "global_rejects": 17990,
+        "local_rejects": 17990
+      },
+      "missing-signature": {
+        "generated": 17995,
+        "global_rejects": 17995,
+        "local_rejects": 17995
+      },
+      "unauthorized-issuance": {
+        "generated": 17989,
+        "global_rejects": 17989,
+        "local_rejects": 17989
+      }
+    }
+  },
+  "parameters": {
+    "seeds": "50000..52999",
+    "steps": 6
+  },
+  "question": "Do local checks catch every global violation class?",
+  "verdict": "H4 supported (empirical)",
+  "version": 1
+}

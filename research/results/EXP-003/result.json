@@ -1,0 +1,44 @@
+{
+  "counterexamples": [],
+  "expected": {
+    "amplifications": 0,
+    "disagreements": 0
+  },
+  "hypotheses": [
+    "H7"
+  ],
+  "id": "EXP-003",
+  "observed": {
+    "amplifications": 0,
+    "delegation_accepted": 16144,
+    "delegation_proposals": 60000,
+    "exhaustive": {
+      "bool2": {
+        "accepted": 2467,
+        "disagreements": 0,
+        "pairs": 6561
+      },
+      "chain2xchain3": {
+        "accepted": 1560,
+        "disagreements": 0,
+        "pairs": 4096
+      },
+      "chain3": {
+        "accepted": 331,
+        "disagreements": 0,
+        "pairs": 729
+      }
+    }
+  },
+  "parameters": {
+    "delegation_seeds": "20000..21999",
+    "posets": [
+      "bool2",
+      "chain2xchain3",
+      "chain3"
+    ]
+  },
+  "question": "Is attenuation checked exactly; can delegation amplify?",
+  "verdict": "H7 supported (bounded + empirical; formal: Theorem T2)",
+  "version": 1
+}

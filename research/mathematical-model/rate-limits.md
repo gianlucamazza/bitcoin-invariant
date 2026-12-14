@@ -103,9 +103,13 @@ total can be withdrawn **within one block**: an operator idle for `n` epochs may
 at once by stepping claimed epochs `E_0, E_0+1, …`. *Status: formal proof (bound) + constructive
 attack (tightness), reproduced in EXP-005.*
 
-**Corollary C6b (token-bucket capacity is ineffective).** For a token bucket with rate `r` and
-capacity `B`, an adversary who claims densely spaced times obtains total `≈ r·(τ − t_0)`
-regardless of `B`, all within one block. *Status: proof sketch; EXP-005 measures it.*
+**Corollary C6b (token-bucket capacity does not bound bursts).** For a token bucket with rate
+`r`, capacity `B ≥ r` and initial balance `b_0`, an adversary who claims every time unit
+`t_0+1, …, τ` in sequence withdraws `b_0 + r·(τ − t_0)` in total, all within one block; the
+capacity `B` bounds only each individual refill, not the burst. *Status: proof sketch;
+EXP-005 v2 reproduces `B + r·(τ − t_0 − 1)` for `b_0 = B` with withdrawals starting at
+`t_0+1`.* (Erratum 2026-12-14: the first wording, "`≈ r·(τ − t_0)` regardless of `B`", omitted
+the initial balance; see `research/negative-results/EXP-005-v1.md`.)
 
 Consequently, the charter's "0.1 BTC per period" **cannot** mean "at most 0.1 BTC in any real
 period" in a coordinator-free, oracle-free Bitcoin construction. The enforceable semantics is a

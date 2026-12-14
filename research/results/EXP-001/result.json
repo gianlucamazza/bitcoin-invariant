@@ -1,0 +1,26 @@
+{
+  "counterexamples": [],
+  "expected": {
+    "disagreements": 0,
+    "t1_violations": 0
+  },
+  "hypotheses": [
+    "H4"
+  ],
+  "id": "EXP-001",
+  "observed": {
+    "mutants": 100000,
+    "mutants_rejected": 94986,
+    "t1_violations": 0,
+    "transactions_applied": 100000,
+    "validator_oracle_disagreements": 0
+  },
+  "parameters": {
+    "histories": 10000,
+    "length": 10,
+    "seeds": "0..9999"
+  },
+  "question": "Does per-tx balance imply global conservation?",
+  "verdict": "H4 supported (empirical)",
+  "version": 1
+}

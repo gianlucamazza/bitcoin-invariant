@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from ..errors import AttenuationViolation
 from ..model.amounts import check_amount, checked_add
@@ -56,7 +57,7 @@ def product(p1: Poset, p2: Poset) -> Poset:
     return Poset(elems, leq)
 
 
-def _totals(vectors: Iterable[Mapping[Q, int]]) -> dict[Q, int]:
+def _totals(vectors: Iterable[Mapping[Any, int]]) -> dict[Q, int]:
     acc: dict[Q, int] = {}
     for v in vectors:
         for q, n in v.items():
@@ -146,8 +147,8 @@ def _chain_feasible(
 
 def validate_attenuation(
     poset: Poset,
-    inputs: Iterable[Mapping[Q, int]],
-    outputs: Iterable[Mapping[Q, int]],
+    inputs: Iterable[Mapping[Any, int]],
+    outputs: Iterable[Mapping[Any, int]],
     meter: Meter | None = None,
 ) -> None:
     """Raise :class:`AttenuationViolation` unless a downward flow exists (Theorem T2)."""

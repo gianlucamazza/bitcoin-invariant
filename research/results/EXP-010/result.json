@@ -1,0 +1,76 @@
+{
+  "hypotheses": [
+    "H5"
+  ],
+  "id": "EXP-010",
+  "notes": "Operation counts from validation.meter; slopes rounded to 3 decimals.",
+  "observed": {
+    "attenuation_chain_ops_by_k": {
+      "16": 16,
+      "2": 2,
+      "32": 32,
+      "4": 4,
+      "64": 64,
+      "8": 8
+    },
+    "attenuation_chain_slope": 1.0,
+    "attenuation_maxflow_ops_by_k": {
+      "16": 3776,
+      "2": 24,
+      "32": 25984,
+      "4": 112,
+      "64": 191232,
+      "8": 608
+    },
+    "attenuation_maxflow_slope": 2.6,
+    "fungible_ops_by_n": {
+      "1": 17,
+      "128": 1160,
+      "16": 152,
+      "2": 26,
+      "256": 2312,
+      "32": 296,
+      "4": 44,
+      "64": 584,
+      "8": 80
+    },
+    "fungible_ops_by_s": {
+      "1": 26,
+      "16": 296,
+      "2": 44,
+      "32": 584,
+      "4": 80,
+      "64": 1160,
+      "8": 152
+    },
+    "loglog_slope_n": 0.902,
+    "loglog_slope_s": 0.921
+  },
+  "parameters": {
+    "fixed_n": 8,
+    "fixed_s": 4,
+    "n_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "s_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "question": "How does validation cost scale?",
+  "verdict": "H5 supported",
+  "version": 1
+}

@@ -1,0 +1,22 @@
+{
+  "counterexamples": [],
+  "expected": {
+    "max_aggregate_deviation": 0
+  },
+  "hypotheses": [
+    "H6"
+  ],
+  "id": "EXP-002",
+  "observed": {
+    "max_aggregate_deviation": 0,
+    "max_live_utxos": 52
+  },
+  "parameters": {
+    "length": 50,
+    "sequences": 2000,
+    "supply": 1000000
+  },
+  "question": "Are aggregates invariant under split/merge?",
+  "verdict": "H6(a) supported (empirical; formal: Corollary C1)",
+  "version": 1
+}

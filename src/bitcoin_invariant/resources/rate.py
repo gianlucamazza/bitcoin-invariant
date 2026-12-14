@@ -85,3 +85,10 @@ def validate_naive(
             raise RateOverdraw("children must inherit the parent's limit")
         if o.remaining != avail - withdrawal:
             raise RateOverdraw("children must inherit the parent's remaining amount")
+
+
+def bucket_refill(tokens: int, last: int, t: int, rate: int, capacity: int) -> int:
+    """Token bucket refill at claimed time ``t`` >= ``last`` (integer rate per time unit)."""
+    if t < last:
+        raise NonMonotoneEpoch("claimed time went backwards")
+    return min(capacity, tokens + rate * (t - last))

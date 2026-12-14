@@ -1,0 +1,21 @@
+{
+  "counterexamples": [],
+  "expected": {
+    "substitutions_accepted": 0
+  },
+  "hypotheses": [
+    "H4"
+  ],
+  "id": "EXP-004",
+  "observed": {
+    "rejected": 2169,
+    "substitution_attempts": 2169
+  },
+  "parameters": {
+    "seeds": "30000..32999",
+    "warmup_txs": 8
+  },
+  "question": "Can units of one domain substitute for another?",
+  "verdict": "I8 supported (empirical; formal: V2 is coordinate-wise)",
+  "version": 1
+}

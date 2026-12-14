@@ -11,10 +11,10 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 | H1 | Existing Script sufficiency | Open | — |
 | H2 | Covenant sufficiency | Open | — |
 | H3 | Minimal primitive | Open | — |
-| H4 | Local conservation | Open | — |
-| H5 | Linear validation | Open | — |
-| H6 | Fragmentation independence | Open | — |
-| H7 | Capability attenuation | Open | — |
+| H4 | Local conservation | Supported | T1 (formal proof); EXP-001, EXP-004, EXP-007 (0 disagreements / 0 violations) |
+| H5 | Linear validation | Supported (fungible) | EXP-010 slopes 0.902 (n), 0.921 (s); graded max-flow slope 2.6 recorded separately (T3) |
+| H6 | Fragmentation independence | (a) Supported; (b) Falsified for real-time windows | C1, EXP-002; T4–T6, EXP-005 v2, CE-1..CE-3 |
+| H7 | Capability attenuation | Supported | T2 (formal proof); EXP-003 exhaustive + 2,000 delegation trees |
 | H8 | Native representation | Open | — |
 | H9 | Cryptographic compression | Open | — |
 | H10 | Practical utility | Open | — |
@@ -116,4 +116,6 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
   guarantee category at no greater cost.
 
 ## Amendments
-_None._
+- 2026-12-14: EXP-005 bumped to v2 because a *check* (not an acceptance criterion) was
+  mis-specified; H6 acceptance/falsification criteria are unchanged. See
+  `research/negative-results/EXP-005-v1.md`.
