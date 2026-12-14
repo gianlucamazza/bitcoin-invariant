@@ -130,5 +130,8 @@ period" in a coordinator-free, oracle-free Bitcoin construction. The enforceable
   rate budgets under RB; falsified for naive per-UTXO renewal** (T4 corollary).
 - New observation O-T6: real-time windows are not enforceable under monotone time; this is a
   property of Bitcoin's time model, not of any opcode, so **no new opcode can fix it** without an
-  upper time bound — which Bitcoin deliberately lacks (reorg-safety design principle; source to be
-  verified in `research/prior-art/bitcoin-script.md`).
+  upper time bound — which Bitcoin deliberately lacks. Nakamoto (BitcoinTalk, 2010-11-15) rejected
+  `OP_BLOCKNUMBER` because "in the event of a block chain reorg after a segmentation, transactions
+  need to be able to get into the chain in a later block" [nakamoto2010blocknumber]; the question
+  of expiring spend paths was revisited on bitcoin-dev in 2021 [tetrud2021maxheight] without a
+  deployed result. Any proposal to break T6 must therefore re-open that design decision.
