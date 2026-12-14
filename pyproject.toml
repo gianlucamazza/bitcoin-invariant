@@ -28,6 +28,7 @@ packages = ["src/bitcoin_invariant"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
+pythonpath = ["."]
 markers = ["exhaustive: bounded exhaustive enumeration (slower)"]
 
 [tool.ruff]
