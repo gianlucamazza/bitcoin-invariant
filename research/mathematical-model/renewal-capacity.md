@@ -60,7 +60,7 @@ enumeration of all split/merge/withdraw interleavings (≤ 3 transactions, total
 | Variant | Result | Minimal counterexample |
 |---|---|---|
 | exact arithmetic, reset-on-merge | **safe** (T7); 0 excess in 600 random runs, 11,689 withdrawals; no counterexample in exhaustive tiny search | — |
-| **ceil** rounding of refill | **unsafe** | one UTXO, `den=2`, `cap=2` (1 sat), `rate=1` (½ sat/block): withdraw 1 sat at h=0, 1 sat at h=1 → 2 sat > 1.5 sat bound (EXP-016 `ceil_witness`; Z3 SAT witness `den=2,R=1,C=8,w0=4,w1=1`). Random runs: max excess 1,052 scaled units |
+| **ceil** rounding of refill | **unsafe** | one UTXO, `den=2`, `cap=2` (1 sat), `rate=1` (½ sat/block): withdraw 1 sat at h=0, 1 sat at h=1 → 2 sat > 1.5 sat bound (EXP-016 `ceil_witness`; Z3 minimal SAT witness `den=2,R=1,C=2,w0=1,w1=1` (same scenario)). Random runs: max excess 1,052 scaled units |
 | floor rounding of refill | **safe** — floor-valid ⇒ exact-valid (Z3: floor allowance ≤ exact allowance, arity 1..3), so T7 applies; 0 excess observed | — (pre-registered as open; now resolved analytically) |
 | **inherit-oldest** age on merge | **unsafe** | two half-buckets; A withdraws its full refill at h, its successor A′ is merged with idle B, the merged output inherits B's creation height 0 and is spent at once: 200 sat in one block vs 100 sat bound (EXP-016 `merge_age_witness`); exhaustive tiny search: `den=2`, children `(0,0,0)` and `(1,2,0)`, excess 2 units |
 | rate/cap not conserved on split | unsafe (T4, cycle 1) | rejected by rule RR (unit test) |

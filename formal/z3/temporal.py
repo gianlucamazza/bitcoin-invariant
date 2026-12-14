@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import itertools
 
-from z3 import And, If, Int, Not, Or, Solver, Sum, sat, unsat
+from z3 import And, If, Int, Not, Optimize, Or, Solver, Sum, sat, unsat
 
 
 def zmin(a, b):  # type: ignore[no-untyped-def]
@@ -79,14 +79,19 @@ def floor_refines_exact(n_in: int) -> bool:
 
 
 def ceil_ce() -> dict[str, int] | None:
-    """Ceil rounding exceeds the arrival curve with one bucket and two withdrawals."""
-    s = Solver()
+    """Ceil rounding exceeds the arrival curve with one bucket and two withdrawals.
+
+    Uses Optimize (lexicographic minimum of den, C, R, w0, w1) so the witness is deterministic.
+    """
+    s = Optimize()
     den, R, C, w0, w1 = Int("den"), Int("R"), Int("C"), Int("w0"), Int("w1")
     s.add(den >= 2, R >= 1, den > R, den <= C, 4 * den >= C)
     s.add(w0 * den <= C, w0 >= 0)
     ceil_refill = (R * 1 + den - 1) / den * den
     s.add(w1 * den <= zmin(C, (C - w0 * den) + ceil_refill), w1 >= 0)
     s.add(den * (w0 + w1) > C + R * 1)
+    for v in (den, C, R, w0, w1):
+        s.minimize(v)
     if s.check() == sat:
         m = s.model()
         return {
