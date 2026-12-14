@@ -3,6 +3,8 @@
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-research-scope-and-methodology.md) | Research scope and methodology | Accepted |
+| [0002](0002-resource-algebra.md) | Resource algebra | Accepted |
+| [0003](0003-resource-identity-and-provenance.md) | Resource identity and provenance | Accepted |
 | [0005](0005-reference-implementation-language.md) | Reference implementation language | Accepted |
 | [0010](0010-experimental-reproducibility.md) | Experimental reproducibility | Accepted |
 

@@ -1,0 +1,119 @@
+# Hypothesis registry (pre-registered)
+
+Registered: 2026-12-14, **before** any experiment in `research/results/` was run. The git commit
+that introduces this file is the pre-registration timestamp. Criteria below may not be edited
+after results exist; amendments are appended as dated entries in the "Amendments" section.
+
+Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformulated*.
+
+| Id | Short name | Verdict | Evidence |
+|---|---|---|---|
+| H1 | Existing Script sufficiency | Open | — |
+| H2 | Covenant sufficiency | Open | — |
+| H3 | Minimal primitive | Open | — |
+| H4 | Local conservation | Open | — |
+| H5 | Linear validation | Open | — |
+| H6 | Fragmentation independence | Open | — |
+| H7 | Capability attenuation | Open | — |
+| H8 | Native representation | Open | — |
+| H9 | Cryptographic compression | Open | — |
+| H10 | Practical utility | Open | — |
+
+---
+
+### H1 — Existing Script sufficiency
+- **Statement.** A useful subset of programmable conservation (at least: a stock budget whose
+  splits cannot increase aggregate authority, I12) can be enforced `[SCRIPT]`/`[CONS]` with
+  primitives deployed on Bitcoin mainnet as of 2026-12-14, without `[SETUP]` or `[OFFCHAIN]`.
+- **Baseline.** Ordinary key-controlled UTXOs (no restriction on outputs).
+- **Method.** Analytical expressibility study (`research/expressibility/`), per primitive:
+  which predicates over *other outputs* can a script evaluate.
+- **Accept** if a construction is exhibited, with a proof that every spend path preserves I12.
+- **Falsify** if it is shown that no deployed opcode lets a script constrain output amounts or
+  output scripts beyond what a signature commits to (signatures authorize, they do not constrain
+  the signer), so any construction needs `[SETUP]` (presigned / deleted keys) or new opcodes.
+- **Limitations.** Presigned transaction trees are counted separately as `[SETUP]`.
+
+### H2 — Covenant sufficiency
+- **Statement.** Some proposed covenant opcode set (CCV, CTV, TXHASH, CAT+CSFS, …) suffices to
+  enforce V2 for one non-BTC fungible domain carried in output commitments, and RB for rate
+  budgets, without a dedicated conservation opcode.
+- **Baseline.** H1 result.
+- **Method.** For each candidate set, construct or refute: (a) recursive state carry, (b) amount
+  introspection of all relevant inputs/outputs, (c) protection against double counting (Lemma L1).
+- **Accept** if a construction exists for some set with bounded witness/validation cost.
+- **Falsify** if every candidate set fails (a), (b) or (c).
+
+### H3 — Minimal primitive
+- **Statement.** A primitive strictly smaller than generalized introspection (e.g. a deferred,
+  per-domain sum check) suffices for V2 and is cheaper than the H2 constructions.
+- **Method.** Compare against H2 constructions on: opcode count, witness bytes, validation ops.
+- **Accept** if a primitive exists with lower cost on all three metrics and equal expressiveness
+  for V2.
+- **Falsify** if an existing proposal already achieves V2 at equal or lower cost, or if the smaller
+  primitive provably cannot express V2 without double counting.
+
+### H4 — Local conservation
+- **Statement.** Global conservation (I1) follows from per-transaction checks without history
+  traversal.
+- **Method.** Proof (T1) + differential testing (validator vs history-recomputing oracle, EXP-001,
+  EXP-007).
+- **Accept** if T1 holds and no disagreement is found in ≥ 10,000 random histories (seeded) and in
+  exhaustive small-scope enumeration.
+- **Falsify** on any counterexample where per-tx validity holds but I1 fails.
+
+### H5 — Linear validation
+- **Statement.** Validation cost is `O((|I|+|O|)·s·log)` for fungible domains (`s` = support size).
+- **Method.** Instrumented operation counts over sizes 1..256 (EXP-010); fit growth exponent.
+- **Accept** if fitted log-log slope of op count vs `n` (fixed `s`) is `≤ 1.2` and vs `s` (fixed `n`)
+  `≤ 1.2`.
+- **Falsify** if either slope `> 1.5`. Between: Inconclusive.
+- **Known limitation.** Graded attenuation over arbitrary posets is expected *not* linear (T3);
+  that is recorded separately and does not by itself falsify H5 for fungible domains.
+
+### H6 — Fragmentation independence
+- **Statement.** Aggregate limits stay invariant under arbitrary valid split/merge sequences,
+  for (a) stock budgets and (b) periodic (rate) budgets.
+- **Method.** Property tests and EXP-002 (stock), EXP-005 (rate: naive renewal vs RB vs delayed
+  claims).
+- **Accept (a)** if no split/merge sequence increases aggregate. **Accept (b)** if the aggregate
+  per *real* epoch stays `≤ L` for every adversarial schedule.
+- **Falsify (b)** if any adversarial schedule exceeds `L` in a real epoch.
+- **Pre-registered expectation** (from `rate-limits.md`, written before the run): (a) supported;
+  (b) falsified for naive renewal (`k·L`) *and* for RB under delayed claims (cumulative carryover),
+  supported only for per-claimed-epoch accounting.
+
+### H7 — Capability attenuation
+- **Statement.** Delegation can be validated such that no sequence of valid transactions raises
+  authority at or above any qualifier level (up-set conservation, T2).
+- **Method.** Exhaustive enumeration on small posets (chain of 3, Boolean lattice on 2 atoms);
+  compare max-flow validator with brute-force up-set checker (EXP-003).
+- **Accept** if validator and brute force agree on all enumerated cases and no amplification
+  occurs along random delegation chains.
+- **Falsify** on any disagreement or amplification.
+
+### H8 — Native representation without format change
+- **Statement.** Resource state can be represented without changing Bitcoin's serialized UTXO
+  format (e.g. committed in Taproot outputs).
+- **Method.** Analysis of `scalar-model.md` §7 options plus EXP-011.
+- **Accept** if a representation exists whose state is recoverable by future holders and verified
+  by script or client, with stated data-availability assumptions.
+- **Falsify** if every representation requires a serialization change for `[CONS]`/`[SCRIPT]`
+  enforcement.
+
+### H9 — Cryptographic compression
+- **Statement.** Commitments reduce on-chain disclosure/size versus explicit encoding without
+  increasing validation beyond a constant number of hash operations per input/output.
+- **Method.** EXP-011/EXP-012 (planned, cycle 2).
+- **Accept / Falsify** thresholds to be registered before EXP-011 is run.
+
+### H10 — Practical utility
+- **Statement.** At least one use case (§8) materially benefits versus existing alternatives
+  (multisig + wallet policy, presigned vault trees, CashTokens-like assets elsewhere, RGB).
+- **Method.** Comparison matrix with explicit criteria (guarantee category, liveness, cost,
+  privacy), cycle 2+.
+- **Falsify** if for every studied use case an existing deployed alternative gives the same
+  guarantee category at no greater cost.
+
+## Amendments
+_None._
