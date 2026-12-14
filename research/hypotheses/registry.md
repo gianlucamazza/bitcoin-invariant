@@ -18,6 +18,9 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 | H8 | Native representation | Open | — |
 | H9 | Cryptographic compression | Open | — |
 | H10 | Practical utility | Open | — |
+| H11 | Relative-timelock non-accumulation | Open (registered cycle 2) | EXP-015 |
+| H12 | Renewal capacity under splits | Open (registered cycle 2) | EXP-016 |
+| H13 | Coordination trilemma | Open (registered cycle 2) | EXP-017 |
 
 ---
 
@@ -114,6 +117,43 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
   privacy), cycle 2+.
 - **Falsify** if for every studied use case an existing deployed alternative gives the same
   guarantee category at no greater cost.
+
+---
+
+## Cycle 2 registrations (2026-12-14, before EXP-015/016/017 were run)
+
+### H11 — Relative-timelock non-accumulation (EXP-015)
+- **Statement.** A single serialized budget lineage (one mandatory successor, every withdrawal
+  `<= B`, the spent state UTXO must have matured `D` blocks, BIP 68 height-based) withdraws at most
+  `B` in every window of `D` consecutive block heights, for every schedule including arbitrary
+  idle periods and same-block attempts.
+- **Accept** if: proof exists; zero violations for B=100, D=144 over idles {0,1,143,144,145,10^3,
+  10^4, 10^5}; zero violations in 2,000 random adversarial schedules; zero violations in exhaustive
+  enumeration (B=2, D=3, horizon 10).
+- **Falsify** on any window total `> B`.
+- **Pre-registered expectations.** Fixed spacing: supported. Variant with successor maturity
+  `ceil(D·w/B)` (proportional): exceeds `B` in some D-window but stays `< 2B`.
+  Consequence if supported: T6 (cycle 1) is overstated and needs a versioned correction.
+
+### H12 — Renewal capacity conserved under splits (EXP-016)
+- **Statement.** With buckets refilled by *relative* age, rates and capacities partitioned on
+  split (`Σ child <= parent`), and outputs re-stamped at the transaction height (reset on
+  merge), for every height interval `[x, y]`: `den·Σw <= C_root + r_root·(y − x)`.
+- **Accept** (exact arithmetic, reset): proof + 0 excess over 600 random adversarial runs + no
+  counterexample in the minimal exhaustive search.
+- **Falsify** on any positive excess.
+- **Pre-registered expectations.** exact/reset: safe. ceil rounding: unsafe. inherit-oldest-age
+  merge: unsafe. floor rounding: **no prediction** (open question recorded before the run).
+
+### H13 — Coordination trilemma (EXP-017)
+- **Statement.** P1 (global window bound) ∧ P2 (independent spending from disjoint UTXOs) ∧ P3
+  (coordination-free renewal) are jointly achievable by static partition; adding work conservation
+  (P4) requires joint transactions or a shared outpoint (spend conflicts); "read-only" borrowing of
+  others' idle allowance violates P1.
+- **Accept** if static policy shows 0 excess and 0 joint transactions, pooled policy shows 0 excess
+  and >0 conflicts, rebalancing shows 0 excess, reference-read shows positive excess.
+- **Falsify** if static partition violates P1, or a policy achieves P4 with neither joint
+  transactions nor conflicts while keeping 0 excess.
 
 ## Amendments
 - 2026-12-14: EXP-005 bumped to v2 because a *check* (not an acceptance criterion) was
