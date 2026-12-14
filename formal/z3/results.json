@@ -77,5 +77,40 @@
     "T5-step/4x4/gt": true,
     "T5-step/4x4/lt": true
   },
-  "scope": "Inductive steps proven for arities 1..4 (unbounded integers); not a proof for all arities. T2 soundness on two fixed posets."
+  "scope": "Inductive steps proven for arities 1..4 (unbounded integers); not a proof for all arities. T2 soundness on two fixed posets.",
+  "temporal": {
+    "S1_all_dags_le4_unsat": true,
+    "T6_compression_refuted_sat": true,
+    "T7_growth_unsat": true,
+    "T7_step_unsat": {
+      "1x1": true,
+      "1x2": true,
+      "1x3": true,
+      "2x1": true,
+      "2x2": true,
+      "2x3": true,
+      "3x1": true,
+      "3x2": true,
+      "3x3": true
+    },
+    "T8_chain_unsat": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true
+    },
+    "ceil_counterexample": {
+      "C": 2,
+      "R": 1,
+      "den": 2,
+      "w0": 1,
+      "w1": 1
+    },
+    "floor_refines_exact_unsat": {
+      "1": true,
+      "2": true,
+      "3": true
+    }
+  }
 }

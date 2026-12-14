@@ -113,7 +113,25 @@ def main() -> None:
         "bool2": t2_sound("bool2", b2, lambda q, p: q <= p),
     }
     results["naive_counterexample"] = naive_counterexample(2)
-    ok = all(rb.values()) and all(results["T2_sound"].values()) and results["naive_counterexample"]
+    from temporal import run as run_temporal  # same directory
+
+    tmp = run_temporal()
+    results["temporal"] = tmp
+    tmp_ok = (
+        all(tmp["T8_chain_unsat"].values())  # type: ignore[union-attr]
+        and all(tmp["T7_step_unsat"].values())  # type: ignore[union-attr]
+        and tmp["T7_growth_unsat"]
+        and all(tmp["floor_refines_exact_unsat"].values())  # type: ignore[union-attr]
+        and tmp["ceil_counterexample"] is not None
+        and tmp["S1_all_dags_le4_unsat"]
+        and tmp["T6_compression_refuted_sat"]
+    )
+    ok = (
+        all(rb.values())
+        and all(results["T2_sound"].values())
+        and results["naive_counterexample"]
+        and tmp_ok
+    )
     results["all_expected"] = bool(ok)
     results["scope"] = (
         f"Inductive steps proven for arities 1..{MAX_ARITY} (unbounded integers); not a proof "
@@ -121,7 +139,7 @@ def main() -> None:
     )
     out = Path(__file__).with_name("results.json")
     out.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"all_expected": results["all_expected"], "checks": len(rb) + 2}))
+    print(json.dumps({"all_expected": results["all_expected"], "cycle1_checks": len(rb) + 3}))
     if not ok:
         raise SystemExit(1)
 

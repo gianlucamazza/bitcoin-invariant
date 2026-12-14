@@ -44,3 +44,30 @@ def withdraw(s: SpacingState, w: int, height: int, variant: str = "fixed") -> Sp
     else:
         raise ValueError(variant)
     return SpacingState(s.remaining - w, s.B, s.D, height, nxt)
+
+
+@dataclass(frozen=True, slots=True)
+class Escrow:
+    """One UTXO of escrowed spacing authority (Theorem T8'): ``b`` per ``D``-window."""
+
+    b: int
+    created: int
+
+
+def validate_escrow(
+    inputs: tuple[Escrow, ...], outputs: tuple[Escrow, ...], w: int, height: int, D: int
+) -> None:
+    """Rule ES: conserve ``b``; a withdrawal needs every input matured ``D`` blocks."""
+    if not inputs:
+        raise RateOverdraw("no inputs")
+    if any(i.created > height for i in inputs):
+        raise Immature("input from the future")
+    if sum(o.b for o in outputs) > sum(i.b for i in inputs):
+        raise RateOverdraw("authority amplified")
+    if any(o.created != height for o in outputs):
+        raise Immature("outputs are created at the transaction height (BIP 68 reference)")
+    if w:
+        if w > sum(i.b for i in inputs):
+            raise RateOverdraw(f"withdrawal {w} > authority")
+        if any(height - i.created < D for i in inputs):
+            raise Immature("withdrawal spends an immature input")
