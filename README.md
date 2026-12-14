@@ -1,0 +1,46 @@
+# Bitcoin Invariant
+
+*Programmable conservation laws for Bitcoin Script — a research project.*
+
+> "Bitcoin conserves value. Invariant explores the conservation of rights."
+
+Bitcoin already enforces monetary conservation for non-coinbase transactions:
+`Σ inputs = Σ outputs + fee`. This project asks whether the UTXO model can carry
+analogous, *locally verifiable* conservation laws for other resources — divisible budgets,
+attenuable capabilities, renewable spending rights — **without new global mutable state**, and
+whether any of this needs new consensus functionality at all.
+
+The project actively tries to falsify its own hypotheses. A rigorous negative result is a success.
+
+## Status
+
+Early research (milestones M0–M4). See [`STATUS.md`](STATUS.md) for verified results and open
+questions, [`ROADMAP.md`](ROADMAP.md) for milestones, and
+[`research/prior-art/novelty-assessment.md`](research/prior-art/novelty-assessment.md) for an
+honest account of what is and is not new.
+
+## Quick start
+
+```sh
+make setup        # uv sync (Python 3.11, pinned dev tools)
+make check        # ruff + mypy --strict + full test suite
+make experiments  # regenerate research/results/ deterministically
+```
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `research/prior-art/` | Literature review, comparison matrix, novelty assessment |
+| `research/mathematical-model/` | Formal resource model, invariants I1–I13, theorems |
+| `research/hypotheses/` | Pre-registered hypotheses H1–H10 |
+| `research/experiments/`, `research/results/` | Experiment protocols and machine-readable results |
+| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model + independent oracle |
+| `tests/` | Unit, property-based, exhaustive, differential and vector tests |
+| `formal/` | Bounded verification (Z3) |
+| `docs/` | ADRs, terminology, assumptions, threat model |
+
+## Safety
+
+This repository uses only synthetic data. It never touches real keys, funds or the live network.
+Nothing here is a proposal for Bitcoin consensus; see the BIP-readiness criteria in `ROADMAP.md`.
