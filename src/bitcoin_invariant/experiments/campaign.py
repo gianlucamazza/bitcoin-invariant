@@ -521,3 +521,27 @@ EXPERIMENTS: dict[str, Experiment] = {
         Experiment("EXP-010", 1, "How does validation cost scale?", ("H5",), exp010),
     )
 }
+
+
+def _register_cycle2() -> None:
+    from .campaign2 import exp015, exp016, exp017
+
+    for e in (
+        Experiment(
+            "EXP-015",
+            1,
+            "Does serialized relative-timelock spacing prevent accumulation?",
+            ("H11",),
+            exp015,
+        ),
+        Experiment(
+            "EXP-016", 1, "Is renewal capacity conserved under split/merge?", ("H12",), exp016
+        ),
+        Experiment(
+            "EXP-017", 1, "Can P1, P2, P3 (and work conservation) hold together?", ("H13",), exp017
+        ),
+    ):
+        EXPERIMENTS[e.id] = e
+
+
+_register_cycle2()

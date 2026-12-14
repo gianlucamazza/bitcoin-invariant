@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "pooled_P1_holds": true,
+    "pooled_has_conflicts": true,
+    "rebalance_P1_holds": true,
+    "reference_read_violates_P1": true,
+    "static_P1_holds": true,
+    "static_needs_no_joint_tx": true
+  },
+  "hypotheses": [
+    "H13"
+  ],
+  "id": "EXP-017",
+  "limitations": "served_fraction depends on crude illustrative policies (the rebalancing heuristic underperforms static partition); it is not a measure of the best achievable utilization",
+  "observed": {
+    "pooled": {
+      "conflicting_spends": 33197,
+      "joint_transactions": 0,
+      "max_global_excess": -27,
+      "served_fraction_permille": 669
+    },
+    "rebalance-1008": {
+      "conflicting_spends": 0,
+      "joint_transactions": 60,
+      "max_global_excess": -2,
+      "served_fraction_permille": 629
+    },
+    "rebalance-144": {
+      "conflicting_spends": 0,
+      "joint_transactions": 600,
+      "max_global_excess": -3,
+      "served_fraction_permille": 604
+    },
+    "static": {
+      "conflicting_spends": 0,
+      "joint_transactions": 0,
+      "max_global_excess": -2,
+      "served_fraction_permille": 746
+    },
+    "unsafe-reference-read": {
+      "conflicting_spends": 0,
+      "joint_transactions": 0,
+      "max_global_excess": 9579,
+      "served_fraction_permille": 2465
+    }
+  },
+  "parameters": {
+    "blocks": 3000,
+    "global_cap": 30,
+    "global_rate": 3,
+    "participants": 3,
+    "seeds": "170000..170029"
+  },
+  "question": "Can P1, P2, P3 (and work conservation) hold together?",
+  "verdict": "H13 supported: P1+P2+P3 hold with static partition; sharing needed joint txs or conflicting spends; read-only borrowing broke P1",
+  "version": 1
+}

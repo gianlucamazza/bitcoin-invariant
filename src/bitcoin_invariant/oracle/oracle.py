@@ -131,3 +131,29 @@ def oracle_attenuation_ok(
     return all(
         sum(b.get(q, 0) for q in u) <= sum(a.get(q, 0) for q in u) for u in upsets(elements, leq)
     )
+
+
+def oracle_max_window(log: Iterable[tuple[int, int]], width: int) -> int:
+    """Naive: slide a window over *every* height from the first event to the last."""
+    ev = list(log)
+    if not ev:
+        return 0
+    lo, hi = min(h for h, _ in ev), max(h for h, _ in ev)
+    best = 0
+    for start in range(lo - width + 1, hi + 1):
+        best = max(best, sum(a for h, a in ev if start <= h <= start + width - 1))
+    return best
+
+
+def oracle_bucket_excess(
+    log: Iterable[tuple[int, int]], cap_scaled: int, rate_scaled: int, den: int
+) -> int:
+    """max over height intervals [x, y] of den*sum(w) - (cap + rate*(y - x)); <= 0 is safe."""
+    ev = sorted(log)
+    best = -(10**30)
+    heights = sorted({h for h, _ in ev})
+    for i, x in enumerate(heights):
+        for y in heights[i:]:
+            tot = sum(a for h, a in ev if x <= h <= y)
+            best = max(best, den * tot - (cap_scaled + rate_scaled * (y - x)))
+    return best if ev else 0
