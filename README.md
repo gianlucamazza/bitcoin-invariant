@@ -14,7 +14,8 @@ The project actively tries to falsify its own hypotheses. A rigorous negative re
 
 ## Status
 
-Cycle 1 complete (M0–M4). See [`STATUS.md`](STATUS.md) for verified results and open
+Cycles 1–2 complete. Cycle 2 corrected cycle 1's T6: relative timelocks *can* enforce
+non-accumulating sliding-window limits (T8); no new opcode is justified. See [`STATUS.md`](STATUS.md) for verified results and open
 questions, [`ROADMAP.md`](ROADMAP.md) for milestones, and
 [`research/prior-art/novelty-assessment.md`](research/prior-art/novelty-assessment.md) for an
 honest account of what is and is not new.
@@ -33,11 +34,13 @@ make experiments  # regenerate research/results/ deterministically
 |---|---|
 | `research/prior-art/` | Literature review, comparison matrix, novelty assessment |
 | `research/mathematical-model/` | Formal resource model, invariants I1–I13, theorems |
-| `research/hypotheses/` | Pre-registered hypotheses H1–H10 |
+| `research/hypotheses/` | Pre-registered hypotheses H1–H13 |
+| `research/reviews/` | Independent reviews (T6) |
+| `research/expressibility/` | Script / covenant expressibility analyses |
 | `research/experiments/`, `research/results/` | Experiment protocols and machine-readable results |
-| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model + independent oracle |
+| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model (incl. `temporal/`) + independent oracle |
 | `tests/` | Unit, property-based, exhaustive, differential and vector tests |
-| `formal/` | Bounded verification (Z3) |
+| `formal/` | Z3 checks; Lean 4 drafts (unchecked) |
 | `docs/` | ADRs, terminology, assumptions, threat model |
 
 ## Safety

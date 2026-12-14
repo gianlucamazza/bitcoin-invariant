@@ -13,14 +13,14 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 | H3 | Minimal primitive | Open (no novelty gap found so far) | `research/prior-art/novelty-assessment.md` |
 | H4 | Local conservation | Supported | T1 (formal proof); EXP-001, EXP-004, EXP-007 (0 disagreements / 0 violations) |
 | H5 | Linear validation | Supported (fungible) | EXP-010 slopes 0.902 (n), 0.921 (s); graded max-flow slope 2.6 recorded separately (T3) |
-| H6 | Fragmentation independence | (a) Supported; (b) Falsified for real-time windows | C1, EXP-002; T4–T6, EXP-005 v2, CE-1..CE-3 |
+| H6 | Fragmentation independence | (a) Supported; (b) Falsified for naive renewal and for absolute-time (claimed-epoch) designs; **not** falsified for block-height sliding windows (amended cycle 2, see H11) | C1, EXP-002; T4, T5, T6a, EXP-005 v2, CE-1..CE-3; T6 review |
 | H7 | Capability attenuation | Supported | T2 (formal proof); EXP-003 exhaustive + 2,000 delegation trees |
 | H8 | Native representation | Open | — |
 | H9 | Cryptographic compression | Open | — |
 | H10 | Practical utility | Open | — |
-| H11 | Relative-timelock non-accumulation | Open (registered cycle 2) | EXP-015 |
-| H12 | Renewal capacity under splits | Open (registered cycle 2) | EXP-016 |
-| H13 | Coordination trilemma | Open (registered cycle 2) | EXP-017 |
+| H11 | Relative-timelock non-accumulation | **Supported** (proof T8 + EXP-015 + Z3 bounded) | EXP-015; `temporal-semantics.md` |
+| H12 | Renewal capacity under splits | **Supported** for exact/reset and floor/reset (T7); ceil and inherit-oldest falsified as predicted | EXP-016; `renewal-capacity.md` |
+| H13 | Coordination trilemma | **Supported** (application of Bailis/escrow, not a new theorem) | EXP-017; `coordination-trilemma.md` |
 
 ---
 
@@ -159,3 +159,10 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 - 2026-12-14: EXP-005 bumped to v2 because a *check* (not an acceptance criterion) was
   mis-specified; H6 acceptance/falsification criteria are unchanged. See
   `research/negative-results/EXP-005-v1.md`.
+- 2026-12-15: H6(b) verdict narrowed after the independent T6 review
+  (`research/reviews/t6-independent-review.md`). The cycle-1 verdict "falsified for real-time
+  windows" relied on T6, which is false for relative locks. H6's criteria are unchanged; the
+  verdict now distinguishes absolute-time designs (falsified, C6a) from block-height sliding
+  windows (enforceable, H11/T8). H11–H13 criteria were committed in `b44873f` before EXP-015..017
+  ran and were not changed. The H12 "floor: no prediction" item was resolved analytically after the
+  run (floor-valid ⇒ exact-valid, Z3) and agrees with the observation.

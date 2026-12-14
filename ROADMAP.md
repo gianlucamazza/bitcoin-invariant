@@ -6,13 +6,13 @@ Milestones are conditional: a later milestone is pursued only if earlier evidenc
 |---|---|---|---|
 | M0 | Repository initialization and research methodology | — | Done (cycle 1) |
 | M1 | Comprehensive prior art and novelty assessment | M0 | Substantially done; open items in `research/prior-art/README.md` |
-| M2 | Formal scalar resource model | M0 | Done (cycle 1): T1–T6 |
+| M2 | Formal scalar resource model | M0 | Done; cycle 2 corrected T6 → T6a/T6b, added T7, T8, T8′ |
 | M3 | Executable reference implementation | M2 | Done (cycle 1) |
-| M4 | Independent verification and experimental campaigns | M3 | First campaign done; EXP-006, 008, 009, 011–014 pending |
+| M4 | Independent verification and experimental campaigns | M3 | Cycles 1–2 done (EXP-015..017); EXP-006, 008, 011–014 pending |
 | M5 | Existing Bitcoin Script expressibility | M1, M2 | Planned |
-| M6 | Covenant comparison and minimal primitive discovery | M1, M5 | Planned |
+| M6 | Covenant comparison and minimal primitive discovery | M1, M5 | Analytical comparison done (EXP-009 revised, `ccv-comparison.md`); no primitive justified |
 | M7 | Advanced resource algebra and capability semantics | M2, M4 | Planned |
-| M8 | Formal proofs (Lean 4) and complexity analysis | M2, M7 | Planned |
+| M8 | Formal proofs (Lean 4) and complexity analysis | M2, M7 | Lean drafts written, unchecked (toolchain not installed) |
 | M9 | Isolated Bitcoin Core regtest prototype | M6 **and** a documented gap | Conditional — not justified as of cycle 1 |
 | M10 | Research paper and reproducibility package | M4 | Planned |
 | M11 | Independent technical review | M10 | Planned |
@@ -27,8 +27,10 @@ understood; (7) a reference implementation exists; (8) independent test vectors 
 demonstrated; (12) the primitive is minimal.
 
 ## Next cycle (priority order)
-1. EXP-009: CCV + arithmetic constructions for V2 and RB; cost vs a deferred-sum primitive (H2, H3).
-2. Read Tang et al. 2026 and Bartoletti–Lande–Zunino in full; deeper search for T6 prior statements.
-3. EXP-008: explicit H1 expressibility constructions (presigned trees as the `[SETUP]` baseline).
-4. EXP-006 (concurrent obligations), EXP-011/012 (commitments, privacy; register H9 thresholds first).
-5. Lean 4 mechanization of T1, T2, T4, T5 (M8).
+1. Concrete scripts: target B (presigned spacing + cap, deployable) and target D (CAT+CSFS sighash
+   amount introspection + CCV); measure witness bytes on an **isolated regtest** (M9 gate: the
+   documented gap is amount introspection, not a new primitive).
+2. Install Lean 4 (owner approval needed) and check `formal/lean/Temporal.lean`; extend to T7.
+3. Wider prior-art search for C-12 (closure classes) before any novelty claim.
+4. Time-based (MTP) relative locks: formalize T8 under miner timestamp bounds.
+5. EXP-006 (concurrent obligations), EXP-011/012 (commitments, privacy; register H9 first).

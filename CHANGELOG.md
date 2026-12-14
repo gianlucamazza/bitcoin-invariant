@@ -12,5 +12,11 @@ All notable changes are recorded here. Research results are versioned by experim
 - Prior art (M1): five review files, 169-entry bibliography, comparison matrix, novelty assessment.
 - Formal: Z3 checks (66) of T2 soundness and T5/C6a inductive steps.
 
+- Cycle 2: temporal semantics (`temporal/` package: BIP 68 schedules, spacing, relative-age
+  buckets), theorems T6a/T6b, T7, T8, T8′; EXP-015..017 (H11–H13 pre-registered); Z3 temporal
+  checks; Lean drafts (unchecked); reviews, three prior-art files, EXP-009 revised comparison;
+  48 bibliography entries.
+
 ### Fixed
+- T6 (cycle 1) false for relative locks: original kept, correction appended (`rate-limits.md` §6).
 - EXP-005 v1 mis-specified bucket check (kept as a negative result; v2 corrects it).

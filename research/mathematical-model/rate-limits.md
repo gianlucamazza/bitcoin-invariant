@@ -135,3 +135,24 @@ period" in a coordinator-free, oracle-free Bitcoin construction. The enforceable
   need to be able to get into the chain in a later block" [nakamoto2010blocknumber]; the question
   of expiring spend paths was revisited on bitcoin-dev in 2021 [tetrud2021maxheight] without a
   deployed result. Any proposal to break T6 must therefore re-open that design decision.
+
+## 6. Correction notice (2026-12-15) — T6 v2
+
+The text of §4–§5 above is kept unchanged as the cycle-1 record. Cycle-2 review
+(`research/reviews/t6-independent-review.md`) found:
+
+- **T6 as stated is false** for schemes with relative locks: its proof uses "chained transactions
+  may share a block", which BIP 68 forbids when the relative lock on that edge is `≥ 1`.
+- **T6 v2 = T6a + T6b** (`temporal-semantics.md` §3):
+  - *T6a.* For schemes whose time conditions are absolute lower bounds only, any admitted
+    withdrawal sequence can be executed in one block. (C6a and the absolute-timestamp case of C6b
+    stand unchanged.)
+  - *T6b.* For all schemes built from Bitcoin's lock primitives, admissible schedules are closed
+    under uniform shifts and subtree delays; hence calendar-aligned reset limits are not
+    enforceable, while sliding-window (arrival-curve) limits are (T7, T8, T8′).
+- **O-T6 is withdrawn.** A non-accumulating limit "≤ B in every window of D consecutive blocks"
+  needs no upper time bound and no new time primitive (T8). It still needs a mechanism that forces
+  the successor's script and amount (covenant or presigned chain) — see
+  `research/expressibility/ccv-comparison.md`.
+- The conclusion "the enforceable semantics is a cumulative schedule" is restricted to designs that
+  stamp absolute (claimed) epochs, such as rule RB.
