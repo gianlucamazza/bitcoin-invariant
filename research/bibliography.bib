@@ -1317,12 +1317,17 @@
   note    = {LSFA 2024}
 }
 
-@misc{bartoletti2020tokens,
-  author        = {Bartoletti, Massimo and Lande, Stefano and Zunino, Roberto},
-  title         = {Computationally Sound {Bitcoin} Tokens},
-  year          = {2020},
-  eprint        = {2010.01347},
-  archivePrefix = {arXiv}
+@inproceedings{bartoletti2020tokens,
+  author    = {Bartoletti, Massimo and Lande, Stefano and Zunino, Roberto},
+  title     = {Computationally sound {Bitcoin} tokens},
+  booktitle = {2021 IEEE 34th Computer Security Foundations Symposium (CSF)},
+  pages     = {1--15},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/CSF51468.2021.00022},
+  eprint    = {2010.01347},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
 }
 
 @misc{setzer2018agda,
@@ -1455,13 +1460,22 @@
   note          = {Related DOI listed on arXiv: 10.1145/3590140.3629111}
 }
 
-@misc{tang2026staged,
-  author        = {Tang, Shuyang and Chow, Sherman S. M. and Fu, Hongfei and Guo, Zihan and Li, Guoqiang},
-  title         = {Staged Multi-step {UTXO} Workflows via Recursive Invariants},
-  year          = {2026},
-  eprint        = {2609.26305},
+@article{tang2026staged,
+  author    = {Tang, Shuyang and Chow, Sherman S. M. and Fu, Hongfei and Guo, Zihan and Li, Guoqiang},
+  title     = {Staged Multi-step {UTXO} Workflows via Recursive Invariants},
+  journal   = {Proceedings of the ACM on Programming Languages},
+  volume    = {10},
+  number    = {OOPSLA2},
+  articleno = {357},
+  pages     = {1192--1216},
+  numpages  = {25},
+  month     = oct,
+  year      = {2026},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3839489},
+  eprint    = {2609.26305},
   archivePrefix = {arXiv},
-  note          = {To appear in OOPSLA 2026 (per arXiv comments)}
+  primaryClass  = {cs.CR}
 }
 
 @misc{nakamoto2010blocknumber,
@@ -1478,4 +1492,462 @@
   year         = {2021},
   howpublished = {\url{http://mirror.b10c.me/lists/bitcoindev/CAGpPWDZHKJ8BvD3TqrvP=5pxbAc0ez-ikJmO6a51WDad1xuLSw@mail.gmail.com/}},
   note         = {bitcoin-dev, 2021-04-12. Accessed 2026-12-14. Thread revisiting expiring spend paths; quotes Nakamoto's reorg objection.}
+}
+
+@misc{exp-delving-2667,
+  title = {Input-triggered transaction expiry},
+  author = {{josh}},
+  year = {2026},
+  howpublished = {Delving Bitcoin topic 2667, created 2026-06-29; replies by ajtowns, cmp\_ancp, instagibbs to 2026-07-16},
+  url = {https://delvingbitcoin.org/t/input-triggered-transaction-expiry/2667},
+  note = {Accessed 2026-12-14. Posts 5, 7, 9, 11, 13 deleted}
+}
+
+@misc{exp-delving-2663,
+  title = {Expiring HTLCs without free relay},
+  author = {{josh}},
+  year = {2026},
+  howpublished = {Delving Bitcoin topic 2663, created 2026-06-27},
+  url = {https://delvingbitcoin.org/t/expiring-htlcs-without-free-relay/2663},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-satoshi-blocknumber,
+  title = {Re: Need OP\_BLOCKNUMBER to allow "time" limited transactions},
+  author = {Satoshi Nakamoto},
+  year = {2010},
+  howpublished = {BitcoinTalk topic 1786, 2010-11-15 18:37:44 UTC (thread started by ByteCoin)},
+  url = {https://satoshi.nakamotoinstitute.org/posts/bitcointalk/504/},
+  note = {Accessed 2026-12-14. Thread: https://bitcointalk.org/index.php?topic=1786.0}
+}
+
+@misc{exp-bip0068,
+  title = {BIP 68: Relative lock-time using consensus-enforced sequence numbers},
+  author = {Mark Friedenbach and BtcDrak and Nicolas Dorier and kinoshitajona},
+  year = {2015},
+  howpublished = {Bitcoin Improvement Proposal, Status: Deployed (as of 2026-12-14)},
+  url = {https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-bip0112,
+  title = {BIP 112: CHECKSEQUENCEVERIFY},
+  author = {BtcDrak and Mark Friedenbach and Eric Lombrozo},
+  year = {2015},
+  howpublished = {Bitcoin Improvement Proposal, Status: Deployed (as of 2026-12-14)},
+  url = {https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-bip0113,
+  title = {BIP 113: Median time-past as endpoint for lock-time calculations},
+  author = {Thomas Kerin and Mark Friedenbach},
+  year = {2015},
+  howpublished = {Bitcoin Improvement Proposal, Status: Deployed (as of 2026-12-14)},
+  url = {https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-core-coinbase-maturity,
+  title = {Bitcoin Core consensus source: COINBASE\_MATURITY (consensus.h) and CheckTxInputs / CalculateSequenceLocks (tx\_verify.cpp)},
+  author = {{Bitcoin Core contributors}},
+  year = {2026},
+  howpublished = {bitcoin/bitcoin master branch, src/consensus/consensus.h and src/consensus/tx\_verify.cpp},
+  url = {https://github.com/bitcoin/bitcoin/blob/master/src/consensus/tx_verify.cpp},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-maxheight-2021,
+  title = {maximum block height on transaction},
+  author = {Erik Aronesty and Russell O'Connor and Jeremy Rubin and Billy Tetrud and ZmnSCPxj},
+  year = {2021},
+  howpublished = {bitcoin-dev mailing list thread, 2021-04-09 to 2021-05-03},
+  url = {https://mirror.b10c.me/lists/bitcoindev/CAJowKg+kbnExgKt7H8GD6Kc-iLJEOvZhtw0uVbophhLCszvOHg@mail.gmail.com/T/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-opexpire,
+  title = {OP\_Expire and Coinbase-Like Behavior: Making HTLCs Safer by Letting Transactions Expire Safely},
+  author = {Peter Todd},
+  year = {2023},
+  howpublished = {bitcoin-dev mailing list, 2023-10-21, Message-ID ZTMWrJ6DjxtslJBn@petertodd.org},
+  url = {https://gnusha.org/pi/bitcoindev/ZTMWrJ6DjxtslJBn@petertodd.org/},
+  note = {Accessed 2026-12-14 via mirror.b10c.me raw}
+}
+
+@misc{exp-towns-optx-height,
+  title = {Re: [3/4] OP\_TX (proposal of TXSELECT\_INPUT\_OUTPOINT\_HEIGHT)},
+  author = {Anthony Towns},
+  year = {2025},
+  howpublished = {bitcoindev mailing list, 2025-10-06, Message-ID aOOq-Pw0ht\_R0OAK@erisian.com.au},
+  url = {https://gnusha.org/pi/bitcoindev/aOOq-Pw0ht_R0OAK@erisian.com.au/},
+  note = {Accessed 2026-12-14 via mirror.b10c.me raw}
+}
+
+@misc{exp-tetrud-bbv,
+  title = {BIP-BEFOREBLOCKVERIFY (OP\_BEFOREBLOCKVERIFY), draft},
+  author = {Billy Tetrud},
+  year = {2020},
+  howpublished = {GitHub fresheneesz/bip-efficient-bitcoin-vaults, bbv/bip-beforeblockverify.md, Status: Draft, Created 2020-06-06},
+  url = {https://github.com/fresheneesz/bip-efficient-bitcoin-vaults/blob/main/bbv/bip-beforeblockverify.md},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-bbv-thread-2021,
+  title = {OP\_BEFOREBLOCKVERIFY - discussing and opcode that invalidates a spend path after a certain block},
+  author = {Billy Tetrud and Russell O'Connor and James MacWhyte},
+  year = {2021},
+  howpublished = {bitcoin-dev mailing list thread, 2021-06-10 to 2021-06-13},
+  url = {https://mirror.b10c.me/lists/bitcoindev/CAMZUoK=EM6cN2YYrZ=YxtrAi5GfxTuY5_6nb5HGWD-WL4RNOCg@mail.gmail.com/T/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-tetrud-2021-ratelimit,
+  title = {Re: Covenant opcode proposal OP\_CONSTRAINDESTINATION (an alternative to OP\_CTV)},
+  author = {Billy Tetrud},
+  year = {2021},
+  howpublished = {bitcoin-dev mailing list, 2021-07-27 (timelocked change output as spending limit)},
+  url = {https://www.mail-archive.com/bitcoin-dev@lists.linuxfoundation.org/msg10303.html},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-greenwood-2021,
+  title = {Exploring: limiting transaction output amount as a function of total input value},
+  author = {Zac Greenwood},
+  year = {2021},
+  howpublished = {bitcoin-dev mailing list thread, 2021-07-31 to 2021-09-01 (replies by Billy Tetrud, ZmnSCPxj)},
+  url = {https://www.mail-archive.com/bitcoin-dev@lists.linuxfoundation.org/msg10309.html},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-zmnscpxj-2021-nsequence-window,
+  title = {Re: Exploring: limiting transaction output amount as a function of total input value},
+  author = {ZmnSCPxj},
+  year = {2021},
+  howpublished = {bitcoin-dev mailing list, 2021-08-13 (nLockTime vs nSequence windows)},
+  url = {https://www.mail-archive.com/bitcoin-dev@lists.linuxfoundation.org/msg10354.html},
+  note = {Accessed 2026-12-14. See also msg10337 (2021-08-09), msg10358 (2021-08-16), msg10400 (2021-08-31)}
+}
+
+@misc{exp-sanders-2023-ratelimit,
+  title = {Re: BIP for OP\_VAULT (rate-limited withdrawals with deposit-delay CSV)},
+  author = {Greg Sanders},
+  year = {2023},
+  howpublished = {bitcoin-dev mailing list, 2023-03-09},
+  url = {https://mirror.b10c.me/lists/bitcoindev/CAB3F3Dt_0JB1W-JEEFs5j3HHNGfmXd9uU6civ7Ue8go=+z79Eg@mail.gmail.com/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-delving-55,
+  title = {OP\_VAULT fanfiction for rate-limited and collateralized unvaulting},
+  author = {{instagibbs}},
+  year = {2023},
+  howpublished = {Delving Bitcoin topic 55, created 2023-08-22},
+  url = {https://delvingbitcoin.org/t/op-vault-fanfiction-for-rate-limited-and-collateralized-unvaulting/55},
+  note = {Accessed 2026-12-14 via https://delvingbitcoin.org/raw/55}
+}
+
+@misc{exp-bip0345,
+  title = {BIP 345: OP\_VAULT},
+  author = {James O'Beirne and Greg Sanders},
+  year = {2023},
+  howpublished = {Bitcoin Improvement Proposal, Status: Closed, Proposed-Replacement: 443 (as of 2026-12-14)},
+  url = {https://github.com/bitcoin/bips/blob/master/bip-0345.mediawiki},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-bip0119,
+  title = {BIP 119: CHECKTEMPLATEVERIFY},
+  author = {Jeremy Rubin},
+  year = {2020},
+  howpublished = {Bitcoin Improvement Proposal, Status: Draft (as of 2026-12-14)},
+  url = {https://github.com/bitcoin/bips/blob/master/bip-0119.mediawiki},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-rubin-advent10,
+  title = {Building Vaults on Bitcoin (Rubin's Bitcoin Advent Calendar, Day 10)},
+  author = {Jeremy Rubin},
+  year = {2021},
+  howpublished = {Blog post, 2021-12-07},
+  url = {https://rubin.io/bitcoin/2021/12/07/advent-10/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-rubin-advent12,
+  title = {Congestion Control (Rubin's Bitcoin Advent Calendar, Day 12)},
+  author = {Jeremy Rubin},
+  year = {2021},
+  howpublished = {Blog post, 2021-12-09},
+  url = {https://rubin.io/bitcoin/2021/12/09/advent-12/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-mccv-delving-2539,
+  title = {CTV-only Vault Concept v0.1.0 release},
+  author = {{ademan}},
+  year = {2026},
+  howpublished = {Delving Bitcoin topic 2539, created 2026-05-28},
+  url = {https://delvingbitcoin.org/t/ctv-only-vault-concept-v0-1-0-release/2539},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-mccv-protocol,
+  title = {MCCV Protocol Notes (Draft)},
+  author = {{ademan}},
+  year = {2026},
+  howpublished = {GitHub LNHANCE-Expedition/mccv, docs/protocol.md},
+  url = {https://github.com/LNHANCE-Expedition/mccv/blob/master/docs/protocol.md},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-bishop-2019-vaults,
+  title = {Bitcoin vaults with anti-theft recovery/clawback mechanisms},
+  author = {Bryan Bishop},
+  year = {2019},
+  howpublished = {bitcoin-dev mailing list, 2019-08-07 (thread to 2019-08-13)},
+  url = {https://mirror.b10c.me/lists/bitcoindev/CABaSBawe_oF_zoso2RQBX+7OWDoCwC7T2MeKSX9fYRUQaY_xmg@mail.gmail.com/T/},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-python-vaults,
+  title = {python-vaults (README)},
+  author = {Bryan Bishop},
+  howpublished = {GitHub kanzure/python-vaults},
+  url = {https://github.com/kanzure/python-vaults},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-lerner-tick-2013,
+  title = {Re: Making Hot Wallets Impossible to Steal - Now with 5 BTC bounty (The "Tick" method)},
+  author = {Sergio Demian Lerner},
+  year = {2013},
+  howpublished = {BitcoinTalk topic 307211, 2013-10-09},
+  url = {https://bitcointalk.org/index.php?topic=307211.msg3308565#msg3308565},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-revault-intro,
+  title = {Revault: introduction (practical-revault)},
+  author = {{Revault}},
+  howpublished = {GitHub revault/practical-revault, introduction.md},
+  url = {https://github.com/revault/practical-revault/blob/master/introduction.md},
+  note = {Accessed 2026-12-14}
+}
+
+@misc{exp-zip0203,
+  title = {ZIP 203: Transaction Expiry},
+  author = {Jay Graber and Daira-Emma Hopwood},
+  year = {2018},
+  howpublished = {Zcash Improvement Proposal, Status: Final, Created 2018-01-09},
+  url = {https://zips.z.cash/zip-0203},
+  note = {Accessed 2026-12-14 via https://raw.githubusercontent.com/zcash/zips/main/zips/zip-0203.rst. Original author Jay Graber; owner Daira-Emma Hopwood}
+}
+
+@misc{drl-rfc2475,
+  author       = {Blake, S. and Black, D. and Carlson, M. and Davies, E. and Wang, Z. and Weiss, W.},
+  title        = {An Architecture for Differentiated Services},
+  howpublished = {RFC 2475 (Informational)},
+  year         = {1998},
+  month        = dec,
+  url          = {https://www.rfc-editor.org/rfc/rfc2475.txt},
+  note         = {Accessed 2026-12-14}
+}
+
+@misc{drl-rfc2697,
+  author       = {Heinanen, J. and Guerin, R.},
+  title        = {A Single Rate Three Color Marker},
+  howpublished = {RFC 2697 (Informational)},
+  year         = {1999},
+  month        = sep,
+  url          = {https://www.rfc-editor.org/rfc/rfc2697.txt},
+  note         = {Accessed 2026-12-14}
+}
+
+@misc{drl-rfc2698,
+  author       = {Heinanen, J. and Guerin, R.},
+  title        = {A Two Rate Three Color Marker},
+  howpublished = {RFC 2698 (Informational)},
+  year         = {1999},
+  month        = sep,
+  url          = {https://www.rfc-editor.org/rfc/rfc2698.txt},
+  note         = {Accessed 2026-12-14}
+}
+
+@article{drl-cruz1991,
+  author  = {Cruz, Rene L.},
+  title   = {A calculus for network delay, Part {I}: Network elements in isolation},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {37},
+  number  = {1},
+  pages   = {114--131},
+  year    = {1991},
+  doi     = {10.1109/18.61109},
+  note    = {Metadata verified; full text not read}
+}
+
+@book{drl-leboudec2001,
+  author    = {Le Boudec, Jean-Yves and Thiran, Patrick},
+  title     = {Network Calculus: A Theory of Deterministic Queuing Systems for the Internet},
+  publisher = {Springer},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2050},
+  year      = {2001},
+  url       = {https://leboudec.github.io/netcal/latex/netCalBook.pdf},
+  note      = {Online version of August 23, 2022 read; print year not seen on online title page. Accessed 2026-12-14}
+}
+
+@inproceedings{drl-berger1990,
+  author    = {Berger, A. W. and Eckberg, A. E. and Hou, Ting-Chao and Lucantoni, D. M.},
+  title     = {Performance Characterizations of Traffic Monitoring, and Associated Control, Mechanisms for Broadband ``Packet'' Networks},
+  booktitle = {IEEE GLOBECOM},
+  year      = {1990},
+  url       = {https://people.csail.mit.edu/awberger/papers/GLOBECOM90_performanceCharacterization_BergerEckbergHouLucantoni.pdf},
+  note      = {Venue/year from hosting URL; pages and DOI not verified. Accessed 2026-12-14}
+}
+
+@article{drl-rathgeb1991,
+  author  = {Rathgeb, Erwin P.},
+  title   = {Modeling and performance comparison of policing mechanisms for {ATM} networks},
+  journal = {IEEE Journal on Selected Areas in Communications},
+  volume  = {9},
+  number  = {3},
+  year    = {1991},
+  month   = apr,
+  doi     = {10.1109/49.76630},
+  note    = {Metadata only (index); full text not read}
+}
+
+@misc{drl-guan2026,
+  author       = {Guan, Bo},
+  title        = {Designing Scalable Rate Limiting Systems: Algorithms, Architecture, and Distributed Solutions},
+  howpublished = {arXiv:2602.11741},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2602.11741},
+  note         = {Preprint, not peer reviewed. Accessed 2026-12-14}
+}
+
+@misc{drl-cloudflare2017,
+  title        = {Counting things, a lot of different things},
+  howpublished = {The Cloudflare Blog},
+  year         = {2017},
+  month        = jun,
+  url          = {https://blog.cloudflare.com/counting-things-a-lot-of-different-things/},
+  note         = {Published 2017-06-07; author not shown on fetched page. Accessed 2026-12-14}
+}
+
+@article{drl-sprunt1989,
+  author  = {Sprunt, Brinkley and Sha, Lui and Lehoczky, John P.},
+  title   = {Aperiodic task scheduling for hard-real-time systems},
+  journal = {Real-Time Systems},
+  volume  = {1},
+  pages   = {27--60},
+  year    = {1989},
+  doi     = {10.1007/BF02341920},
+  note    = {Metadata only; content read from the SEI technical report}
+}
+
+@techreport{drl-sprunt1989tr,
+  author      = {Sprunt, Brinkley and Sha, Lui R. and Lehoczky, John},
+  title       = {Scheduling Sporadic and Aperiodic Events in a Hard Real-Time System},
+  institution = {Software Engineering Institute, Carnegie Mellon University},
+  number      = {CMU/SEI-89-TR-011},
+  year        = {1989},
+  month       = apr,
+  url         = {https://www.sei.cmu.edu/documents/973/1989_005_001_15749.pdf},
+  note        = {Accessed 2026-12-14}
+}
+
+@article{drl-strosnider1995,
+  author  = {Strosnider, Jay K. and Lehoczky, John P. and Sha, Lui},
+  title   = {The deferrable server algorithm for enhanced aperiodic responsiveness in hard real-time environments},
+  journal = {IEEE Transactions on Computers},
+  volume  = {44},
+  number  = {1},
+  pages   = {73--91},
+  year    = {1995},
+  doi     = {10.1109/12.368008},
+  note    = {Metadata only; full text not read}
+}
+
+@inproceedings{drl-stanovich2010,
+  author    = {Stanovich, Mark J. and Baker, Theodore P. and Wang, An-I and Gonz{\'a}lez Harbour, Michael},
+  title     = {Defects of the {POSIX} Sporadic Server and How to Correct Them},
+  booktitle = {IEEE Real-Time and Embedded Technology and Applications Symposium (RTAS)},
+  pages     = {35--45},
+  year      = {2010},
+  note      = {Citation as given in Lyons et al. 2018 and Kokten et al.; full text not read (403)}
+}
+
+@inproceedings{drl-lyons2018,
+  author    = {Lyons, Anna and McLeod, Kent and Almatary, Hesham and Heiser, Gernot},
+  title     = {Scheduling-context capabilities: A principled, light-weight operating-system mechanism for managing time},
+  booktitle = {Proceedings of the Thirteenth EuroSys Conference (EuroSys '18)},
+  address   = {Porto, Portugal},
+  year      = {2018},
+  doi       = {10.1145/3190508.3190539},
+  url       = {https://sel4.systems/Research/pdfs/scheduling-context-capabilities.pdf},
+  note      = {Accessed 2026-12-14}
+}
+
+@misc{drl-kokten2025,
+  author       = {K{\"o}kten, Esma and Parmer, Gabriel and Brandenburg, Bj{\"o}rn B.},
+  title        = {{SPR}: Shielded Processor Reservations with Bounded Management Overhead},
+  year         = {2025},
+  url          = {https://people.mpi-sws.org/~bbb/papers/pdf/rtas25-spr.pdf},
+  note         = {Venue (RTAS 2025) inferred from file name, unverified. Accessed 2026-12-14}
+}
+
+@inproceedings{drl-raghavan2007,
+  author    = {Raghavan, Barath and Vishwanath, Kashi and Ramabhadran, Sriram and Yocum, Kenneth and Snoeren, Alex C.},
+  title     = {Cloud Control with Distributed Rate Limiting},
+  booktitle = {Proceedings of ACM SIGCOMM 2007},
+  address   = {Kyoto, Japan},
+  pages     = {337--348},
+  year      = {2007},
+  isbn      = {978-1-59593-713-1},
+  url       = {https://raghavan.usc.edu/papers/drl-sigcomm07.pdf},
+  note      = {DOI not seen. Accessed 2026-12-14}
+}
+
+@inproceedings{drl-stanojevic2008,
+  author    = {Stanojevi{\'c}, Rade and Shorten, Robert},
+  title     = {Fully Decentralized Emulation of Best-Effort and Processor Sharing Queues},
+  booktitle = {Proceedings of ACM SIGMETRICS 2008},
+  address   = {Annapolis, Maryland, USA},
+  year      = {2008},
+  doi       = {10.1145/1375457.1375501},
+  url       = {https://mural.maynoothuniversity.ie/id/eprint/1732/1/C3PD2R2_0.pdf},
+  note      = {Accessed 2026-12-14}
+}
+
+@inproceedings{drl-kumar2015,
+  author    = {Kumar, Alok and others},
+  title     = {{BwE}: Flexible, Hierarchical Bandwidth Allocation for {WAN} Distributed Computing},
+  booktitle = {Proceedings of ACM SIGCOMM 2015},
+  address   = {London, UK},
+  pages     = {1--14},
+  year      = {2015},
+  doi       = {10.1145/2785956.2787478},
+  note      = {Metadata and abstract only; full author list not verified}
+}
+
+@article{drl-girard1992,
+  author  = {Girard, Jean-Yves and Scedrov, Andre and Scott, Philip J.},
+  title   = {Bounded linear logic: a modular approach to polynomial-time computability},
+  journal = {Theoretical Computer Science},
+  volume  = {97},
+  number  = {1},
+  pages   = {1--66},
+  year    = {1992},
+  note    = {Metadata via researchr / TCS bibliography; DOI not seen}
+}
+
+@misc{drl-bip68,
+  author       = {Friedenbach, Mark and BtcDrak and Dorier, Nicolas and kinoshitajona},
+  title        = {{BIP} 68: Relative lock-time using consensus-enforced sequence numbers},
+  howpublished = {Bitcoin Improvement Proposal},
+  year         = {2015},
+  url          = {https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki},
+  note         = {Authors and assigned date 2015-05-28 verified; exact title not re-checked. Accessed 2026-12-14}
 }
