@@ -13,7 +13,7 @@ expressibility). Cycle-2 status follows below, unchanged except where marked._
    - correspondence with the prose reviewed independently (faithful, non-vacuous).
    See `formal/lean/SPEC.md` for what each Lean statement does *not* cover.
 2. **An expressibility framework is in place.** It consists of a finite spend-context model,
-   assert-only atom vocabularies per primitive family, a policy language, and a complete
+   assert-only atom vocabularies per primitive family, a policy language, and a (vocabulary-)complete
    finite-model decision procedure. The procedure is the classical closure / most-specific-
    conjunction argument and comes with checkable non-realizability certificates. CEGIS agrees on
    every cell (EXP-023).
@@ -23,7 +23,7 @@ expressibility). Cycle-2 status follows below, unchanged except where marked._
    - L2: no expiry without an upper-bound primitive.
    - L4: CCV alone cannot cap a withdrawal, for `1 ≤ B < in`.
    - L5: CCV + TXHASH caps it safe+live for every amount.
-   - L6: CTV and CCV are incomparable (one direction is a sketch).
+   - L6: CTV and CCV are incomparable for safe+live (one direction is a sketch). The exact form of L6 was withdrawn after the v2 re-review.
    - L3 (CTV cannot recurse) is a proof sketch under SHA-256 preimage resistance.
    - Exact realization of the cap with finitely many leaves is open (conjecture C-L5).
 4. **Novelty is modest, as assessed independently.** R1 is a known technique. L1, L2 and L4/L5 are
@@ -31,7 +31,7 @@ expressibility). Cycle-2 status follows below, unchanged except where marked._
    instance/uniform pitfall and the mechanization could together make a workshop or SoK paper
    (`research/paper-outline.md`).
 5. **No new opcode is justified.** The minimal sets for the rate-limited budget are
-   {CSV, CCV, TXHASH} (safe+live, numbered BIPs) or 64-bit amount comparison (exact). Both are
+   {CSV, CCV, TXHASH} (safe+live, numbered BIPs) or 64-bit amount introspection (exact, assuming a multi-output sum in script). Both are
    already proposed.
 
 ## Cycle 3: hypotheses

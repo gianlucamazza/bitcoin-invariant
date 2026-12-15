@@ -62,9 +62,25 @@ and the decision procedure exploits it.
 - **Uniform semantics** lets `in_amt` range over several values, and a program must be correct
   for all of them.
 
-Uniform semantics is **required** for any program that can recreate itself through a `SELF`
+Uniform semantics is **required** for any program that is *meant to* recreate itself through a `SELF`
 output: the successor runs *the same program* with a different amount. A program that pins the
 successor amount to a constant is correct for one step and wrong for the next.
+
+*Qualification (v2 re-review, F4).* The primary semantics uses instance semantics for
+`sweep_cold` and `vault`. Some of their programs also accept SELF outputs, and EXP-021's sampled
+validation shows those programs unsafe at other amounts (93–1460 of 20,000 samples). This is
+expected, because those policies are not recursive. It is nevertheless reported here, because
+such a program must not be deployed at an amount it was not compiled for.
+
+*Scope (F8).* "Complete decision procedure" means complete *for the modelled atom vocabulary*.
+The CCV vocabulary covers a subset of BIP 443 leaf shapes, at most two checks. No negative
+result in `separation-results.md` relies on this completeness; those results are proved
+separately.
+
+*INTRO64 (F9).* The atom `outflow ≤ a` sums over every SELF output. A script would need a loop
+over outputs to compute that sum, and no script construction for it is given here. The E5
+"exact" results therefore assume such a sum is computable in script. This is a modelling
+assumption.
 
 This distinction was *discovered while running cycle 3*. The first matrix run used instance
 semantics only, and it accepted such programs; see the journal for 2026-12-15 and

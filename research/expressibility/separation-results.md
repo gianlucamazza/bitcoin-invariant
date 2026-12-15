@@ -120,12 +120,23 @@ alone realizes the policy, because "nothing leaves" is a relative constraint. Th
 No constant `B` appears in any CCV check. That is the root cause, and it agrees with
 `ccv-amount-review.md`.
 
+**Completeness of the case analysis (v2 re-review, F7).** The enumeration above omits two
+cases: checks evaluated after the residual has reached 0, and repeated outputs. Both fail in the
+same way. After a deduct leaves residual `r`, every later check on output 0 or 1 is satisfied at
+`d` whenever it is satisfied at `h`:
+- a default check needs `amt ≥ r`, and `d` puts all value on one output;
+- a deduct check needs `amt ≤ r`, and the deduct order is the same.
+
+The re-reviewer checked this argument and confirmed the conclusion by bounded enumeration: 0
+counterexamples in 1,154,835 accepted cases, with up to 3 checks in every mode, output indices
+0–2 and `in = 2..6`.
+
 **Independent check.** The reviewer re-implemented the BIP 443 pseudocode and enumerated every
 CCV leaf of up to 5 checks, with repeated outputs, ignore modes, a third output and
 `in = 1..6`. No counterexample was found for `B ≥ 1` with one covenant input. This is *bounded
 verification* supporting the proof.
 
-## L5 — CCV + TXHASH realizes the cap safe+live (uniformly) but not exactly — formal proof
+## L5 — CCV + TXHASH realizes the cap safe+live for every amount — formal proof (one covenant input); exactness open (conjecture C-L5)
 
 **Construction.** The leaf is
 `auth(hot) ∧ CCV[deduct(o₁, key=*), default(o₀, SELF)] ∧ TXHASH(amt[1] = B)`.
@@ -137,8 +148,10 @@ verification* supporting the proof.
 So `outflow = in − self_amt ≤ B`. That bounds the covenant's own outflow, and the bound holds for
 any `in`, because no constant depends on `in`.
 
-**Liveness.** The honest withdrawal of exactly `B` and the no-withdrawal leaf `CCV[default(o₀,
-SELF)]` are both accepted. Withdrawals of less than `B` need one leaf per amount (up to `B + 1`
+**Liveness.** The honest withdrawal of exactly `B` and the no-withdrawal leaf
+`auth(hot) ∧ CCV[default(o₀, SELF)]` are both accepted. *Correction (v2 re-review, F6):* the
+earlier text omitted `auth(hot)`. Without it, an unsigned `[SELF: in]` would be accepted, and that
+context is outside `spend_limit`. Withdrawals of less than `B` need one leaf per amount (up to `B + 1`
 leaves), or exact-`B` chunks.
 
 **Exactness — revised twice; current status: open (conjecture).**
@@ -161,15 +174,22 @@ leaf per covenant amount, which is the same as compiling per instance.
 - **CTV realizes something CCV cannot:** `single_input`, safe+live. The CTV template commits to
   the input count, while CCV atoms are invariant under adding an extra input (the L1 argument
   applied to `extra_in`).
-- **CCV realizes something CTV cannot:** `conserve`, exactly. One leaf `CCV[default(o₀, SELF)]`
-  does it for every amount, whereas CTV cannot do it at all (L3).
+- **CCV realizes something CTV cannot:** `conserve`, **safe+live**. One leaf
+  `CCV[default(o₀, SELF)]` is safe and accepts the honest spend for every amount. CTV cannot
+  require a SELF successor at all (L3).
+- *Correction (v2 re-review, F1):* an earlier version said this leaf realizes `conserve`
+  **exactly**. That is false. It rejects in-policy contexts such as `[SELF/state 1: 3]` (a state
+  change), `[SELF: 1, SELF: 2]` (a split) and `[ANY: 0, SELF: 3]`. EXP-021's exact program for
+  this cell has 8 leaves, and it is exact only inside the finite model (EXP-025 shows misses
+  outside it). Exact realization of `conserve` by a finite CCV program over all amounts and
+  output shapes is **not established**.
 
 ## Summary of the class relations
 
 | Relation | Evidence |
 |---|---|
 | E0 ⊊ E2 | L1 + `sweep_cold` / `single_input` safe+live in CTV |
-| E0 ⊊ E4 | L1 + `conserve` exact in CCV |
+| E0 ⊊ E4 | L1 + `conserve` safe+live in CCV (one leaf, every amount) |
 | E2 ⊥ E4 (incomparable) | L6 |
 | E4 ⊊ E4 + TXHASH | L4 (B ≥ 1) + L5 (safe+live) |
 | E6 (EXPIRY) ⊥ every covenant class | L2, and EXPIRY realizes no output policy (L1 argument) |

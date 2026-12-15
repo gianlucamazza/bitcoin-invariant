@@ -260,7 +260,9 @@ def cegis(engine: Engine, mode: str, max_iter: int | None = None) -> dict[str, A
     """
     s, P = engine.s, engine.P
     tg = engine.targets(mode)
-    if max_iter is None:  # every iteration adds a distinct example: this bound is never hit
+    # Not a termination proof: re-added positives are not new. The bound was never hit in EXP-023;
+    # if it is, the result is "unknown", never a false verdict.
+    if max_iter is None:
         max_iter = 2 * s.O * s.M + 1
     if not tg:
         return {"outcome": "realized", "iterations": 0, "examples": 0}

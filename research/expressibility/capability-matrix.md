@@ -32,18 +32,19 @@ covenant input.
 | E2 +CTV | nn | YY | YY | nn | nn | YY | nn | nY | nn | nn | nY | nY |
 | E3 +TXHASH | nn | YY | YY | nn | nn | YY | nn | YY | nn | nn | YY | YY |
 | E3 +TXHASHX* | nn | YY | YY | nY† | nn | YY | nY† | YY | nY† | nn | YY | YY |
-| E4 +CCV | YY | YY | YY | YY | nn | YY | nn | nn | nn | YY | YY | YY |
-| E4 +CCV+CTV | YY | YY | YY | YY | nn | YY | nn | nY | nn | YY | YY | YY |
-| E4 +CCV+TXHASH | YY | YY | YY | YY | nn | YY | Y†Y† | YY | Y†Y† | YY | YY | YY |
-| E5 +CAT+CSFS* | YY | YY | YY | YY | nn | YY | YY | YY | YY | nn | YY | YY |
-| E5 +INTRO64 | YY | YY | YY | YY | nn | YY | YY | YY | YY | YY | YY | YY |
+| E4 +CCV | YY | YY | YY | YY | nn | YY | nn | nn | nn | YY† | YY | YY |
+| E4 +CCV+CTV | YY | YY | YY | YY | nn | YY | nn | nY | nn | YY† | YY | YY |
+| E4 +CCV+TXHASH | YY | YY | YY | YY | nn | YY | Y†Y† | YY | Y†Y† | YY† | YY | YY |
+| E5 +CAT+CSFS* | Y†Y† | YY | YY | YY | nn | YY | YY | YY | YY | nn | YY | YY |
+| E5 +INTRO64 | Y†Y† | YY | YY | YY | nn | YY | YY | YY | YY | YY | YY | YY |
 | E6 +EXPIRY | nn | YY | YY | nn | YY | YY | nn | nn | nn | nn | nn | nn |
 
 `*` marks a modelling assumption that was **not** verified against a specification
 (`formal-model.md` §3).
 
-`†` marks a synthesized program that is **unsafe beyond the synthesis amounts**. The sampled
-validation over amounts 1..6 found 7 such programs. The cause is a boundary artefact:
+`†` marks a synthesized program that is **unsafe outside the synthesis universe**. EXP-025 v2
+found 14 such programs; 7 of them were also flagged by EXP-021's sampled amount validation. The
+other 7 fail on output count or state value, not amount. The cause is a boundary artefact:
 - The leaf `TXHASH.amt[0]=3 ∧ SELF ∧ sig(hot)` is safe while the largest covenant amount is 4,
   because outflow ≤ 1.
 - At `in = 5`, the same leaf lets outflow reach 2.
@@ -70,16 +71,16 @@ The v1 matrix, with amounts {2, 3} and no TXHASH input values, is in
 | Taproot / Miniscript | same as above. Miniscript compiles a subset of tapscript, so it adds nothing to expressibility. | | | | | | L1, L2; Miniscript compiler is not complete (program-synthesis prior art) |
 | Presigned trees (E1) | **F + A[SETUP]**: enumerate amounts and steps | **A[SETUP]** | **F + A[SETUP]** | **F + A[SETUP]** | **A[SETUP]** (SIGHASH_ALL commits inputs) | **I** | observational equivalence to CTV + key deletion |
 | CTV | **F**: NEXT-stage chains, no SELF (L3) | **C** safe+live (exact: n) | **F** | **F** | **C** safe+live | **I** | EXP-021, L3 (sketch), L2 |
-| CCV | **I** for an absolute cap (L4); the spacing part is C (T8 lineage) | **C** exact | **C** exact | **C** exact | **n (model)**, **I** by the L1-style extra-input argument | **I** | EXP-021, L4, L6, L2 |
+| CCV | **I** for an absolute cap (L4); the spacing part is C (T8 lineage) | **C** safe+live; exact in finite model only | **C** safe+live (one-leaf construction, L6); exact in finite model only | finite model only: `state_step` safe+live program unsafe outside it (EXP-025); `attenuate` exact in finite model | **n (model)**, **I** by the L1-style extra-input argument | **I** | EXP-021, L4, L6, L2 |
 | TXHASH (with input values) | **n (model)** | **C** exact per instance | **n (model)** | **n (model)** | **C** exact | **I** | EXP-021 v2 |
-| CCV + TXHASH | **C** safe+live (L5, general); exact: finite-model only, by enumerating input values; general exactness is open (conjecture C-L5) | **C** | **C** | **C** | **C** | **I** | EXP-021 v2, L5 |
+| CCV + TXHASH | **C** safe+live (L5, general); exact: finite-model only, by enumerating input values; general exactness is open (conjecture C-L5) | as CCV | as CCV | as CCV | **C** exact per instance | **I** | EXP-021 v2, L5 |
 | CAT (alone) | **?** (not modelled separately) | **?** | **?** | **?** | **?** | **I** | ColliderScript-style constructions are Unverified |
 | CSFS (alone) | not a covenant; behaves as an oracle signature | | | | | **I** | literature |
 | CAT + CSFS | **A[construction]**: modelled as E5 | **A** | **A** | **A**; state change n (model) | **A** | **I** | CATCSFS\* modelling claim; Liu et al. preprint covers CTV emulation only |
 | APO (BIP 118) | **F** | **C/A** (CTV-like) | **F** | **F** | **C** | **I** | literature, not computed |
 | OP_VAULT (BIP 345) | **I** for an amount cap; spacing C | **C** (purpose-built) | partial | **n** | **?** | **I** | literature: CCV generalizes OP_VAULT |
 | Simplicity | **C** within a spend: any finitary function | **C** | **C** | **C** | **C** | **I** unless the chain exposes an upper time bound | Coq theorem (literature); recursion via its introspection jets not reviewed |
-| Elements-style introspection (INTRO64) | **C** exact | **C** | **C** | **C** | **C** | **I** | EXP-021 |
+| Elements-style introspection (INTRO64) | **C** exact, assuming the multi-output sum is computable in script (`formal-model.md`, F9) | **C** | **C** | state machine: finite model; attenuate: **unsafe** outside the finite model (EXP-025) | **C** | **I** | EXP-021 |
 | Hypothetical EXPIRY | — | — | — | — | — | **C** | L2 |
 
 Rows CAT alone, CSFS alone, APO, OP_VAULT and Simplicity are classified from the literature only.
@@ -100,6 +101,9 @@ oracle in larger universes:
   - INTRO64 and CAT+CSFS `attenuate`.
 - Every disagreement is explained by a universe parameter: amount, state value, output count or
   extra input. This meets the H21 criterion.
+- Caveat (v2 re-review, F5): the classifier reports UNEXPLAINED only for a context *inside* the
+  synthesis universe, which can only happen through an engine bug. H21 is therefore a weak test.
+  It checks the engine's consistency, not the generality of its programs.
 
 **Reading.**
 - Finite-model *constructions* are bounded evidence. They over-fit the universe: they drop guards
@@ -107,7 +111,8 @@ oracle in larger universes:
 - Only the paper constructions are general:
   - L5 for CCV + TXHASH safe+live;
   - the single INTRO64 atom `outflow ≤ B`;
-  - the single CCV atom `default(o₀, SELF)` for `conserve`.
+  - the single CCV atom `default(o₀, SELF)` for `conserve`, which is **safe+live only, not
+    exact** (v2 re-review, F1).
 - A remedy for future versions: check safety over a *sentinel* universe that is larger than the
   target universe.
 
