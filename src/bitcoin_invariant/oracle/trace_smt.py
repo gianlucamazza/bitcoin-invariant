@@ -62,7 +62,7 @@ def smt_violation(
     progs: tuple[str, ...] = ("SELF", "ANY", "HOT"),
     max_outs: int = 2,
 ) -> dict[str, Any]:
-    import z3  # type: ignore[import-untyped]
+    import z3  # type: ignore[import-untyped, import-not-found, unused-ignore]
 
     ctxs = _contexts(accept, a0, horizon, progs, max_outs, split)
     if not ctxs:
