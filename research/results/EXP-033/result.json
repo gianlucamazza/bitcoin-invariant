@@ -1,0 +1,279 @@
+{
+  "disagreements": [],
+  "hypotheses": [
+    "H29"
+  ],
+  "id": "EXP-033",
+  "programs": 38,
+  "question": "Does an independent SMT encoding agree with the trace checker?",
+  "rows": [
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 1218,
+      "program": "EXP-027 T8",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 3759,
+      "program": "EXP-028 rows E0 tapscript rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 3759,
+      "program": "EXP-028 rows E2 +CTV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 400,
+      "program": "EXP-028 rows E3 +TXHASH rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 100,
+      "program": "EXP-028 rows E3 +TXHASHX* leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 1023,
+      "program": "EXP-028 rows E3 +TXHASHX* minimized",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 3354,
+      "program": "EXP-028 rows E4 +CCV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 3354,
+      "program": "EXP-028 rows E4 +CCV+CTV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 100,
+      "program": "EXP-028 rows E4 +CCV+TXHASH leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 1023,
+      "program": "EXP-028 rows E4 +CCV+TXHASH minimized",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 100,
+      "program": "EXP-028 rows E5 +CAT+CSFS* leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 1383,
+      "program": "EXP-028 rows E5 +CAT+CSFS* minimized",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 100,
+      "program": "EXP-028 rows E5 +INTRO64 leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 1383,
+      "program": "EXP-028 rows E5 +INTRO64 minimized",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 1611,
+      "program": "EXP-028 rows E6 +EXPIRY rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 502,
+      "program": "EXP-028 rows no-CSV {SIG,CLTV,CCV,TXHASH} rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 5012,
+      "program": "EXP-029 exact_reset E0 tapscript rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 5012,
+      "program": "EXP-029 exact_reset E2 +CTV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 440,
+      "program": "EXP-029 exact_reset E3 +TXHASH rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 110,
+      "program": "EXP-029 exact_reset E3 +TXHASHX* rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 4499,
+      "program": "EXP-029 exact_reset E4 +CCV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 4499,
+      "program": "EXP-029 exact_reset E4 +CCV+CTV rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 278,
+      "program": "EXP-029 exact_reset E4 +CCV+TXHASH rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 110,
+      "program": "EXP-029 exact_reset E5 +CAT+CSFS* rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 110,
+      "program": "EXP-029 exact_reset E5 +INTRO64 rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 537,
+      "program": "EXP-029 exact_reset E6 +EXPIRY rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 6,
+      "program": "EXP-029 exact_reset E6' +EXPIRY+CCV+TXHASH leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 6,
+      "program": "EXP-029 exact_reset E6' +EXPIRY+INTRO64 leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 126,
+      "program": "EXP-029 safety_only {CSV,CCV,TXHASH} leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 126,
+      "program": "EXP-029 safety_only {CSV,INTRO64} leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 450,
+      "program": "EXP-030 b_withdraw_to_ANY E4 +CCV+TXHASH rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 168,
+      "program": "EXP-030 b_withdraw_to_ANY E5 +INTRO64 rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 567,
+      "program": "EXP-030 b_withdraw_to_ANY {CSV,CCV,TXHASH} rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": true,
+      "contexts": 210,
+      "program": "EXP-030 b_withdraw_to_ANY {CSV,INTRO64} rejected_leaves",
+      "smt": true
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 50,
+      "program": "EXP-030 c_withdraw_to_HOT E4 +CCV+TXHASH leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 50,
+      "program": "EXP-030 c_withdraw_to_HOT E5 +INTRO64 leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 63,
+      "program": "EXP-030 c_withdraw_to_HOT {CSV,CCV,TXHASH} leaves",
+      "smt": false
+    },
+    {
+      "agree": true,
+      "checker": false,
+      "contexts": 63,
+      "program": "EXP-030 c_withdraw_to_HOT {CSV,INTRO64} leaves",
+      "smt": false
+    }
+  ],
+  "verdict": "H29 supported",
+  "version": 1
+}

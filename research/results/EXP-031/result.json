@@ -1,0 +1,64 @@
+{
+  "families": [
+    "SIG",
+    "CLTV",
+    "CSV",
+    "CTV",
+    "TXHASH",
+    "CCV",
+    "INTRO64",
+    "EXPIRY"
+  ],
+  "hypotheses": [
+    "H27"
+  ],
+  "id": "EXP-031",
+  "minimal_sets": [
+    [
+      "CCV",
+      "CLTV",
+      "EXPIRY",
+      "TXHASH"
+    ],
+    [
+      "CCV",
+      "CSV",
+      "TXHASH"
+    ],
+    [
+      "CLTV",
+      "EXPIRY",
+      "INTRO64"
+    ],
+    [
+      "CSV",
+      "INTRO64"
+    ]
+  ],
+  "predicted": [
+    [
+      "CCV",
+      "CLTV",
+      "EXPIRY",
+      "TXHASH"
+    ],
+    [
+      "CCV",
+      "CSV",
+      "TXHASH"
+    ],
+    [
+      "CLTV",
+      "EXPIRY",
+      "INTRO64"
+    ],
+    [
+      "CSV",
+      "INTRO64"
+    ]
+  ],
+  "question": "Inclusion-minimal primitive sets for the window invariant",
+  "subsets_decided": 160,
+  "verdict": "H27 supported",
+  "version": 1
+}

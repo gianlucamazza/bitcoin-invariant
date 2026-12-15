@@ -1,0 +1,257 @@
+{
+  "calendar_worst": {
+    "calendar_max_py": 1,
+    "value": 1,
+    "witness": [
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "hypotheses": [
+    "H23"
+  ],
+  "id": "EXP-027",
+  "model": "TraceModel(A0=3, H=8, k=4, split=False, progs=('SELF', 'ANY', 'HOT'), max_outs=2)",
+  "oracle_disagreements": 0,
+  "oracle_rows": [
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Window(W=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Window(W=3, L=2)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Calendar(P=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Window(W=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Window(W=3, L=2)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Calendar(P=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Window(W=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Window(W=3, L=2)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Calendar(P=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Window(W=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Window(W=3, L=2)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Calendar(P=2, L=1)",
+      "split": false
+    },
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Window(W=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Window(W=3, L=2)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "T8",
+      "spec": "Calendar(P=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Window(W=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Window(W=3, L=2)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "no_csv",
+      "spec": "Calendar(P=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Window(W=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Window(W=3, L=2)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "older1",
+      "spec": "Calendar(P=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Window(W=2, L=1)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Window(W=3, L=2)",
+      "split": true
+    },
+    {
+      "agree": true,
+      "program": "cltv_only",
+      "spec": "Calendar(P=2, L=1)",
+      "split": true
+    }
+  ],
+  "program": [
+    [
+      "sig(hot)",
+      "older(2)",
+      "INTRO64.outflow<=1"
+    ]
+  ],
+  "question": "Does the bounded trace checker agree with T8 and an independent oracle?",
+  "verdict": "H23 supported (EXP-027 part)",
+  "version": 1,
+  "window_rows": [
+    {
+      "W": 1,
+      "max_window": 1,
+      "ok": true,
+      "predicted": 1,
+      "windows_py": 1,
+      "witness": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "W": 2,
+      "max_window": 1,
+      "ok": true,
+      "predicted": 1,
+      "windows_py": 1,
+      "witness": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "W": 3,
+      "max_window": 2,
+      "ok": true,
+      "predicted": 2,
+      "windows_py": 2,
+      "witness": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "W": 4,
+      "max_window": 2,
+      "ok": true,
+      "predicted": 2,
+      "windows_py": 2,
+      "witness": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "W": 5,
+      "max_window": 3,
+      "ok": true,
+      "predicted": 3,
+      "windows_py": 3,
+      "witness": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    }
+  ]
+}

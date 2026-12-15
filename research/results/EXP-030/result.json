@@ -1,0 +1,665 @@
+{
+  "a_fragmentation": {
+    "oracle_agrees": true,
+    "trace": [
+      [
+        2,
+        "Ctx(in_amt=3, in_data=0, age=2, height=2, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=2, prog='SELF', data=0),))"
+      ],
+      [
+        4,
+        "Ctx(in_amt=2, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=1, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+      ],
+      [
+        6,
+        "Ctx(in_amt=1, in_data=0, age=2, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0),))"
+      ],
+      [
+        6,
+        "Ctx(in_amt=1, in_data=0, age=2, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0),))"
+      ]
+    ],
+    "violation_found": true
+  },
+  "b_withdraw_to_ANY": {
+    "E4 +CCV+TXHASH": {
+      "checks": 3332,
+      "choices": 3332,
+      "counterexample": [
+        [
+          2,
+          "Ctx(in_amt=3, in_data=0, age=2, height=2, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=2, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          4,
+          "Ctx(in_amt=2, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=1, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          6,
+          "Ctx(in_amt=1, in_data=0, age=4, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ],
+        [
+          6,
+          "Ctx(in_amt=1, in_data=0, age=2, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ]
+      ],
+      "counterexample_len": 4,
+      "oracle_agrees": true,
+      "outcome": "none_within_bounds",
+      "rejected_leaves": [
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=3",
+          "TXHASH.amt[0]=2",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=2",
+          "TXHASH.amt[0]=1",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "after(5)",
+          "after(6)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=1",
+          "TXHASH.amt[0]=0",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ]
+      ],
+      "states": 16660
+    },
+    "E5 +INTRO64": {
+      "checks": 1,
+      "choices": 1,
+      "counterexample": [
+        [
+          2,
+          "Ctx(in_amt=3, in_data=0, age=2, height=2, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=2, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          4,
+          "Ctx(in_amt=2, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=1, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          6,
+          "Ctx(in_amt=1, in_data=0, age=4, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ],
+        [
+          6,
+          "Ctx(in_amt=1, in_data=0, age=2, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ]
+      ],
+      "counterexample_len": 4,
+      "oracle_agrees": true,
+      "outcome": "none_within_bounds",
+      "rejected_leaves": [
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]>=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "after(5)",
+          "after(6)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]<=0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.amt[1]>=in",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ]
+      ],
+      "states": 5
+    },
+    "{CSV,CCV,TXHASH}": {
+      "checks": 3332,
+      "choices": 3332,
+      "counterexample": [
+        [
+          2,
+          "Ctx(in_amt=3, in_data=0, age=2, height=2, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=2, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          4,
+          "Ctx(in_amt=1, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          4,
+          "Ctx(in_amt=2, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=1, prog='ANY', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ]
+      ],
+      "counterexample_len": 3,
+      "oracle_agrees": true,
+      "outcome": "none_within_bounds",
+      "rejected_leaves": [
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=3",
+          "TXHASH.amt[0]=2",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=2",
+          "TXHASH.amt[0]=1",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=1",
+          "TXHASH.amt[0]=0",
+          "TXHASH.amt[1]=1",
+          "ccv.in_data=0",
+          "ccv[o1:*/0/m1;o0:*/0/m1]"
+        ]
+      ],
+      "states": 19516
+    },
+    "{CSV,INTRO64}": {
+      "checks": 1,
+      "choices": 1,
+      "counterexample": [
+        [
+          2,
+          "Ctx(in_amt=3, in_data=0, age=2, height=2, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=1, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          4,
+          "Ctx(in_amt=1, in_data=0, age=2, height=4, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='SELF', data=0)))"
+        ],
+        [
+          5,
+          "Ctx(in_amt=1, in_data=0, age=3, height=5, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ],
+        [
+          6,
+          "Ctx(in_amt=1, in_data=0, age=2, height=6, signers=frozenset({'hot'}), extra_in=0, outs=(Out(amt=0, prog='SELF', data=0), Out(amt=1, prog='ANY', data=0)))"
+        ]
+      ],
+      "counterexample_len": 4,
+      "oracle_agrees": true,
+      "outcome": "none_within_bounds",
+      "rejected_leaves": [
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]>=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]<=0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.amt[1]>=in",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ]
+      ],
+      "states": 7
+    }
+  },
+  "c_withdraw_to_HOT": {
+    "E4 +CCV+TXHASH": {
+      "checks": 1,
+      "leaves": [
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=3",
+          "TXHASH.amt[0]=2",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=2",
+          "TXHASH.amt[0]=1",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "after(5)",
+          "after(6)",
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=1",
+          "TXHASH.amt[0]=0",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ]
+      ],
+      "oracle_agrees": true,
+      "outcome": "found",
+      "sentinel_safe": true,
+      "states": 13
+    },
+    "E5 +INTRO64": {
+      "checks": 1,
+      "leaves": [
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]>=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "sig(hot)",
+          "after(1)",
+          "after(2)",
+          "after(3)",
+          "after(4)",
+          "after(5)",
+          "after(6)",
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]<=0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.amt[1]>=in",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ]
+      ],
+      "oracle_agrees": true,
+      "outcome": "found",
+      "sentinel_safe": true,
+      "states": 13
+    },
+    "{CSV,CCV,TXHASH}": {
+      "checks": 1,
+      "leaves": [
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=3",
+          "TXHASH.amt[0]=2",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=2",
+          "TXHASH.amt[0]=1",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "TXHASH.n_in=1",
+          "TXHASH.n_out=2",
+          "TXHASH.in1_value=0",
+          "TXHASH.in_value=1",
+          "TXHASH.amt[0]=0",
+          "TXHASH.amt[1]=1",
+          "TXHASH.prog[1]=HOT",
+          "ccv.in_data=0",
+          "ccv[o0:SELF/0/m1]"
+        ]
+      ],
+      "oracle_agrees": true,
+      "outcome": "found",
+      "sentinel_safe": true,
+      "states": 13
+    },
+    "{CSV,INTRO64}": {
+      "checks": 1,
+      "leaves": [
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]>=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]>=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ],
+        [
+          "older(1)",
+          "older(2)",
+          "INTRO64.n_in=1",
+          "INTRO64.n_out=2",
+          "INTRO64.out[0]=SELF/same",
+          "INTRO64.out[0]=SELF/0",
+          "INTRO64.amt[0]<=0",
+          "INTRO64.amt[0]>=0",
+          "INTRO64.amt[0]<=1",
+          "INTRO64.amt[0]<=2",
+          "INTRO64.amt[0]<=3",
+          "INTRO64.out[1]=HOT",
+          "INTRO64.amt[1]>=0",
+          "INTRO64.amt[1]<=1",
+          "INTRO64.amt[1]>=1",
+          "INTRO64.amt[1]<=2",
+          "INTRO64.amt[1]<=3",
+          "INTRO64.amt[1]>=in",
+          "INTRO64.outflow<=1",
+          "INTRO64.outflow<=2",
+          "INTRO64.outflow<=3",
+          "INTRO64.in_data=0"
+        ]
+      ],
+      "oracle_agrees": true,
+      "outcome": "found",
+      "sentinel_safe": true,
+      "states": 13
+    }
+  },
+  "hypotheses": [
+    "H25"
+  ],
+  "id": "EXP-030",
+  "model": "TraceModel(A0=3, H=8, k=4, split=True, progs=('SELF', 'ANY', 'HOT'), max_outs=2)",
+  "question": "Window limits under a fragmenting (split) adversary",
+  "spec": "Window(W=2, L=1)",
+  "verdict": "H25 supported",
+  "version": 1
+}
