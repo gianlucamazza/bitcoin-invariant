@@ -1,0 +1,11 @@
+name = "bitcoin-invariant-formal"
+version = "0.1.0"
+defaultTargets = ["BitcoinInvariant", "Temporal"]
+
+# Core Lean 4 only: no Mathlib or other dependencies (smaller trusted base, reproducible builds).
+
+[[lean_lib]]
+name = "BitcoinInvariant"
+
+[[lean_lib]]
+name = "Temporal"

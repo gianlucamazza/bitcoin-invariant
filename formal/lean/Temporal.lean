@@ -8,7 +8,7 @@
   *statements with proof attempts*, not evidence.
 -/
 
-namespace BitcoinInvariant
+namespace BitcoinInvariant.Cycle2Draft
 
 /-- A list of withdrawal heights is `D`-spaced if each successive pair is at least `D` apart.
     This is what BIP 68 (relative lock `D` on the unique successor) enforces for a serialized
@@ -19,7 +19,7 @@ def Spaced (D : Nat) : List Nat → Prop
   | a :: b :: rest => a + D ≤ b ∧ Spaced D (b :: rest)
 
 /-- Two distinct withdrawals of a spaced chain cannot share a window of `D` consecutive heights. -/
-theorem pair_not_in_window (D x t₁ t₂ : Nat) (hD : 1 ≤ D) (hgap : t₁ + D ≤ t₂)
+theorem pair_not_in_window (D x t₁ t₂ : Nat) (hgap : t₁ + D ≤ t₂)
     (h₁ : x ≤ t₁) (h₂ : t₂ + 1 ≤ x + D) : False := by
   omega
 
@@ -72,9 +72,7 @@ theorem t7_step_1x1 (a r c h t g ao ro co den w : Nat)
   have hmono : r * g ≤ r * (t - h) := Nat.mul_le_mul_left r hg
   have : min co ao = ao := Nat.min_eq_right hao
   rw [this]
-  have hmin : min c (a + r * g) ≤ min c (a + r * (t - h)) := by
-    apply Nat.min_le_min_left -- may need `Nat.min_le_min` depending on core version
-    omega
+  have hmin : min c (a + r * g) ≤ min c (a + r * (t - h)) := by omega
   omega
 
-end BitcoinInvariant
+end BitcoinInvariant.Cycle2Draft

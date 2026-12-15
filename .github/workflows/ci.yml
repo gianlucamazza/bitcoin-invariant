@@ -10,3 +10,12 @@ jobs:
       - run: make lint typecheck
       - run: make test
       - run: make experiments && git diff --exit-code -- research/results ':(exclude)research/results/**/provenance.json'
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.11 --all-groups --locked
+      - run: curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --no-modify-path --default-toolchain none
+      - run: make lean
+      - run: git diff --exit-code -- formal/lean/axioms.json formal/lean/BitcoinInvariant/Vectors.lean

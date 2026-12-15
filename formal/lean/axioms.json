@@ -1,0 +1,133 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "count": 28,
+  "expected": 28,
+  "ok": true,
+  "theorems": {
+    "C_cal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cycle2Draft.t7_step_1x1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cycle2Draft.t8_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "S1_delay_preserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "S2_shift_preserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "S4_relative_separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T6_compression_false_with_relative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T6a_logical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T6a_packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T6b_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T7_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T7_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8_calendar_safety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8_clock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8_heights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8_mtp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "T8prime_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "capacity_from_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ceil_breaks_T7": [],
+    "ceil_exec": [
+      "propext"
+    ],
+    "ceil_not_sound": [],
+    "exact_sound": [],
+    "floor_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inherit_breaks_T7": [],
+    "inherit_exec": [
+      "propext"
+    ],
+    "one_block_needs_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "step_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "violations": {}
+}
