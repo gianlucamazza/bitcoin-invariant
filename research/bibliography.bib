@@ -2516,7 +2516,7 @@
   howpublished = {\url{https://eprint.iacr.org/2024/1768}},
   year = {2024},
   urldate = {2026-12-15},
-  note = {Exact title and authors Unverified (ePrint returned HTTP 403). Blog: https://paragraph.com/@ithmz.eth/introducing-bitguard-a-formal-verification-tool-for-bitvm-implementations}
+  note = {Superseded by syn-liu2024pushbutton and syn-liu2025programmable (cycle 4, read via mirror). Blog: https://paragraph.com/@ithmz.eth/introducing-bitguard-a-formal-verification-tool-for-bitvm-implementations}
 }
 
 @inproceedings{syn-klomp2018symbolic,
@@ -2636,4 +2636,265 @@
   url = {https://www.cs.utexas.edu/~isil/SmartPulse.pdf},
   urldate = {2026-12-15},
   note = {Metadata-only}
+}
+
+% ---- cycle 4 (cycle4-L1.bib, access date 2026-12-15)
+% Cycle 4, track L1. Access date for all URLs: 2026-12-15.
+% Only fields verified from the primary source are filled in. See cycle4-notes-L1.md.
+
+@misc{syn-liu2025programmable,
+  author       = {Hanzhi Liu and Jingyu Ke and Hongbo Wen and Luke Pearson and Robin Linus and Lukas George and Manish Bista and Hakan Karaku{\c{s}} and Domo and Junrui Liu and Yanju Chen and Yu Feng},
+  title        = {Programmable Bitcoin Verification via Synthesis-Aided Lifting},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2024/1768},
+  year         = {2024},
+  url          = {https://eprint.iacr.org/2024/1768},
+  urldate      = {2026-12-15},
+  note         = {Current version (last revision 2025-07-22 per ePrint history; preprint, CC BY). Fields as in the ePrint BibTeX export. PDF read from mirror https://opencryptology.org/2024/1768/versions/20260428T172000Z.pdf (ePrint PDF returned HTTP 403). Reports 104 benchmarks, 91 (88\%) solved = 86 proven safe + 5 proven unsafe, mean 23.57 s, 5 vulnerabilities. Unverified: the fourth revision listed by ePrint is not in the mirror and was not read.}
+}
+
+@misc{syn-liu2024pushbutton,
+  author       = {Hanzhi Liu and Jingyu Ke and Hongbo Wen and Robin Linus and Lukas George and Manish Bista and Hakan Karaku{\c{s}} and Domo and Junrui Liu and Yanju Chen and Yu Feng},
+  title        = {Push-Button Verification for {BitVM} Implementations},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2024/1768, versions of 2024-10-30 and 2024-11-11},
+  year         = {2024},
+  url          = {https://web.archive.org/web/20241030163330id_/https://eprint.iacr.org/2024/1768.pdf},
+  urldate      = {2026-12-15},
+  note         = {Earlier title and author list of ePrint 2024/1768 (Luke Pearson not yet an author). Read-PDF; Wayback and opencryptology.org copies are byte-identical. Reports 98 benchmarks, 92 (94\%) solved, mean 1.36 s. Names source repository https://github.com/RiemaLabs/pomelo, which returned 404 on the access date.}
+}
+
+@misc{syn-ithmz2024bitguardblog,
+  author       = {{ithmz.eth}},
+  title        = {Introducing {BitGuard}: A Formal Verification Tool for {BitVM} Implementations},
+  howpublished = {Blog post on paragraph.com},
+  year         = {2024},
+  url          = {https://paragraph.com/@ithmz.eth/introducing-bitguard-a-formal-verification-tool-for-bitvm-implementations},
+  urldate      = {2026-12-15},
+  note         = {datePublished 2024-11-22 (page JSON-LD). Read through a summarizing fetch tool. Reports 78 benchmarks, 83\%, 12.55 s, which match no ePrint version read. Unverified: the exact title capitalization was inferred from the URL slug, and the author's real name is unknown.}
+}
+
+@misc{syn-petukhov2023bsst,
+  author       = {Dmitry Petukhov},
+  title        = {{B'SST}: Bitcoin-like Script Symbolic Tracer},
+  howpublished = {Software, GitHub repository dgpv/bsst, version 0.1.4 (commit 150e60302d3d277947f55aacad135fc372987719)},
+  year         = {2023},
+  url          = {https://github.com/dgpv/bsst},
+  urldate      = {2026-12-15},
+  note         = {Copyright 2023 per README; repository created 2023-07-17; v0.1.4 commit dated 2024-09-09. License AGPL-3.0-or-later. Python $\geq$ 3.10, optional z3-solver. Not on PyPI.}
+}
+
+@misc{syn-bip379-c4,
+  author       = {Pieter Wuille and Andrew Poelstra and Sanket Kanjalkar and Antoine Poinsot and Ava Chow},
+  title        = {{BIP} 379: Miniscript},
+  howpublished = {Bitcoin Improvement Proposal, Status: Deployed},
+  year         = {2023},
+  url          = {https://github.com/bitcoin/bips/blob/master/bip-0379.md},
+  urldate      = {2026-12-15},
+  note         = {year = Assigned date (2023-10-10) from the BIP header. Read at bips commit a7f91321f2 (2026-11-17). The same BIP as syn-bip379 in research/bibliography.bib; this key records the re-read status.}
+}
+
+@misc{syn-rustminiscript-concrete,
+  title        = {rust-miniscript: src/policy/concrete.rs},
+  howpublished = {Source file, GitHub repository rust-bitcoin/rust-miniscript, master at commit adf262b349},
+  url          = {https://github.com/rust-bitcoin/rust-miniscript/blob/master/src/policy/concrete.rs},
+  urldate      = {2026-12-15},
+  note         = {License CC0-1.0 per GitHub API; latest tag miniscript-13.2.0. Unverified: no author field, because individual authorship of this file was not checked.}
+}
+
+@misc{syn-jacquot2023chaussette,
+  author       = {Vincent Jacquot and Benoit Donnet},
+  title        = {Chaussette: A Symbolic Verification of {Bitcoin} Scripts},
+  url          = {https://orbi.uliege.be/bitstream/2268/305862/1/paper.pdf},
+  urldate      = {2026-12-15},
+  note         = {Read-PDF, first two pages only. PDF creation date 2023-08-17. Unverified: venue and publication year.}
+}
+
+@misc{syn-bitcoincore-interpreter-c4,
+  title        = {Bitcoin Core: src/script/interpreter.cpp},
+  howpublished = {Source file, GitHub repository bitcoin/bitcoin, master; last commit touching the file 7ec6081eca (2026-11-29)},
+  url          = {https://github.com/bitcoin/bitcoin/blob/master/src/script/interpreter.cpp},
+  urldate      = {2026-12-15},
+  note         = {Read: OP\_CHECKSEQUENCEVERIFY case and GenericTransactionSignatureChecker::CheckSequence, used to compare B'SST's CSV model.}
+}
+
+% ---- cycle 4 (cycle4-L2.bib, access date 2026-12-15)
+% cycle4-L2.bib -- multi-transaction protocol synthesis / verification on UTXO chains.
+% Access date for all entries: 2026-12-15. Only fields verified from Crossref, arXiv,
+% the paper PDF, or the repository were recorded. See cycle4-notes-L2.md for check labels.
+% Existing keys reused (NOT redefined here): syn-bartoletti2018bitml, sx-atzei2019bitmltool,
+% sx-bartoletti2020renegotiation, sx-bartoletti2020unchained, sx-bartoletti2024illum.
+
+@inproceedings{syn-bartoletti2019liquidity,
+  author    = {Massimo Bartoletti and Roberto Zunino},
+  title     = {Verifying Liquidity of Bitcoin Contracts},
+  booktitle = {Principles of Security and Trust},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {222--247},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-17138-4_10},
+  note      = {Metadata-only (Crossref; abstract via Semantic Scholar API). Accessed 2026-12-15}
+}
+
+@article{syn-bartoletti2022recursive,
+  author  = {Massimo Bartoletti and Stefano Lande and Maurizio Murgia and Roberto Zunino},
+  title   = {Verifying liquidity of recursive Bitcoin contracts},
+  journal = {Logical Methods in Computer Science},
+  volume  = {18},
+  number  = {1},
+  eid     = {22},
+  pages   = {22:1--22:33},
+  year    = {2022},
+  doi     = {10.46298/lmcs-18(1:22)2022},
+  eprint  = {2011.14165},
+  archivePrefix = {arXiv},
+  url     = {https://lmcs.episciences.org/6943},
+  note    = {Read-PDF. Accessed 2026-12-15}
+}
+
+@inproceedings{syn-bellomarini2024strategic,
+  author    = {Luigi Bellomarini and Marco Favorito and Giuseppe Galano},
+  title     = {Strategic Reasoning for {BitML} Smart Contracts},
+  booktitle = {AI4CC-IPS-RCRA-SPIRIT 2024 (SPIRIT Workshop on Strategies, Prediction, Interaction, and Reasoning in Italy), Bolzano, Italy},
+  series    = {CEUR Workshop Proceedings},
+  volume    = {3883},
+  year      = {2024},
+  url       = {https://ceur-ws.org/Vol-3883/paper3_SPIRIT_Bellomarini.pdf},
+  note      = {Read-PDF (abstract, Sec. 1). Volume number taken from URL. Accessed 2026-12-15}
+}
+
+@inproceedings{syn-badaloni2025bitmlx,
+  author    = {Federico Badaloni and Sebastian Holler and Chrysoula Oikonomou and Pedro Moreno-Sanchez and Clara Schneidewind},
+  title     = {{BitMLx}: Secure Cross-Chain Smart Contracts for Bitcoin-Style Cryptocurrencies},
+  booktitle = {2025 IEEE 38th Computer Security Foundations Symposium (CSF)},
+  pages     = {316--330},
+  year      = {2025},
+  doi       = {10.1109/csf64896.2025.00017},
+  eprint    = {2501.17733},
+  archivePrefix = {arXiv},
+  note      = {Read-page (abstract). Accessed 2026-12-15}
+}
+
+@inproceedings{syn-finkbeiner2023reactive,
+  author    = {Bernd Finkbeiner and Jana Hofmann and Florian Kohn and Noemi Passing},
+  title     = {Reactive Synthesis of Smart Contract Control Flows},
+  booktitle = {Automated Technology for Verification and Analysis (ATVA 2023)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer Nature Switzerland},
+  pages     = {248--269},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-45329-8_12},
+  eprint    = {2205.06039},
+  archivePrefix = {arXiv},
+  note      = {Read-PDF (arXiv v5). Accessed 2026-12-15}
+}
+
+@misc{syn-suvorov2019fsm,
+  author       = {Dmitrii Suvorov and Vladimir Ulyantsev},
+  title        = {Smart Contract Design Meets State Machine Synthesis: Case Studies},
+  year         = {2019},
+  eprint       = {1906.02906},
+  archivePrefix = {arXiv},
+  note         = {Read-page (abstract). Accessed 2026-12-15}
+}
+
+@inproceedings{syn-coenen2023hyper,
+  author    = {Norine Coenen and Bernd Finkbeiner and Jana Hofmann and Julia Tillman},
+  title     = {Smart Contract Synthesis Modulo Hyperproperties},
+  booktitle = {2023 IEEE 36th Computer Security Foundations Symposium (CSF)},
+  pages     = {276--291},
+  year      = {2023},
+  doi       = {10.1109/csf57540.2023.00006},
+  eprint    = {2208.07180},
+  archivePrefix = {arXiv},
+  note      = {Read-page (abstract). Accessed 2026-12-15}
+}
+
+@inproceedings{syn-chen2026smartspec,
+  author    = {Tanglin Chen and Haoxian Chen and Huilin Xiang and Yuepeng Wang},
+  title     = {Smart Contract Synthesis via Multi-modal Specifications},
+  booktitle = {Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26)},
+  year      = {2026},
+  doi       = {10.1145/3832783.3837430},
+  url       = {https://faculty.sist.shanghaitech.edu.cn/hxchen/papers/2026-ase-smart-contract-synthesis.pdf},
+  note      = {Read-PDF (pp. 1--2). Accessed 2026-12-15}
+}
+
+@misc{syn-andrychowicz2014timed,
+  author       = {Marcin Andrychowicz and Stefan Dziembowski and Daniel Malinowski and {\L}ukasz Mazurek},
+  title        = {Modeling Bitcoin Contracts by Timed Automata},
+  year         = {2014},
+  eprint       = {1405.1861},
+  archivePrefix = {arXiv},
+  note         = {Read-page (abstract). FORMATS 2014 venue known only from a citing paper. Accessed 2026-12-15}
+}
+
+@article{syn-bartoletti2019survey,
+  author  = {Massimo Bartoletti and Roberto Zunino},
+  title   = {Formal Models of Bitcoin Contracts: A Survey},
+  journal = {Frontiers in Blockchain},
+  year    = {2019},
+  doi     = {10.3389/fbloc.2019.00008},
+  note    = {Metadata-only (Crossref). Accessed 2026-12-15}
+}
+
+@misc{syn-kirstein2021phoenix,
+  author       = {Uri Kirstein and Shelly Grossman and Michael Mirkin and James Wilcox and Ittay Eyal and Mooly Sagiv},
+  title        = {Phoenix: A Formally Verified Regenerating Vault},
+  year         = {2021},
+  eprint       = {2106.01240},
+  archivePrefix = {arXiv},
+  note         = {Read-page (abstract). Accessed 2026-12-15}
+}
+
+@misc{syn-maddaloni2024fees,
+  author       = {Dario Maddaloni and Riccardo Marchesin and Roberto Zunino},
+  title        = {How To Save Fees in Bitcoin Smart Contracts: a Simple Optimistic Off-chain Protocol},
+  year         = {2024},
+  eprint       = {2403.09880},
+  archivePrefix = {arXiv},
+  note         = {Read-page (abstract). Accessed 2026-12-15}
+}
+
+@misc{syn-sapio-repo,
+  title        = {Sapio: A Bitcoin Programming Language (sapio-lang/sapio)},
+  howpublished = {\url{https://github.com/sapio-lang/sapio}},
+  note         = {Read-page (README, docs/MODERNIZATION.md). Last push 2026-11-01. Accessed 2026-12-15}
+}
+
+@misc{syn-ivy-repo,
+  title        = {Ivy for Bitcoin (ivy-lang/ivy-bitcoin)},
+  howpublished = {\url{https://github.com/ivy-lang/ivy-bitcoin}},
+  note         = {Read-page (README; docs.ivylang.org/bitcoin). Developed at Chain. Last push 2024-03-08. Do not use ivy-lang.org (unrelated content). Accessed 2026-12-15}
+}
+
+@misc{syn-balzac-repo,
+  title        = {Balzac (balzac-lang/balzac)},
+  howpublished = {\url{https://github.com/balzac-lang/balzac}},
+  note         = {Read-page (README; docs.balzac-lang.xyz). Accessed 2026-12-15}
+}
+
+@misc{syn-bitml-site,
+  title        = {BitML toolchain documentation},
+  howpublished = {\url{https://bitml-lang.github.io/}},
+  note         = {Read-page; compiler repo https://github.com/bitml-lang/bitml-compiler (last push 2022-03-10). Accessed 2026-12-15}
+}
+
+@misc{syn-modsefa-repo,
+  title        = {Modsefa (Modsefa/modsefa)},
+  howpublished = {\url{https://github.com/Modsefa/modsefa}},
+  note         = {Read-page (README). Cardano. Accessed 2026-12-15}
+}
+
+@misc{syn-formalbitml-repo,
+  author       = {Orestis Melkonian},
+  title        = {formal-bitml: Formalization of the Bitcoin Modelling Language (BitML)},
+  howpublished = {\url{https://github.com/omelkonian/formal-bitml}},
+  note         = {Metadata-only (repo description). Accessed 2026-12-15}
+}
+
+@misc{syn-delving2026csfscat,
+  author       = {{AaronZhang (Delving Bitcoin user)}},
+  title        = {Is CSFS+CAT already a general covenant primitive? Three on-chain demonstrations, and an observation for discussion},
+  howpublished = {Delving Bitcoin, \url{https://delvingbitcoin.org/t/is-csfs-cat-already-a-general-covenant-primitive-three-on-chain-demonstrations-and-an-observation-for-discussion/2659}},
+  year         = {2026},
+  note         = {Posted 2026-06-26. Read-page. Accessed 2026-12-15}
 }

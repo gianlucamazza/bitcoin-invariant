@@ -172,6 +172,27 @@ This follows AGENTS.md rule 3.
 - **Guarantee:** Verification of given scripts against user specs. It does not generate scripts from policy.
 - **Relevance:** The only Bitcoin-Script work found that uses program synthesis (CEGIS) in its pipeline.
 
+**Cycle-4 update (2026-12-15, `cycle4-notes-L1.md`, Read-PDF via opencryptology mirror).** The
+uncertainty above is resolved:
+- **Titles.** The 2024 versions are titled *Push-Button Verification for BitVM Implementations*
+  [syn-liu2024pushbutton]. The current version (dated 2025-07-22) is *Programmable Bitcoin
+  Verification via Synthesis-Aided Lifting* [syn-liu2025programmable].
+- **Authors.** 12 in the current version, 11 in the 2024 versions.
+- **Status.** Preprint, no venue.
+- **Figures, by version:**
+
+  | Version | Benchmarks | Result | Mean time |
+  |---|---|---|---|
+  | 2024 | 98 | 92 solved (94 %) | 1.36 s |
+  | current | 104 | 91 solved (88 %): 86 proven safe, 5 proven unsafe | 23.57 s |
+  | blog [syn-ithmz2024bitguardblog] | 78 | 83 % | 12.55 s |
+
+  The blog's figures match no version that was read. ePrint lists 4 revisions; 3 were read.
+- **Direction.** It lifts existing Script into a DSL, using CEGIS to keep each lifted fragment
+  equivalent, then verifies with SMT. It does **not** generate Script from a policy.
+- **Guarantee.** Soundness is conditional on the equivalence checker, with a proof sketch only.
+- **Modelling.** No CHECKSIG / CLTV / CSV modelling was found.
+
 ### 2.4 Klomp & Bracciali, symbolic verification of Script [syn-klomp2018symbolic]
 - **Venue:** DPM 2018 / CBT 2018, LNCS 11025, pp. 38–56, DOI 10.1007/978-3-030-00305-0_3.
 - **URL:** https://storre.stir.ac.uk/bitstream/1893/27845/1/symbolic-verification-bitcoins.pdf (**Read-PDF**, accepted version).
@@ -229,6 +250,49 @@ This follows AGENTS.md rule 3.
 - **SmartPulse** [syn-stephens2021smartpulse]: Stephens, Ferles, Mariano, Lahiri, Dillig, IEEE S&P 2021, pp. 555–571. Metadata-only. Checks temporal safety and liveness properties and generates attacks. Verification only.
 - **Reactive / TSL synthesis of contract control flow:** arXiv 2205.06039 and 1906.02906, and Coenen et al. arXiv 2208.07180 on hyperproperties. Found via search only and not read: **Unverified**. These target account-model contracts, not Script.
 - **Relevance:** Spec-to-code generation exists for account-model contracts. I found no published synthesizer from formal policy to **Bitcoin Script** beyond the Miniscript compiler.
+
+### 2.10 B'SST, Bitcoin-like Script Symbolic Tracer [syn-petukhov2023bsst] (cycle 4)
+Read-page plus source code, `cycle4-notes-L1.md`.
+- **Basics.** Dmitry Petukhov; AGPL-3.0-or-later; Python ≥ 3.10; optional Z3. v0.1.4, last
+  commit 2024-09-09 (`150e603`).
+- **Modelling.**
+  - Tapscript is the default mode.
+  - CHECKSIG is an uninterpreted function; sighash is not modelled.
+  - There is no CTV. CAT and CSFS have Elements semantics only.
+- **CSV.** Two deviations from Bitcoin Core were found by code reading:
+  1. Version ≥ 2 is required even when the operand's disable bit is set.
+  2. The input's own nSequence disable bit is not checked.
+- **Use here.** EXP-032 records B'SST's constraint output for the lowered leaves, without Z3.
+  With Z3 it did not finish within 300 s per leaf on this machine. It is a recorded cross-check,
+  not an oracle.
+
+### 2.11 SCSynt: reactive synthesis of smart-contract control flows [syn-finkbeiner2023reactive] (cycle 4)
+Read-PDF of arXiv 2205.06039 v5, `cycle4-notes-L2.md`.
+- **Bibliography.** Finkbeiner, Hofmann, Kohn, Passing, ATVA 2023.
+- **What it does.** Synthesizes a Solidity state machine from past-time TSL safety specs.
+- **Limits.**
+  - Realizability is undecidable (its Theorem 1), so it uses an LTL approximation.
+  - Amounts are uninterpreted, so "funds do not increase" cannot be stated.
+  - Account model, not UTXO.
+- **Relevance.** It is the closest synthesis-side precedent for *temporal* contract specs.
+  Sliding-window limits are past-time safety properties of exactly this kind, but SCSynt cannot
+  count satoshis.
+- **Related work.** arXiv 1906.02906 is a different paper: Suvorov & Ulyantsev 2019, LTL to an FSM
+  to Solidity [syn-suvorov2019fsm].
+
+### 2.12 BitML toolchain and extensions (cycle 4 update to §2.6)
+`cycle4-notes-L2.md`.
+- **Toolchain paper** (ESEC/FSE 2019, Read-PDF of arXiv 1905.07639). It compiles and verifies,
+  it does not synthesize:
+  - LTL and liquidity checks via Maude over a finite abstraction;
+  - all transactions presigned, no covenants;
+  - unbounded iteration is not expressible.
+- **Recursive BitML** (LMCS 2022, Read-PDF) [syn-bartoletti2022recursive]. Recursion needs
+  every participant to agree to renegotiate. Its liquidity check is sound but incomplete.
+- **Liquidity, POST 2019** [syn-bartoletti2019liquidity]. A claim that it "synthesizes a liquid
+  strategy" is **Unverified** (search snippet only). This bears directly on any trace-synthesis
+  novelty claim.
+- **The CCS 2018 paper** is still unread (403).
 
 ---
 
@@ -318,8 +382,8 @@ The goal is to produce *positive* constructions with exact abstract verification
 
 ## 5. Unresolved uncertainties
 
-1. **ePrint 2024/1768 (BitGuard):** title, authors and venue are unverified (403). Benchmark counts conflict: 98 / 94 % against 78 / 83 %.
-2. **BIP 379 status:** Draft (search snippet) vs "Deployed" (`bitcoin-script.md`). It needs a re-read of the BIP README.
+1. ~~ePrint 2024/1768 (BitGuard)~~: **resolved in cycle 4** (§2.3 update). One revision of four is unread.
+2. ~~BIP 379 status~~: **resolved in cycle 4**. The BIP header reads "Deployed" (`cycle4-notes-L1.md`).
 3. **Miniscript cost model:** the site does not define the exact objective. The rust-miniscript docs say scriptPubKey cost plus expected witness cost, while the C++ compiler's objective is **Unverified**.
 4. **Massalin's verification procedure:** "manual" is from a secondary source. The primary paper was not read.
 5. **Observational-equivalence pruning in Escher:** not confirmed from primary text. TRANSIT's is confirmed.
@@ -328,3 +392,22 @@ The goal is to produce *positive* constructions with exact abstract verification
 8. **Abstraction soundness:** treating signatures as oracle bits ignores sighash flags, the key-path/script-path split, and malleability vectors. `CScriptNum` 4-byte arithmetic and minimal-encoding rules are not in the abstract layer. Every positive result inherits these gaps until the concrete differential layer exists.
 9. **No Bitcoin Script superoptimizer, peer-reviewed or otherwise for BTC, was found.** This is an absence-of-evidence statement from a limited search, not a proof of absence.
 10. **Unrealizability for covenant ISAs:** no published work applies Nope/Nay or Unrealizability Logic to Script or covenant opcode sets. Whether the invariant method scales beyond the "cannot observe amounts" kind of argument is open.
+
+## 6. Owner analysis (2026-12-15), checked against this repository
+
+The project owner supplied an external capability comparison: Miniscript, BitGuard, ScriptMin,
+BitML and the planned "EXP-023". Corrections after checking it against the sources and the repo:
+
+| Capability | Miniscript | BitGuard | ScriptMin | BitML | This repo (status) |
+|---|---|---|---|---|---|
+| Generation from a policy | yes, for timelocks and keys | no (it lifts Script to a DSL) | no | compiles a contract to presigned transactions | per-spend programs over modelled atoms (cycle 3); byte-level lowering only for sig / CLTV / CSV (cycle 4, EXP-032) |
+| CEGIS | no | yes, for lifting | no | no | yes, cycle 3 (EXP-023) |
+| Exhaustive opcode search | no | no | yes (BSV only) | no | no: the search is over atom conjunctions, not opcodes |
+| Temporal properties | timelocks only | no | no | LTL and liquidity, checked, not synthesized | trace-level windows and calendars (cycle 4, EXP-027..031) |
+| Multi-transaction synthesis | no | no | no | no | single-coin lineage only (cycle 4); not transaction graphs |
+| Minimal primitive sets | no | no | no | no | selection from 8 modelled families (cycle 3 EXP-022, cycle 4 EXP-031) |
+| Bounded non-existence certificates | no | no | no | no | yes, relative to the vocabulary and the bounds |
+
+"EXP-023 planned" in the owner's table described capabilities that already existed in cycle 3. The
+owner's BitGuard figures (104 / 88 % / 23.57 s) are correct for the current ePrint version, but
+88 % counts both safe and unsafe verdicts. Novelty assessment: `research/reviews/cycle-4-novelty-gate.md`.
