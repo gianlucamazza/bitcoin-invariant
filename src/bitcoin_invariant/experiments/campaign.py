@@ -567,3 +567,41 @@ def _register_cycle3() -> None:
 
 
 _register_cycle3()
+
+
+def _register_cycle4() -> None:
+    from . import campaign4 as c4
+
+    for id_, q, h, fn in (
+        (
+            "EXP-027",
+            "Does the bounded trace checker agree with T8 and an independent oracle?",
+            "H23",
+            c4.exp027,
+        ),
+        (
+            "EXP-028",
+            "Which primitive sets realize a sliding-window limit over traces?",
+            "H24",
+            c4.exp028,
+        ),
+        ("EXP-029", "Is calendar-reset semantics realizable over traces?", "H26", c4.exp029),
+        ("EXP-030", "Window limits under a fragmenting (split) adversary", "H25", c4.exp030),
+        ("EXP-031", "Inclusion-minimal primitive sets for the window invariant", "H27", c4.exp031),
+        (
+            "EXP-032",
+            "Do lowered deployed-opcode leaves behave as modelled on regtest?",
+            "H28",
+            c4.exp032,
+        ),
+        (
+            "EXP-033",
+            "Does an independent SMT encoding agree with the trace checker?",
+            "H29",
+            c4.exp033,
+        ),
+    ):
+        EXPERIMENTS[id_] = Experiment(id_, 1, q, (h,), fn)
+
+
+_register_cycle4()

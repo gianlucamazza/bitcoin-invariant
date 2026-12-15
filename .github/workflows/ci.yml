@@ -9,7 +9,7 @@ jobs:
       - run: uv sync --python 3.11 --all-groups --locked
       - run: make lint typecheck
       - run: make test
-      - run: make experiments && git diff --exit-code -- research/results ':(exclude)research/results/**/provenance.json'
+      - run: make experiments-ci && git diff --exit-code -- research/results ':(exclude)research/results/**/provenance.json'
   lean:
     runs-on: ubuntu-latest
     steps:
