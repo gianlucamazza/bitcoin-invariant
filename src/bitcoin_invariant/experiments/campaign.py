@@ -545,3 +545,23 @@ def _register_cycle2() -> None:
 
 
 _register_cycle2()
+
+
+def _register_cycle3() -> None:
+    from . import campaign3 as c3
+
+    for id_, q, h, fn in (
+        ("EXP-018", "Is the Lean development complete and axiom-clean?", "H14", c3.exp018),
+        ("EXP-019", "Does the policy language agree with an independent oracle?", "H15", c3.exp019),
+        ("EXP-020", "What does deployed tapscript (E0) realize?", "H16", c3.exp020),
+        ("EXP-021", "Covenant capability matrix in the finite model", "H17", c3.exp021),
+        ("EXP-022", "Inclusion-minimal primitive sets per policy", "H18", c3.exp022),
+        ("EXP-023", "Does CEGIS agree with the complete decision procedure?", "H19", c3.exp023),
+        ("EXP-024", "Separation witnesses between primitive classes", "H20", c3.exp024),
+        ("EXP-025", "Do synthesized programs generalize to a larger universe?", "H21", c3.exp025),
+        ("EXP-026", "Leaf count / witness cost vs withdrawal cap B", "H22", c3.exp026),
+    ):
+        EXPERIMENTS[id_] = Experiment(id_, 1, q, (h,), fn)
+
+
+_register_cycle3()

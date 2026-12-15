@@ -7,6 +7,9 @@ requires-python = ">=3.11"
 authors = [{ name = "Gianluca Mazza" }]
 dependencies = []  # runtime is stdlib-only by design (ADR-0005)
 
+[project.scripts]
+invariant = "bitcoin_invariant.cli:main"  # provisional research CLI (cycle 3)
+
 [project.optional-dependencies]
 verify = ["z3-solver>=4.13"]  # bounded verification only (ADR-0006)
 
