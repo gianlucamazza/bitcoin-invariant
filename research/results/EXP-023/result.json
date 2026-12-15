@@ -1,0 +1,2178 @@
+{
+  "cells": 240,
+  "hypotheses": [
+    "H19"
+  ],
+  "id": "EXP-023",
+  "max_examples": 5552,
+  "mean_examples_fraction_ppm": 2308,
+  "question": "Does CEGIS agree with the complete decision procedure?",
+  "realized_programs_rechecked": 145,
+  "recheck_failures": 0,
+  "rows": [
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E0 tapscript"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E2 +CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 118,
+      "full": "realized",
+      "iterations": 118,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 118,
+      "full": "realized",
+      "iterations": 118,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 118,
+      "full": "realized",
+      "iterations": 118,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 48,
+      "full": "realized",
+      "iterations": 48,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 59,
+      "full": "realized",
+      "iterations": 59,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 118,
+      "full": "realized",
+      "iterations": 118,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 16,
+      "full": "none_in_model",
+      "iterations": 16,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 16,
+      "full": "none_in_model",
+      "iterations": 16,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E3 +TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 96,
+      "full": "realized",
+      "iterations": 96,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 91,
+      "full": "realized",
+      "iterations": 91,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 182,
+      "full": "realized",
+      "iterations": 182,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 3,
+      "full": "none_in_model",
+      "iterations": 3,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 31,
+      "full": "none_in_model",
+      "iterations": 31,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 31,
+      "full": "none_in_model",
+      "iterations": 31,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 3,
+      "full": "none_in_model",
+      "iterations": 3,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 3,
+      "full": "none_in_model",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 3,
+      "full": "none_in_model",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 12,
+      "full": "realized",
+      "iterations": 12,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 22,
+      "full": "realized",
+      "iterations": 22,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 3,
+      "full": "realized",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 24,
+      "full": "realized",
+      "iterations": 24,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 7,
+      "full": "realized",
+      "iterations": 7,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 3,
+      "full": "realized",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 17,
+      "full": "realized",
+      "iterations": 17,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 3,
+      "full": "none_in_model",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 18,
+      "full": "realized",
+      "iterations": 18,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 7,
+      "full": "realized",
+      "iterations": 7,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 32,
+      "full": "realized",
+      "iterations": 32,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 14,
+      "full": "realized",
+      "iterations": 14,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 24,
+      "full": "realized",
+      "iterations": 24,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 7,
+      "full": "realized",
+      "iterations": 7,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 3,
+      "full": "realized",
+      "iterations": 3,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 17,
+      "full": "realized",
+      "iterations": 17,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV+CTV"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 96,
+      "full": "realized",
+      "iterations": 96,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 118,
+      "full": "realized",
+      "iterations": 118,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 236,
+      "full": "realized",
+      "iterations": 236,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 518,
+      "full": "realized",
+      "iterations": 518,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 640,
+      "full": "realized",
+      "iterations": 640,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 14,
+      "full": "realized",
+      "iterations": 14,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 640,
+      "full": "realized",
+      "iterations": 640,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 14,
+      "full": "realized",
+      "iterations": 14,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 265,
+      "full": "realized",
+      "iterations": 265,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 12,
+      "full": "realized",
+      "iterations": 12,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 391,
+      "full": "realized",
+      "iterations": 391,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 16,
+      "full": "realized",
+      "iterations": 16,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2336,
+      "full": "realized",
+      "iterations": 2336,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2336,
+      "full": "realized",
+      "iterations": 2336,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2336,
+      "full": "realized",
+      "iterations": 2336,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 889,
+      "full": "realized",
+      "iterations": 889,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 212,
+      "full": "realized",
+      "iterations": 212,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 420,
+      "full": "realized",
+      "iterations": 420,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 178,
+      "full": "realized",
+      "iterations": 178,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 580,
+      "full": "realized",
+      "iterations": 580,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 580,
+      "full": "realized",
+      "iterations": 580,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 4,
+      "full": "none_in_model",
+      "iterations": 4,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 96,
+      "full": "realized",
+      "iterations": 96,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "cegis": "realized",
+      "examples": 5552,
+      "full": "realized",
+      "iterations": 5552,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 5552,
+      "full": "realized",
+      "iterations": 5552,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 5552,
+      "full": "realized",
+      "iterations": 5552,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2300,
+      "full": "realized",
+      "iterations": 2300,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 436,
+      "full": "realized",
+      "iterations": 436,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 868,
+      "full": "realized",
+      "iterations": 868,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 600,
+      "full": "realized",
+      "iterations": 600,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 4,
+      "full": "realized",
+      "iterations": 4,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1712,
+      "full": "realized",
+      "iterations": 1712,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1712,
+      "full": "realized",
+      "iterations": 1712,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2914,
+      "full": "realized",
+      "iterations": 2914,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 438,
+      "full": "realized",
+      "iterations": 438,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 8,
+      "full": "realized",
+      "iterations": 8,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 2,
+      "full": "realized",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "realized",
+      "examples": 1,
+      "full": "realized",
+      "iterations": 1,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E6 +EXPIRY"
+    },
+    {
+      "cegis": "none_in_model",
+      "examples": 2,
+      "full": "none_in_model",
+      "iterations": 2,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E6 +EXPIRY"
+    }
+  ],
+  "universe_size": 78912,
+  "verdict": "H19 supported",
+  "verdict_disagreements": 0,
+  "version": 2
+}

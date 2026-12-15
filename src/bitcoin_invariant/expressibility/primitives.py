@@ -159,6 +159,11 @@ def _txhash_atoms(fam: str, cfg: UniverseConfig) -> list[Atom]:
     v = [_a(f"{fam}.n_in=1", fam, 40, "outer", lambda c: c.extra_in == 0)]
     for n in range(1, cfg.max_outs + 1):
         v.append(_a(f"{fam}.n_out={n}", fam, 40, "outer", _bind(lambda c, n: len(c.outs) == n, n)))
+    for a in amts:  # TXFS_INPUTS_PREV_VALUES (BIP 346): current input and the extra input
+        v.append(_a(f"{fam}.in_value={a}", fam, 40, "outer", _bind(lambda c, a: c.in_amt == a, a)))
+        v.append(
+            _a(f"{fam}.in1_value={a}", fam, 40, "outer", _bind(lambda c, a: c.extra_in == a, a))
+        )
     for i in range(cfg.max_outs):
         for a in amts:
             v.append(_a(f"{fam}.amt[{i}]={a}", fam, 40, "outer", _cmp_amt(i, a, "eq")))

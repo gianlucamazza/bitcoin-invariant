@@ -103,7 +103,7 @@ def catalog(in_amt: int = 3, B: int = 1, age: int = 2, height: int = 2) -> dict[
         ),
         Policy(
             "rate_limit",
-            f"spend_limit and input age >= {age} (one step of the T8 lineage)",
+            f"spend_limit (B={B}) and input age >= {age} (one step of the T8 lineage)",
             lambda c: "hot" in c.signers and c.outflow <= B and c.age >= age,
             (_h(A, S0, age=age), _h(A, (Out(A - B, "SELF", 0), Out(B, "ANY")), age=age)),
         ),
@@ -124,3 +124,20 @@ def catalog(in_amt: int = 3, B: int = 1, age: int = 2, height: int = 2) -> dict[
         ),
     ]
     return {p.name: p for p in pols}
+
+
+RECURSIVE = ("conserve", "spend_limit", "rate_limit", "state_step", "attenuate")
+
+
+def catalog_for(amounts: tuple[int, ...], B: int = 1) -> dict[str, Policy]:
+    """Catalog whose honest sets contain the honest transactions at *every* amount in
+    ``amounts`` (amounts < B are skipped for the withdrawal witnesses)."""
+    top = catalog(in_amt=max(amounts), B=B)
+    merged: dict[str, list[Ctx]] = {k: [] for k in top}
+    for a in sorted(amounts):
+        for k, p in catalog(in_amt=a, B=min(B, a)).items():
+            merged[k].extend(h for h in p.honest if top[k].pred(h))
+    return {
+        k: Policy(p.name, p.description, p.pred, tuple(dict.fromkeys(merged[k])))
+        for k, p in top.items()
+    }

@@ -5,6 +5,12 @@ All notable changes are recorded here. Research results are versioned by experim
 ## [Unreleased]
 
 ### Added
+- Cycle 3:
+  - Lean 4 mechanization of T6a/T6b/C-cal/T7/T8/T8′ (core Lean 4.37.0, axiom report, kernel
+    replay, CI job), plus Python→Lean differential vectors.
+  - Expressibility framework: spend-context model, atom vocabularies, policy language, decision
+    procedure with certificates, CEGIS, provisional `invariant` CLI.
+  - EXP-018..026, H14–H22; independent reviews; paper outline.
 - Repository initialization (M0): governance docs, ADRs, tooling, CI definition.
 - Formal model (M2): invariants I1–I13; theorems T1–T6, lemma L1; pre-registered H1–H10.
 - Reference model (M3): stdlib-only validator, graded attenuation, rate rules, independent oracle.

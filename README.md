@@ -34,13 +34,13 @@ make experiments  # regenerate research/results/ deterministically
 |---|---|
 | `research/prior-art/` | Literature review, comparison matrix, novelty assessment |
 | `research/mathematical-model/` | Formal resource model, invariants I1–I13, theorems |
-| `research/hypotheses/` | Pre-registered hypotheses H1–H13 |
-| `research/reviews/` | Independent reviews (T6) |
-| `research/expressibility/` | Script / covenant expressibility analyses |
+| `research/hypotheses/` | Pre-registered hypotheses H1–H22 |
+| `research/reviews/` | Independent reviews (T6, Lean correspondence, CCV amounts, expressibility, novelty; summary in `cycle-3-independent-review.md`) |
+| `research/expressibility/` | Expressibility framework: formal model, policy language, capability matrix, separation results, minimal primitives, synthesis |
 | `research/experiments/`, `research/results/` | Experiment protocols and machine-readable results |
-| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model (incl. `temporal/`) + independent oracle |
+| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model (incl. `temporal/`, `expressibility/`), independent oracles, provisional `invariant` CLI |
 | `tests/` | Unit, property-based, exhaustive, differential and vector tests |
-| `formal/` | Z3 checks; Lean 4 drafts (unchecked) |
+| `formal/` | Z3 bounded checks; Lean 4 development, mechanically verified (`make lean`, `formal/lean/SPEC.md`) |
 | `docs/` | ADRs, terminology, assumptions, threat model |
 
 ## Safety

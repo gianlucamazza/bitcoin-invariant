@@ -1,0 +1,30 @@
+{
+  "axiom_profile": {
+    "Classical.choice,Quot.sound,propext": 28,
+    "Quot.sound,propext": 1,
+    "none": 4,
+    "propext": 2
+  },
+  "banned_tokens_found_in": [],
+  "hypotheses": [
+    "H14"
+  ],
+  "id": "EXP-018",
+  "lean_files": [
+    "Basic.lean",
+    "CalSliding.lean",
+    "Escrow.lean",
+    "Executable.lean",
+    "NonVacuity.lean",
+    "Renewal.lean",
+    "RenewalCounterexamples.lean",
+    "Schedule.lean",
+    "Spacing.lean",
+    "Vectors.lean",
+    "Temporal.lean"
+  ],
+  "question": "Is the Lean development complete and axiom-clean?",
+  "theorems_in_axiom_report": 35,
+  "verdict": "H14 criteria met (registered post hoc)",
+  "version": 1
+}

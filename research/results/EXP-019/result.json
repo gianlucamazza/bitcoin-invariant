@@ -1,0 +1,95 @@
+{
+  "hypotheses": [
+    "H15"
+  ],
+  "id": "EXP-019",
+  "policies": {
+    "attenuate": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 8184,
+      "universe": 78912
+    },
+    "auth": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 52608,
+      "universe": 78912
+    },
+    "auth_after": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 26304,
+      "universe": 78912
+    },
+    "conserve": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 11136,
+      "universe": 78912
+    },
+    "expiry": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 26304,
+      "universe": 78912
+    },
+    "multisig": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 26304,
+      "universe": 78912
+    },
+    "rate_limit": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 8352,
+      "universe": 78912
+    },
+    "single_input": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 20928,
+      "universe": 78912
+    },
+    "spend_limit": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 16704,
+      "universe": 78912
+    },
+    "state_step": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 28920,
+      "universe": 78912
+    },
+    "sweep_cold": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 5232,
+      "universe": 78912
+    },
+    "vault": {
+      "honest_in_policy": true,
+      "nontrivial": true,
+      "oracle_disagreements": 0,
+      "policy_size": 10416,
+      "universe": 78912
+    }
+  },
+  "question": "Does the policy language agree with an independent oracle?",
+  "verdict": "H15 supported",
+  "version": 2
+}

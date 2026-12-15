@@ -244,3 +244,18 @@ Pre-registered cell predictions (exact / safe+live):
   windows (enforceable, H11/T8). H11–H13 criteria were committed in `b44873f` before EXP-015..017
   ran and were not changed. The H12 "floor: no prediction" item was resolved analytically after the
   run (floor-valid ⇒ exact-valid, Z3) and agrees with the observation.
+- 2026-12-15 (cycle 3, after registration of H14–H22, before EXP-019..026 produced recorded
+  results): two modelling corrections were made. (1) *Uniform semantics* (covenant amount
+  ranges over several values) was added and made primary for recursive programs, after a smoke
+  run showed that instance-semantics programs can be unsound under recursion. (2) CAT+CSFS was
+  restricted to SELF outputs with unchanged state (no tweak arithmetic modelled). H15–H22
+  criteria are unchanged. H17/H18 are evaluated and reported under **both** semantics, and the
+  CAT+CSFS `state_step` cell is reported as a prediction failure.
+- 2026-12-15 (cycle 3, v2 of EXP-019..026): the independent expressibility review found model
+  defects. (1) Uniform semantics over amounts {2, 3} let recursion-unsafe programs survive.
+  (2) The TXHASH vocabulary lacked BIP 346 input prevout values. (3) Liveness was checked at a
+  single amount. (4) Uniform semantics was applied to non-recursive policies. Version 2 uses
+  amounts {1..4} for recursive policies, instance semantics for non-recursive ones ("primary"),
+  TXHASH input-value atoms, and honest witnesses at every amount. H15–H22 criteria are unchanged.
+  v1 records are kept in `research/experiments/cycle3-v1/`.
+

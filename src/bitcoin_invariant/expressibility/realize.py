@@ -250,7 +250,7 @@ class Engine:
         return {"unsafe": unsafe, "missed": missed}
 
 
-def cegis(engine: Engine, mode: str, max_iter: int = 10_000) -> dict[str, Any]:
+def cegis(engine: Engine, mode: str, max_iter: int | None = None) -> dict[str, Any]:
     """Counterexample-guided synthesis: start from one target, learn from counterexamples.
 
     Each positive example gets the first maximal-leaf variant that excludes every known negative.
@@ -260,6 +260,8 @@ def cegis(engine: Engine, mode: str, max_iter: int = 10_000) -> dict[str, Any]:
     """
     s, P = engine.s, engine.P
     tg = engine.targets(mode)
+    if max_iter is None:  # every iteration adds a distinct example: this bound is never hit
+        max_iter = 2 * s.O * s.M + 1
     if not tg:
         return {"outcome": "realized", "iterations": 0, "examples": 0}
     neg: list[tuple[int, int]] = []

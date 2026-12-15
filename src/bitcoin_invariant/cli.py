@@ -15,6 +15,7 @@ Results are statements about the finite model (research/expressibility/formal-mo
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import subprocess
 import sys
@@ -22,15 +23,32 @@ import time
 from pathlib import Path
 
 from .expressibility.model import UniverseConfig
-from .expressibility.policies import catalog
+from .expressibility.policies import RECURSIVE, catalog, catalog_for
 from .expressibility.primitives import PRIMITIVE_SETS, vocabulary
 from .expressibility.realize import Engine, Space, cegis
 
 ALL = ("SIG", "CLTV", "CSV", "CTV", "TXHASH", "TXHASHX", "CCV", "INTRO64", "CATCSFS", "EXPIRY")
 
 
+INSTANCE = UniverseConfig()
+UNIFORM = UniverseConfig(in_amts=(1, 2, 3, 4))
+
+
+@functools.cache
 def _space(cfg: UniverseConfig) -> Space:
     return Space(cfg, vocabulary(ALL, cfg))
+
+
+def _cfg(policy: str, semantics: str) -> UniverseConfig:
+    """Primary semantics: uniform (amount varies) for recursive policies, instance otherwise."""
+    if semantics == "primary":
+        return UNIFORM if policy in RECURSIVE else INSTANCE
+    return UNIFORM if semantics == "uniform" else INSTANCE
+
+
+def _engine(policy: str, fams: tuple[str, ...], semantics: str) -> Engine:
+    cfg = _cfg(policy, semantics)
+    return Engine(_space(cfg).restrict(fams), catalog_for(cfg.amounts)[policy])
 
 
 def _set(name: str) -> tuple[str, ...]:
@@ -67,8 +85,14 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("primitives")
     x.add_argument("--mode", choices=("exact", "safe_live"), default="exact")
     sub.add_parser("benchmark")
+    ap.add_argument(
+        "--semantics",
+        choices=("primary", "uniform", "instance"),
+        default="primary",
+        help="primary = uniform amounts for recursive policies, instance otherwise",
+    )
     a = ap.parse_args(argv)
-    cfg = UniverseConfig()
+    cfg = UNIFORM
     pols = catalog()
 
     if a.cmd == "verify":
@@ -81,21 +105,19 @@ def main(argv: list[str] | None = None) -> int:
             rc |= subprocess.run(["make", tgt], cwd=root).returncode
         return rc
     if a.cmd == "classify":
-        sp = _space(cfg)
         print("set".ljust(18), " ".join(p[:9].ljust(9) for p in pols))
         for row, fams in PRIMITIVE_SETS.items():
-            sub_ = sp.restrict(fams)
             cells = []
-            for p in pols.values():
-                r = Engine(sub_, p).solve(a.mode)
+            for p in pols:
+                r = _engine(p, fams, a.semantics).solve(a.mode)
                 cells.append(("yes" if r.outcome == "realized" else "no").ljust(9))
             print(row.ljust(18), " ".join(cells))
-        print(f"\n{a.mode}; finite model {cfg}; 'no' = none in this model, not impossibility")
+        print(f"\n{a.mode}; {a.semantics} semantics; 'no' = none in this model, not impossibility")
         return 0
     if a.cmd in ("synthesize", "counterexample"):
         if a.policy not in pols:
             raise SystemExit(f"unknown policy; known: {list(pols)}")
-        eng = Engine(_space(cfg).restrict(_set(a.primitives)), pols[a.policy])
+        eng = _engine(a.policy, _set(a.primitives), a.semantics)
         if a.cmd == "synthesize" and a.cegis:
             print(json.dumps(cegis(eng, a.mode), indent=2))
             return 0
@@ -110,17 +132,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(out, indent=2))
         return 0
     if a.cmd == "compare":
-        sp = _space(cfg)
-        ra = {
-            p
-            for p in pols
-            if Engine(sp.restrict(_set(a.a)), pols[p]).solve(a.mode).outcome == "realized"
-        }
-        rb = {
-            p
-            for p in pols
-            if Engine(sp.restrict(_set(a.b)), pols[p]).solve(a.mode).outcome == "realized"
-        }
+        ra = {p for p in pols if _engine(p, _set(a.a), a.semantics).decide(a.mode)}
+        rb = {p for p in pols if _engine(p, _set(a.b), a.semantics).decide(a.mode)}
         print(
             json.dumps(
                 {
@@ -141,8 +154,8 @@ def main(argv: list[str] | None = None) -> int:
         )
         for row, fams in PRIMITIVE_SETS.items():
             t = time.perf_counter()
-            for p in pols.values():
-                Engine(sp.restrict(fams), p).solve("exact")
+            for p in pols:
+                _engine(p, fams, a.semantics).solve("exact")
             print(f"{row:18s} {time.perf_counter() - t:7.2f}s for {len(pols)} policies (exact)")
         return 0
     return 2

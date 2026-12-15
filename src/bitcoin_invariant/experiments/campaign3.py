@@ -16,15 +16,15 @@ from pathlib import Path
 from typing import Any
 
 from ..expressibility.model import Ctx, Out, UniverseConfig, universe
-from ..expressibility.policies import catalog
+from ..expressibility.policies import RECURSIVE, Policy, catalog, catalog_for
 from ..expressibility.primitives import FAMILIES, PRIMITIVE_SETS, vocabulary
 from ..expressibility.realize import Engine, Space, cegis
 from ..oracle.policy_oracle import oracle_policy
 
 ROOT = Path(__file__).resolve().parents[3]
 CFG = UniverseConfig()  # instance semantics: one known covenant amount
-CFG_U = UniverseConfig(in_amts=(2, 3))  # uniform semantics: required for SELF recursion
-CFG_V = UniverseConfig(in_amts=(1, 2, 3, 4, 5))  # wider amount range for recursion validation
+CFG_U = UniverseConfig(in_amts=(1, 2, 3, 4))  # uniform semantics: required for SELF recursion
+CFG_V = UniverseConfig(in_amts=(1, 2, 3, 4, 5, 6))  # wider amounts: sampled recursion validation
 SEM = {"uniform": CFG_U, "instance": CFG, "validation": CFG_V}
 MODES = ("exact", "safe_live")
 ALL_FAMS = (*FAMILIES, "TXHASHX", "CATCSFS")
@@ -36,21 +36,27 @@ def _space(sem: str = "uniform") -> Space:
     return Space(cfg, vocabulary(ALL_FAMS, cfg))
 
 
-def _validate(leaves: list[list[str]], pol: str, sem: str) -> int:
-    """Unsafe acceptances of a named-atom program over every context of semantics ``sem``."""
-    cfg = SEM[sem]
-    voc = {a.name: a for a in vocabulary(ALL_FAMS, cfg)}
-    prog = [[voc[n] for n in leaf] for leaf in leaves]
-    return sum(
-        1
-        for c in universe(cfg)
-        if any(all(a(c) for a in leaf) for leaf in prog) and not oracle_policy(pol, c)
-    )
+def _pols(sem: str) -> dict[str, Policy]:
+    """Policies with honest witnesses at every covenant amount of the semantics' universe."""
+    return catalog_for(SEM[sem].amounts)
+
+
+def _validate(leaves: list[list[str]], pol: str, n: int = 20_000) -> dict[str, int]:
+    """Sampled validation of a named-atom program over amounts 1..6 (CFG_V) against the oracle."""
+    voc = {a.name: a for a in vocabulary(ALL_FAMS, CFG_V)}
+    prog = [[voc[x] for x in leaf] for leaf in leaves]
+    rng = random.Random(210000)
+    unsafe = 0
+    for _ in range(n):
+        c = _random_ctx(rng, CFG_V)
+        if any(all(a(c) for a in leaf) for leaf in prog) and not oracle_policy(pol, c):
+            unsafe += 1
+    return {"sampled": n, "unsafe": unsafe}
 
 
 @functools.cache
 def _matrix(sem: str = "uniform") -> dict[tuple[str, str, str], dict[str, Any]]:
-    sp, pols = _space(sem), catalog()
+    sp, pols = _space(sem), _pols(sem)
     out: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row, fams in PRIMITIVE_SETS.items():
         sub = sp.restrict(fams)
@@ -62,12 +68,16 @@ def _matrix(sem: str = "uniform") -> dict[tuple[str, str, str], dict[str, Any]]:
                 cell["leaves"] = r.leaves
                 if r.outcome == "realized":
                     cell["recheck"] = eng.recheck(mode)
-                    if sem == "instance":
-                        cell["accepts_self_outputs"] = eng.accepts_self()
-                        if cell["accepts_self_outputs"]:
-                            cell["unsafe_under_uniform"] = _validate(r.leaves, p.name, "validation")
+                    cell["accepts_self_outputs"] = eng.accepts_self()
+                    if cell["accepts_self_outputs"]:
+                        cell["validation_amounts_1_6"] = _validate(r.leaves, p.name)
                 out[(row, p.name, mode)] = cell
     return out
+
+
+def _primary(row: str, pol: str, mode: str) -> dict[str, Any]:
+    """Primary semantics: uniform for recursive policies, instance for the others."""
+    return _matrix("uniform" if pol in RECURSIVE else "instance")[(row, pol, mode)]
 
 
 def _yn(cell: dict[str, Any]) -> str:
@@ -98,7 +108,7 @@ def exp018() -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- EXP-019
 def exp019() -> dict[str, Any]:
-    pols = catalog()
+    pols = _pols("uniform")
     ctxs = list(universe(CFG_U))
     rows = {}
     total_dis = 0
@@ -196,29 +206,46 @@ def exp021() -> dict[str, Any]:
                 for (r, p, mode), c in sorted(m.items())
             },
         }
-    inst = _matrix("instance")
-    unsound = sorted(
+    unsound = {
+        sem: sorted(
+            f"{r} | {p} | {mode}"
+            for (r, p, mode), c in _matrix(sem).items()
+            if c.get("validation_amounts_1_6", {}).get("unsafe", 0) > 0
+        )
+        for sem in ("instance", "uniform")
+    }
+    pols = list(catalog())
+    primary = {
+        r: {p: _yn(_primary(r, p, "exact")) + _yn(_primary(r, p, "safe_live")) for p in pols}
+        for r in PRIMITIVE_SETS
+    }
+    primary_unsound = sorted(
         f"{r} | {p} | {mode}"
-        for (r, p, mode), c in inst.items()
-        if c.get("unsafe_under_uniform", 0) > 0
+        for r in PRIMITIVE_SETS
+        for p in RECURSIVE
+        for mode in MODES
+        if _primary(r, p, mode).get("validation_amounts_1_6", {}).get("unsafe", 0) > 0
     )
     n = len(H17_PRED)
     return {
         "semantics": {k: repr(v) for k, v in SEM.items()},
         **res,
-        "instance_programs_unsound_for_recursion": unsound,
+        "primary_table_exact_safe_live": primary,
+        "primary_semantics": "uniform for " + ", ".join(RECURSIVE) + "; instance otherwise",
+        "programs_accepting_self_and_unsafe_at_amounts_1_6": unsound,
+        "primary_recursive_programs_unsafe_at_amounts_1_6": primary_unsound,
         "verdict": (
             "H17 (as registered, instance semantics): "
             f"{n - len(res['instance']['prediction_mismatches'])}/{n} cells confirmed; uniform: "
             f"{n - len(res['uniform']['prediction_mismatches'])}/{n}; "
-            f"{len(unsound)} instance programs unsound under recursion"
+            f"{len(primary_unsound)} primary recursive programs unsafe at amounts 1..6 (sampled)"
         ),
     }
 
 
 # --------------------------------------------------------------------------- EXP-022
 def _minimal(sem: str) -> dict[str, list[list[str]]]:
-    sp, pols = _space(sem), catalog()
+    sp, pols = _space(sem), _pols(sem)
     res: dict[str, list[list[str]]] = {}
     for p in pols.values():
         for mode in MODES:
@@ -242,13 +269,18 @@ def exp022() -> dict[str, Any]:
         out[sem] = ms
         ok = sorted(ms["spend_limit|exact"]) == pred
         verdicts.append(f"{sem}: {'supported' if ok else 'falsified'}")
+    out["primary"] = {
+        k: out["uniform" if k.split("|")[0] in RECURSIVE else "instance"][k] for k in out["uniform"]
+    }
+    ok = sorted(out["primary"]["spend_limit|exact"]) == pred
+    verdicts.append(f"primary: {'supported' if ok else 'falsified'}")
     out["verdict"] = "H18 " + "; ".join(verdicts)
     return out
 
 
 # --------------------------------------------------------------------------- EXP-023
 def exp023() -> dict[str, Any]:
-    sp, pols = _space(), catalog()
+    sp, pols = _space(), _pols("uniform")
     m = _matrix()
     rows = []
     disagreements = 0
@@ -290,10 +322,13 @@ def exp023() -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- EXP-024
 def _separations(sem: str, mode: str) -> dict[str, list[str]]:
-    m, pols = _matrix(sem), list(catalog())
+    pols = list(catalog())
+
+    def cell(r: str, p: str) -> dict[str, Any]:
+        return _primary(r, p, mode) if sem == "primary" else _matrix(sem)[(r, p, mode)]
 
     def realizes(r: str) -> set[str]:
-        return {p for p in pols if m[(r, p, mode)]["outcome"] == "realized"}
+        return {p for p in pols if cell(r, p)["outcome"] == "realized"}
 
     out = {}
     for a, b in itertools.permutations(PRIMITIVE_SETS, 2):
@@ -314,7 +349,7 @@ def exp024() -> dict[str, Any]:
     ]
     res: dict[str, Any] = {}
     missing: dict[str, list[str]] = {}
-    for sem in ("uniform", "instance"):
+    for sem in ("primary", "uniform", "instance"):
         ex, sl = _separations(sem, "exact"), _separations(sem, "safe_live")
         res[sem] = {
             "exact_separations": ex,
@@ -335,12 +370,15 @@ def exp024() -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- EXP-025
 BIG = UniverseConfig(
-    in_amts=(2, 3, 4),
+    in_amts=(1, 2, 3, 4, 5),
     datas=(0, 1, 2),
     extras=(0, 1, 2),
     max_outs=3,
     ages=(0, 1, 2, 3),
     heights=(0, 1, 2, 3),
+)
+BIG_I = UniverseConfig(
+    in_amt=3, datas=(0, 1, 2), extras=(0, 1, 2), max_outs=3, ages=(0, 1, 2, 3), heights=(0, 1, 2, 3)
 )
 
 
@@ -368,54 +406,78 @@ def _random_ctx(rng: random.Random, cfg: UniverseConfig) -> Ctx:
     )
 
 
-def _cause(c: Ctx) -> str:
-    if c.in_amt not in CFG_U.amounts:
+def _cause(c: Ctx, sem: str = "uniform") -> str:
+    syn = CFG_U if sem == "uniform" else CFG
+    if c.in_amt not in syn.amounts:
         return "covenant amount outside synthesis universe"
-    if len(c.outs) > CFG.max_outs:
+    if len(c.outs) > syn.max_outs:
         return "more outputs than synthesis universe"
-    if c.in_data not in CFG.datas or any(o.data not in CFG.datas for o in c.outs):
+    if c.in_data not in syn.datas or any(o.data not in syn.datas for o in c.outs):
         return "state value outside synthesis universe"
-    if c.extra_in not in CFG.extras:
+    if c.extra_in not in syn.extras:
         return "extra input value outside synthesis universe"
-    if c.age not in CFG.ages or c.height not in CFG.heights:
+    if c.age not in syn.ages or c.height not in syn.heights:
         return "time value outside synthesis universe"
     return "UNEXPLAINED"
 
 
 def exp025() -> dict[str, Any]:
-    m = _matrix("uniform")
+    """Primary programs (both modes) re-validated in larger universes against the oracle.
+
+    Recursive policies (uniform semantics) are sampled over amounts 1..5; non-recursive ones
+    (instance semantics) at their instance amount 3. ``missed`` is counted for exact mode only.
+    """
     rng = random.Random(250000)
-    sample = [_random_ctx(rng, BIG) for _ in range(6000)]
-    big_vocab = {a.name: a for a in vocabulary(ALL_FAMS, BIG)}
+    samples = {
+        "uniform": [_random_ctx(rng, BIG) for _ in range(6000)],
+        "instance": [_random_ctx(rng, BIG_I) for _ in range(6000)],
+    }
+    vocab = {a.name: a for a in vocabulary(ALL_FAMS, BIG)}
     rows = []
     causes: dict[str, int] = {}
-    for (r, p, mode), cell in sorted(m.items()):
-        if cell["outcome"] != "realized" or mode != "exact":
-            continue
-        leaves = [[big_vocab[n] for n in leaf] for leaf in cell["leaves"]]
-        unsafe = missed = 0
-        cell_causes: dict[str, int] = {}
-        for c in sample:
-            acc = any(all(a(c) for a in leaf) for leaf in leaves)
-            want = oracle_policy(p, c)
-            if acc != want:
-                if acc:
-                    unsafe += 1
-                else:
-                    missed += 1
-                k = ("unsafe: " if acc else "missed: ") + _cause(c)
-                cell_causes[k] = cell_causes.get(k, 0) + 1
-                causes[k] = causes.get(k, 0) + 1
-        rows.append(
-            {"row": r, "policy": p, "unsafe": unsafe, "missed": missed, "causes": cell_causes}
-        )
+    for r in PRIMITIVE_SETS:
+        for p in catalog():
+            for mode in MODES:
+                cell = _primary(r, p, mode)
+                if cell["outcome"] != "realized":
+                    continue
+                sem = "uniform" if p in RECURSIVE else "instance"
+                leaves = [[vocab[n] for n in leaf] for leaf in cell["leaves"]]
+                unsafe = missed = 0
+                cell_causes: dict[str, int] = {}
+                for c in samples[sem]:
+                    acc = any(all(a(c) for a in leaf) for leaf in leaves)
+                    want = oracle_policy(p, c)
+                    if acc == want or (want and mode != "exact"):
+                        continue
+                    if acc:
+                        unsafe += 1
+                    else:
+                        missed += 1
+                    k = ("unsafe: " if acc else "missed: ") + _cause(c, sem)
+                    cell_causes[k] = cell_causes.get(k, 0) + 1
+                    causes[k] = causes.get(k, 0) + 1
+                rows.append(
+                    {
+                        "row": r,
+                        "policy": p,
+                        "mode": mode,
+                        "semantics": sem,
+                        "unsafe": unsafe,
+                        "missed": missed,
+                        "causes": cell_causes,
+                    }
+                )
     unexplained = sum(v for k, v in causes.items() if "UNEXPLAINED" in k)
     return {
-        "sample_size": len(sample),
+        "sample_size_per_semantics": 6000,
         "big_universe": repr(BIG),
+        "big_instance_universe": repr(BIG_I),
         "programs_validated": len(rows),
         "programs_with_failures": sum(1 for x in rows if x["unsafe"] or x["missed"]),
-        "programs_unsafe": sum(1 for x in rows if x["unsafe"]),
+        "programs_unsafe": sorted(
+            f"{x['row']} | {x['policy']} | {x['mode']}" for x in rows if x["unsafe"]
+        ),
         "failure_causes": dict(sorted(causes.items())),
         "rows": rows,
         "verdict": "H21 supported" if unexplained == 0 else "H21 falsified (unexplained failure)",

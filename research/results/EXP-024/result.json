@@ -1,0 +1,2033 @@
+{
+  "hypotheses": [
+    "H20"
+  ],
+  "id": "EXP-024",
+  "instance": {
+    "exact_separations": {
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    },
+    "predicted_witnesses": {
+      "E2 +CTV > E0 tapscript": {
+        "exact": null,
+        "safe_live": [
+          "single_input",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E2 +CTV > E4 +CCV": {
+        "exact": null,
+        "safe_live": [
+          "single_input"
+        ]
+      },
+      "E4 +CCV > E0 tapscript": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E4 +CCV > E2 +CTV": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step"
+        ]
+      },
+      "E4 +CCV+TXHASH > E4 +CCV": {
+        "exact": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ],
+        "safe_live": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ]
+      },
+      "E6 +EXPIRY > E5 +INTRO64": {
+        "exact": [
+          "expiry"
+        ],
+        "safe_live": [
+          "expiry"
+        ]
+      }
+    },
+    "safe_live_separations": {
+      "E2 +CTV > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E2 +CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E2 +CTV > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E3 +TXHASH": [
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    }
+  },
+  "missing": {
+    "instance": [],
+    "primary": [],
+    "uniform": []
+  },
+  "primary": {
+    "exact_separations": {
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    },
+    "predicted_witnesses": {
+      "E2 +CTV > E0 tapscript": {
+        "exact": null,
+        "safe_live": [
+          "single_input",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E2 +CTV > E4 +CCV": {
+        "exact": null,
+        "safe_live": [
+          "single_input"
+        ]
+      },
+      "E4 +CCV > E0 tapscript": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E4 +CCV > E2 +CTV": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step"
+        ]
+      },
+      "E4 +CCV+TXHASH > E4 +CCV": {
+        "exact": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ],
+        "safe_live": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ]
+      },
+      "E6 +EXPIRY > E5 +INTRO64": {
+        "exact": [
+          "expiry"
+        ],
+        "safe_live": [
+          "expiry"
+        ]
+      }
+    },
+    "safe_live_separations": {
+      "E2 +CTV > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E2 +CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E2 +CTV > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E3 +TXHASH": [
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    }
+  },
+  "question": "Separation witnesses between primitive classes",
+  "uniform": {
+    "exact_separations": {
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "single_input"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    },
+    "predicted_witnesses": {
+      "E2 +CTV > E0 tapscript": {
+        "exact": null,
+        "safe_live": [
+          "single_input"
+        ]
+      },
+      "E2 +CTV > E4 +CCV": {
+        "exact": null,
+        "safe_live": [
+          "single_input"
+        ]
+      },
+      "E4 +CCV > E0 tapscript": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E4 +CCV > E2 +CTV": {
+        "exact": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ],
+        "safe_live": [
+          "attenuate",
+          "conserve",
+          "state_step",
+          "sweep_cold",
+          "vault"
+        ]
+      },
+      "E4 +CCV+TXHASH > E4 +CCV": {
+        "exact": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ],
+        "safe_live": [
+          "rate_limit",
+          "single_input",
+          "spend_limit"
+        ]
+      },
+      "E6 +EXPIRY > E5 +INTRO64": {
+        "exact": [
+          "expiry"
+        ],
+        "safe_live": [
+          "expiry"
+        ]
+      }
+    },
+    "safe_live_separations": {
+      "E2 +CTV > E0 tapscript": [
+        "single_input"
+      ],
+      "E2 +CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E2 +CTV > E6 +EXPIRY": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E0 tapscript": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E2 +CTV": [
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASH > E4 +CCV": [
+        "single_input"
+      ],
+      "E3 +TXHASH > E6 +EXPIRY": [
+        "single_input",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E0 tapscript": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E2 +CTV": [
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E3 +TXHASHX* > E3 +TXHASH": [
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E3 +TXHASHX* > E6 +EXPIRY": [
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E4 +CCV": [
+        "single_input"
+      ],
+      "E4 +CCV+CTV > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+CTV > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "single_input",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E4 +CCV+TXHASH > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E4 +CCV+TXHASH > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E3 +TXHASHX*": [
+        "attenuate"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +CAT+CSFS* > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E0 tapscript": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E2 +CTV": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E5 +INTRO64 > E3 +TXHASH": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "spend_limit",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E3 +TXHASHX*": [
+        "attenuate",
+        "state_step"
+      ],
+      "E5 +INTRO64 > E4 +CCV": [
+        "rate_limit",
+        "single_input",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E4 +CCV+CTV": [
+        "rate_limit",
+        "spend_limit"
+      ],
+      "E5 +INTRO64 > E5 +CAT+CSFS*": [
+        "state_step"
+      ],
+      "E5 +INTRO64 > E6 +EXPIRY": [
+        "attenuate",
+        "conserve",
+        "rate_limit",
+        "single_input",
+        "spend_limit",
+        "state_step",
+        "sweep_cold",
+        "vault"
+      ],
+      "E6 +EXPIRY > E0 tapscript": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E2 +CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E3 +TXHASHX*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+CTV": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E4 +CCV+TXHASH": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +CAT+CSFS*": [
+        "expiry"
+      ],
+      "E6 +EXPIRY > E5 +INTRO64": [
+        "expiry"
+      ]
+    }
+  },
+  "verdict": "H20 supported (bounded witnesses, both semantics)",
+  "version": 2
+}

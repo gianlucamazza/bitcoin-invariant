@@ -1,7 +1,69 @@
 # Status
 
-_Last updated: 2026-12-15, end of research cycle 2 (temporal conservation and coordination-free
-renewable rights). Cycle-1 status is in git history (`a86ac79`)._
+_Last updated: 2026-12-15, end of research cycle 3 (formal verification and Bitcoin Script
+expressibility). Cycle-2 status follows below, unchanged except where marked._
+
+## Cycle 3 headline
+1. **The temporal theorems are mechanically verified.** T6a (logical, and physical packing under
+   block capacity), T6b, C-cal, T7, T8 (heights, MTP, abstract clock), T8′ and the ceil /
+   inherit-oldest counterexamples are proved in core Lean 4.37.0:
+   - no sorry, no axioms beyond `propext`, `Classical.choice` and `Quot.sound` (35 theorems in the
+     axiom report);
+   - kernel replay with `leanchecker`, and a CI job;
+   - correspondence with the prose reviewed independently (faithful, non-vacuous).
+   See `formal/lean/SPEC.md` for what each Lean statement does *not* cover.
+2. **An expressibility framework is in place.** It consists of a finite spend-context model,
+   assert-only atom vocabularies per primitive family, a policy language, and a complete
+   finite-model decision procedure. The procedure is the classical closure / most-specific-
+   conjunction argument and comes with checkable non-realizability certificates. CEGIS agrees on
+   every cell (EXP-023).
+3. **Separation results** (`separation-results.md`), given as paper proofs relative to the
+   modelled semantics and not mechanized:
+   - L1: deployed tapscript is output-blind.
+   - L2: no expiry without an upper-bound primitive.
+   - L4: CCV alone cannot cap a withdrawal, for `1 ≤ B < in`.
+   - L5: CCV + TXHASH caps it safe+live for every amount.
+   - L6: CTV and CCV are incomparable (one direction is a sketch).
+   - L3 (CTV cannot recurse) is a proof sketch under SHA-256 preimage resistance.
+   - Exact realization of the cap with finitely many leaves is open (conjecture C-L5).
+4. **Novelty is modest, as assessed independently.** R1 is a known technique. L1, L2 and L4/L5 are
+   established in substance (BIP 443, Delving 1527). The computed, certificate-backed matrix, the
+   instance/uniform pitfall and the mechanization could together make a workshop or SoK paper
+   (`research/paper-outline.md`).
+5. **No new opcode is justified.** The minimal sets for the rate-limited budget are
+   {CSV, CCV, TXHASH} (safe+live, numbered BIPs) or 64-bit amount comparison (exact). Both are
+   already proposed.
+
+## Cycle 3: hypotheses
+- H14: Lean criteria met (registered post hoc).
+- H15, H16: supported.
+- H17: 47/48 predicted cells (instance semantics) and 45/48 (uniform).
+- H18: supported (v2; it was falsified in v1).
+- H19, H20, H21: supported.
+- **H22: falsified** (`research/negative-results/EXP-026-H22.md`).
+
+## Cycle 3: what failed or was corrected
+- The cycle-2 `Temporal.lean` did not compile as written. One lemma name was fixed.
+- Expressibility v1 had four defects, all found by the independent review and fixed in v2:
+  amount range too narrow, missing TXHASH input values, single-amount liveness, and the wrong
+  semantics for non-recursive policies.
+- L4 at `B = 0` and the safe+live form of L1 were corrected. Two successive non-exactness
+  witnesses for L5 were withdrawn.
+- Finite-model programs over-fit their universe. 14 of 147 are unsafe in a larger universe
+  (EXP-025), so only the paper constructions are general.
+
+## Cycle 3: remaining uncertainty
+- The atoms have not been tested against any implementation, and no byte-level scripts or
+  regtest runs exist.
+- Three modelling assumptions are unverified: TXHASHX comparability, the INTRO64 tweak, and
+  CAT+CSFS-as-introspection.
+- The composition of per-step policies with the Lean T7/T8 hypotheses is a proof sketch.
+- Primary sources still unread: the BIP 346 ref-impl, Inquisition PR #102, ColliderScript, and
+  the raw Delving 1527 posts.
+
+---
+
+# Cycle 2 status (kept)
 
 ## Headline
 1. **Cycle 1's T6 was wrong as stated, and it has been corrected.** T6 holds only for schemes with
@@ -73,7 +135,7 @@ renewable rights). Cycle-1 status is in git history (`a86ac79`)._
 | Lemma S1: subtree delay preserves admissibility | formal proof + Z3 for all DAGs ≤ 4 nodes + property test | `temporal-semantics.md` |
 | T6a: absolute-only schemes compress into one block | formal proof | same |
 | T6b / C-cal: shift closure; calendar reset unenforceable | formal proof | same |
-| T8: serialized spacing gives `≤ B` per `D`-window | formal proof + Z3 (chains 2–6) + EXP-015 + Lean draft (unchecked) | same |
+| T8: serialized spacing gives `≤ B` per `D`-window | formal proof + Z3 (chains 2–6) + EXP-015 + **Lean, mechanically verified (cycle 3)** | same |
 | T8′: escrowed spacing across splits/merges | formal proof + bounded exhaustive + property tests | same |
 | T7: relative-age buckets satisfy the arrival curve | proof + Z3 step (arity ≤ 3×3) + growth lemma + EXP-016 | `renewal-capacity.md` |
 | Floor rounding is safe; ceil and inherit-oldest are unsafe | Z3 (UNSAT/SAT) + EXP-016 witnesses | same |
@@ -89,8 +151,7 @@ amendment) · **H11, H12, H13 supported** (pre-registered in `b44873f`) · H8–
   exhaustive (T8′ over all interleavings, ≤ 3 transactions) and linear-vs-oracle cross-checks.
 - `make experiments`: cycle 1 plus EXP-015, EXP-016 and EXP-017; deterministic.
 - `make verify`: cycle-1 Z3 checks plus the temporal family, all as expected.
-- Lean 4: `formal/lean/Temporal.lean` is **not machine-checked**. No toolchain is installed, and
-  installing one needs the owner's approval.
+- Lean 4: `formal/lean/Temporal.lean` was **not machine-checked** in cycle 2. *Cycle 3:* it now checks; see the cycle-3 headline.
 
 ## Failed / corrected
 - Cycle 1: EXP-005 v1, a mis-specified check (kept).

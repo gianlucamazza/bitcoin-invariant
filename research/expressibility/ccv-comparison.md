@@ -104,3 +104,42 @@ The temporal part of the problem (S) is solved by **deployed** CSV plus *any* re
 (CCV suffices). The binding gap for Bitcoin is **amount introspection with comparison** (A), which
 no numbered Bitcoin BIP provides; the CAT+CSFS sighash route is a technique, not a specification.
 A new temporal primitive is not justified by these results.
+
+## 5. Cycle-3 revisit (2026-12-15)
+
+Sources:
+- the independent BIP 443 amount review (`research/reviews/ccv-amount-review.md`);
+- the finite-model decision procedure (EXP-021, uniform semantics);
+- the paper proofs L4/L5 in `separation-results.md`.
+
+Status of each cycle-2 entry:
+
+- **C, A ✗ — confirmed and strengthened.**
+  - It is now a *formal proof relative to the modelled semantics* (L4): every leaf over
+    SIG/CLTV/CSV/CCV that accepts an honest withdrawal of `B` also accepts a full drain.
+  - CCV compares amounts only against the residual (default: output ≥ residual; deduct:
+    output ≤ residual). Script never learns amounts, and no constant can be compared.
+  - Pitfall from the review: the mode must be a hard-coded push. An undefined mode is
+    OP_SUCCESS for the input.
+- **C, V ✓ — qualified.** CCV gives *successor ≥ input − w*, an inequality, not equality. Exact
+  value preservation `output == input` is not expressible with CCV alone.
+- **C, S ✓ — qualified.** Spacing is per lineage. Two more requirements:
+  - The key path must be unspendable (NUMS).
+  - The hot key can send a withdrawal into a fresh copy of the vault program, which starts its
+    own CSV clock. Those funds were already counted as withdrawn, so this adds no value loss
+    beyond `B` per window. It does mean "one withdrawal per `D` per lineage" is a statement about
+    *this* lineage, not about the owner's total activity.
+- **E, TXHASH + CCV — corrected from "enum." to "✓ (safe+live)".**
+  - One exact-amount check suffices: `CCV deduct(o₁, *) ; CCV default(o₀, SELF) ; TXHASH(amt[1] = B)`
+    bounds outflow by `B` for every input amount (L5).
+  - Withdrawals of less than `B` need one leaf per amount (up to `B + 1` leaves), or
+    fixed-size chunks.
+  - It is not an *exact* realization: a fee-only spend (value leaving to fees) is indistinguishable from a larger one with a bigger input (`separation-results.md` L5).
+  - Pre-splitting the funds into UTXOs of value ≤ `B` is a separate option that needs no
+    amount check. It costs parallel lineages, which multiplies the window bound by the number of
+    UTXOs (cycle 2, H13).
+- **Reference implementation status.** Bitcoin Core PR #32080 is closed, and the work moved to
+  Bitcoin Inquisition PR #102. That PR was **not read** (Unverified).
+- **Conclusion (unchanged).** The binding gap is still amount comparison against constants. The
+  smallest numbered-BIP combination that closes it *safe+live* is CCV + TXHASH. Exact
+  realization needs 64-bit introspection (E5). No new temporal primitive is justified.

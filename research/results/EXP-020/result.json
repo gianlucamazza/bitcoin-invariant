@@ -1,0 +1,42 @@
+{
+  "E0_exact_safe_live": {
+    "attenuate": "nn",
+    "auth": "YY",
+    "auth_after": "YY",
+    "conserve": "nn",
+    "expiry": "nn",
+    "multisig": "YY",
+    "rate_limit": "nn",
+    "single_input": "nn",
+    "spend_limit": "nn",
+    "state_step": "nn",
+    "sweep_cold": "nn",
+    "vault": "nn"
+  },
+  "hypotheses": [
+    "H16"
+  ],
+  "id": "EXP-020",
+  "lemma_L1_E0_atoms_output_blind": true,
+  "lemma_L2_non_height_monotone_atoms": [
+    "before(2)"
+  ],
+  "mismatches": {},
+  "predicted": {
+    "attenuate": "nn",
+    "auth": "YY",
+    "auth_after": "YY",
+    "conserve": "nn",
+    "expiry": "nn",
+    "multisig": "YY",
+    "rate_limit": "nn",
+    "single_input": "nn",
+    "spend_limit": "nn",
+    "state_step": "nn",
+    "sweep_cold": "nn",
+    "vault": "nn"
+  },
+  "question": "What does deployed tapscript (E0) realize?",
+  "verdict": "H16 supported",
+  "version": 2
+}

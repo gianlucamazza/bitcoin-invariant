@@ -26,3 +26,10 @@ Items each track marked *Unverified* are listed at the end of its file. Not yet 
 Tang et al. 2026 (arXiv 2609.26305), Bartoletti–Lande–Zunino tokens paper, the 2026 vault
 comparison report, Taproot Assets docs (lightninglabs URL returned 404; a fork of the BIP text
 was used).
+
+## Cycle 3 additions (2026-12-15)
+- `script-expressibility.md`: formal and informal work on what Bitcoin spending conditions can
+  express, and on covenant expressiveness. Verdict: no existing work classifies the concrete
+  proposals in one semantics with minimal primitive sets (BibTeX prefix `sx-`).
+- `program-synthesis.md`: synthesis, CEGIS and unrealizability. Bounded "not found" is not
+  unrealizability (prefix `syn-`).

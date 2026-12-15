@@ -1,0 +1,229 @@
+{
+  "ctv_sweep_cold_safe_live_leaves": 0,
+  "hypotheses": [
+    "H22"
+  ],
+  "id": "EXP-026",
+  "note": "leaf counts come from a greedy cover of irredundant leaves: upper bounds",
+  "question": "Leaf count / witness cost vs withdrawal cap B",
+  "rows": [
+    {
+      "B": 1,
+      "est_cost_bytes": 1246,
+      "max_leaf_atoms": 4,
+      "mode": "exact",
+      "n_leaves": 9,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 198,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 802,
+      "max_leaf_atoms": 6,
+      "mode": "exact",
+      "n_leaves": 6,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 188,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 7380,
+      "max_leaf_atoms": 6,
+      "mode": "exact",
+      "n_leaves": 6,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 1508,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 2202,
+      "max_leaf_atoms": 5,
+      "mode": "exact",
+      "n_leaves": 13,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "B": 1,
+      "est_cost_bytes": 268,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 1156,
+      "max_leaf_atoms": 4,
+      "mode": "exact",
+      "n_leaves": 9,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 198,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 79,
+      "max_leaf_atoms": 2,
+      "mode": "exact",
+      "n_leaves": 1,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 188,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 574,
+      "max_leaf_atoms": 2,
+      "mode": "exact",
+      "n_leaves": 1,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 1508,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 1654,
+      "max_leaf_atoms": 5,
+      "mode": "exact",
+      "n_leaves": 11,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "B": 2,
+      "est_cost_bytes": 268,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 872,
+      "max_leaf_atoms": 3,
+      "mode": "exact",
+      "n_leaves": 8,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 198,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E4 +CCV+TXHASH"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 188,
+      "max_leaf_atoms": 3,
+      "mode": "exact",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 188,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +INTRO64"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 1508,
+      "max_leaf_atoms": 3,
+      "mode": "exact",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 1508,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E5 +CAT+CSFS*"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 1340,
+      "max_leaf_atoms": 3,
+      "mode": "exact",
+      "n_leaves": 10,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    },
+    {
+      "B": 3,
+      "est_cost_bytes": 268,
+      "max_leaf_atoms": 3,
+      "mode": "safe_live",
+      "n_leaves": 2,
+      "outcome": "realized",
+      "row": "E3 +TXHASHX*"
+    }
+  ],
+  "verdict": "H22 falsified (see rows)",
+  "version": 2
+}

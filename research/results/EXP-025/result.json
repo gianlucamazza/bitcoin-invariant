@@ -1,0 +1,1494 @@
+{
+  "big_instance_universe": "UniverseConfig(in_amt=3, in_amts=(), max_outs=3, datas=(0, 1, 2), ages=(0, 1, 2, 3), heights=(0, 1, 2, 3), signer_sets=(frozenset(), frozenset({'hot'}), frozenset({'hot', 'cold'})), extras=(0, 1, 2), progs=('SELF', 'NEXT', 'COLD', 'HOT', 'ANY'))",
+  "big_universe": "UniverseConfig(in_amt=3, in_amts=(1, 2, 3, 4, 5), max_outs=3, datas=(0, 1, 2), ages=(0, 1, 2, 3), heights=(0, 1, 2, 3), signer_sets=(frozenset(), frozenset({'hot'}), frozenset({'hot', 'cold'})), extras=(0, 1, 2), progs=('SELF', 'NEXT', 'COLD', 'HOT', 'ANY'))",
+  "failure_causes": {
+    "missed: covenant amount outside synthesis universe": 310,
+    "missed: extra input value outside synthesis universe": 312,
+    "missed: more outputs than synthesis universe": 3182,
+    "missed: state value outside synthesis universe": 1033,
+    "unsafe: covenant amount outside synthesis universe": 141,
+    "unsafe: more outputs than synthesis universe": 104,
+    "unsafe: state value outside synthesis universe": 246
+  },
+  "hypotheses": [
+    "H21"
+  ],
+  "id": "EXP-025",
+  "programs_unsafe": [
+    "E3 +TXHASHX* | conserve | safe_live",
+    "E3 +TXHASHX* | rate_limit | safe_live",
+    "E3 +TXHASHX* | spend_limit | safe_live",
+    "E4 +CCV | state_step | safe_live",
+    "E4 +CCV+CTV | state_step | safe_live",
+    "E4 +CCV+TXHASH | rate_limit | exact",
+    "E4 +CCV+TXHASH | rate_limit | safe_live",
+    "E4 +CCV+TXHASH | spend_limit | exact",
+    "E4 +CCV+TXHASH | spend_limit | safe_live",
+    "E4 +CCV+TXHASH | state_step | safe_live",
+    "E5 +CAT+CSFS* | attenuate | exact",
+    "E5 +CAT+CSFS* | attenuate | safe_live",
+    "E5 +INTRO64 | attenuate | exact",
+    "E5 +INTRO64 | attenuate | safe_live"
+  ],
+  "programs_validated": 147,
+  "programs_with_failures": 38,
+  "question": "Do synthesized programs generalize to a larger universe?",
+  "rows": [
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E0 tapscript",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E2 +CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 36,
+        "missed: more outputs than synthesis universe": 118,
+        "missed: state value outside synthesis universe": 13
+      },
+      "missed": 167,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 68,
+        "missed: more outputs than synthesis universe": 240,
+        "missed: state value outside synthesis universe": 25
+      },
+      "missed": 333,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E3 +TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 36,
+        "missed: more outputs than synthesis universe": 118,
+        "missed: state value outside synthesis universe": 13
+      },
+      "missed": 167,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 68,
+        "missed: more outputs than synthesis universe": 240,
+        "missed: state value outside synthesis universe": 25
+      },
+      "missed": 333,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E3 +TXHASHX*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 6
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E3 +TXHASHX*",
+      "semantics": "uniform",
+      "unsafe": 6
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 2
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E3 +TXHASHX*",
+      "semantics": "uniform",
+      "unsafe": 2
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 1
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E3 +TXHASHX*",
+      "semantics": "uniform",
+      "unsafe": 1
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 97
+      },
+      "missed": 97,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 198
+      },
+      "missed": 198,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 44,
+        "missed: more outputs than synthesis universe": 132,
+        "missed: state value outside synthesis universe": 122
+      },
+      "missed": 298,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 1,
+        "missed: more outputs than synthesis universe": 7
+      },
+      "missed": 8,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 6,
+        "unsafe: more outputs than synthesis universe": 4,
+        "unsafe: state value outside synthesis universe": 22
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 32
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 19,
+        "missed: more outputs than synthesis universe": 84,
+        "missed: state value outside synthesis universe": 89
+      },
+      "missed": 192,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 97
+      },
+      "missed": 97,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 198
+      },
+      "missed": 198,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV+CTV",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 44,
+        "missed: more outputs than synthesis universe": 132,
+        "missed: state value outside synthesis universe": 122
+      },
+      "missed": 298,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 1,
+        "missed: more outputs than synthesis universe": 7
+      },
+      "missed": 8,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 6,
+        "unsafe: more outputs than synthesis universe": 4,
+        "unsafe: state value outside synthesis universe": 22
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 32
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 19,
+        "missed: more outputs than synthesis universe": 84,
+        "missed: state value outside synthesis universe": 89
+      },
+      "missed": 192,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV+CTV",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 36,
+        "missed: more outputs than synthesis universe": 118,
+        "missed: state value outside synthesis universe": 13
+      },
+      "missed": 167,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: extra input value outside synthesis universe": 68,
+        "missed: more outputs than synthesis universe": 240,
+        "missed: state value outside synthesis universe": 25
+      },
+      "missed": 333,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 44,
+        "missed: more outputs than synthesis universe": 132,
+        "missed: state value outside synthesis universe": 122
+      },
+      "missed": 298,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 57,
+        "missed: more outputs than synthesis universe": 79,
+        "missed: state value outside synthesis universe": 78,
+        "unsafe: covenant amount outside synthesis universe": 23
+      },
+      "missed": 214,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 23
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 11
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 11
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 28,
+        "missed: more outputs than synthesis universe": 43,
+        "missed: state value outside synthesis universe": 34,
+        "unsafe: covenant amount outside synthesis universe": 11
+      },
+      "missed": 105,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 11
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 5
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 5
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 1,
+        "missed: more outputs than synthesis universe": 7
+      },
+      "missed": 8,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 6,
+        "unsafe: more outputs than synthesis universe": 4,
+        "unsafe: state value outside synthesis universe": 22
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 32
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 19,
+        "missed: more outputs than synthesis universe": 84,
+        "missed: state value outside synthesis universe": 89
+      },
+      "missed": 192,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E4 +CCV+TXHASH",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 97
+      },
+      "missed": 97,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 198
+      },
+      "missed": 198,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 16,
+        "missed: more outputs than synthesis universe": 65,
+        "missed: state value outside synthesis universe": 87,
+        "unsafe: covenant amount outside synthesis universe": 16,
+        "unsafe: more outputs than synthesis universe": 23,
+        "unsafe: state value outside synthesis universe": 45
+      },
+      "missed": 168,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 84
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 16,
+        "unsafe: more outputs than synthesis universe": 23,
+        "unsafe: state value outside synthesis universe": 45
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E5 +CAT+CSFS*",
+      "semantics": "uniform",
+      "unsafe": 84
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "single_input",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "single_input",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 97
+      },
+      "missed": 97,
+      "mode": "exact",
+      "policy": "sweep_cold",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "sweep_cold",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: more outputs than synthesis universe": 198
+      },
+      "missed": 198,
+      "mode": "exact",
+      "policy": "vault",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "vault",
+      "row": "E5 +INTRO64",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "conserve",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "conserve",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "spend_limit",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "spend_limit",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "rate_limit",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "rate_limit",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 1,
+        "missed: more outputs than synthesis universe": 7
+      },
+      "missed": 8,
+      "mode": "exact",
+      "policy": "state_step",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "state_step",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 0
+    },
+    {
+      "causes": {
+        "missed: covenant amount outside synthesis universe": 16,
+        "missed: more outputs than synthesis universe": 65,
+        "missed: state value outside synthesis universe": 87,
+        "unsafe: covenant amount outside synthesis universe": 16,
+        "unsafe: more outputs than synthesis universe": 23,
+        "unsafe: state value outside synthesis universe": 45
+      },
+      "missed": 168,
+      "mode": "exact",
+      "policy": "attenuate",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 84
+    },
+    {
+      "causes": {
+        "unsafe: covenant amount outside synthesis universe": 16,
+        "unsafe: more outputs than synthesis universe": 23,
+        "unsafe: state value outside synthesis universe": 45
+      },
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "attenuate",
+      "row": "E5 +INTRO64",
+      "semantics": "uniform",
+      "unsafe": 84
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "auth_after",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "auth_after",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "multisig",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "multisig",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "exact",
+      "policy": "expiry",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    },
+    {
+      "causes": {},
+      "missed": 0,
+      "mode": "safe_live",
+      "policy": "expiry",
+      "row": "E6 +EXPIRY",
+      "semantics": "instance",
+      "unsafe": 0
+    }
+  ],
+  "sample_size_per_semantics": 6000,
+  "verdict": "H21 supported",
+  "version": 2
+}

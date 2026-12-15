@@ -1,0 +1,673 @@
+{
+  "families_searched": [
+    "SIG",
+    "CLTV",
+    "CSV",
+    "CTV",
+    "TXHASH",
+    "CCV",
+    "INTRO64",
+    "EXPIRY"
+  ],
+  "hypotheses": [
+    "H18"
+  ],
+  "id": "EXP-022",
+  "instance": {
+    "attenuate|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "attenuate|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "auth_after|exact": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth_after|safe_live": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "auth|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "conserve|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "conserve|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "expiry|exact": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "expiry|safe_live": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "multisig|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "multisig|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "rate_limit|exact": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "rate_limit|safe_live": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "single_input|exact": [
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "single_input|safe_live": [
+      [
+        "CTV",
+        "SIG"
+      ],
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "spend_limit|exact": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "spend_limit|safe_live": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "state_step|exact": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "state_step|safe_live": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "sweep_cold|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "sweep_cold|safe_live": [
+      [
+        "CTV"
+      ],
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|safe_live": [
+      [
+        "CTV"
+      ],
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ]
+  },
+  "primary": {
+    "attenuate|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "attenuate|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "auth_after|exact": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth_after|safe_live": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "auth|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "conserve|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "conserve|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "expiry|exact": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "expiry|safe_live": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "multisig|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "multisig|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "rate_limit|exact": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "rate_limit|safe_live": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "single_input|exact": [
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "single_input|safe_live": [
+      [
+        "CTV",
+        "SIG"
+      ],
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "spend_limit|exact": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "spend_limit|safe_live": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "state_step|exact": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "state_step|safe_live": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "sweep_cold|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "sweep_cold|safe_live": [
+      [
+        "CTV"
+      ],
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|safe_live": [
+      [
+        "CTV"
+      ],
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ]
+  },
+  "question": "Inclusion-minimal primitive sets per policy",
+  "uniform": {
+    "attenuate|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "attenuate|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "auth_after|exact": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth_after|safe_live": [
+      [
+        "CSV",
+        "SIG"
+      ]
+    ],
+    "auth|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "auth|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "conserve|exact": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "conserve|safe_live": [
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "expiry|exact": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "expiry|safe_live": [
+      [
+        "EXPIRY",
+        "SIG"
+      ]
+    ],
+    "multisig|exact": [
+      [
+        "SIG"
+      ]
+    ],
+    "multisig|safe_live": [
+      [
+        "SIG"
+      ]
+    ],
+    "rate_limit|exact": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "rate_limit|safe_live": [
+      [
+        "CSV",
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "CSV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "single_input|exact": [
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "single_input|safe_live": [
+      [
+        "CTV",
+        "SIG"
+      ],
+      [
+        "SIG",
+        "TXHASH"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "spend_limit|exact": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "spend_limit|safe_live": [
+      [
+        "INTRO64",
+        "SIG"
+      ],
+      [
+        "CCV",
+        "SIG",
+        "TXHASH"
+      ]
+    ],
+    "state_step|exact": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "state_step|safe_live": [
+      [
+        "CCV",
+        "SIG"
+      ],
+      [
+        "INTRO64",
+        "SIG"
+      ]
+    ],
+    "sweep_cold|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "sweep_cold|safe_live": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|exact": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ],
+    "vault|safe_live": [
+      [
+        "TXHASH"
+      ],
+      [
+        "CCV"
+      ],
+      [
+        "INTRO64"
+      ]
+    ]
+  },
+  "verdict": "H18 instance: supported; uniform: supported; primary: supported",
+  "version": 2
+}

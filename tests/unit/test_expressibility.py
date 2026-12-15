@@ -109,3 +109,15 @@ def test_known_separations(space: Space) -> None:
     assert ok(("SIG", "CCV", "TXHASH"), "spend_limit")
     assert not ok(("SIG", "CLTV", "CSV", "CTV", "CCV", "INTRO64"), "expiry")
     assert ok(("SIG", "EXPIRY"), "expiry")
+
+
+def test_review_regressions(space: Space) -> None:
+    """Findings of research/reviews/expressibility-review.md stay fixed."""
+    # L4 needs B >= 1: with B = 0 a single CCV default check realizes the cap.
+    p0 = catalog(in_amt=2, B=0)["spend_limit"]
+    assert Engine(space.restrict(("SIG", "CCV")), p0).decide("exact")
+    # TXHASH can read the covenant input's prevout value (BIP 346 TXFS_INPUTS_PREV_VALUES).
+    names = {a.name for a in vocabulary(("TXHASH",), TINY)}
+    assert "TXHASH.in_value=2" in names and "TXHASH.in1_value=1" in names
+    # the policy-table cache must distinguish B
+    assert catalog(B=1)["rate_limit"].description != catalog(B=2)["rate_limit"].description

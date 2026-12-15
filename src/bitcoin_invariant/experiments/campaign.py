@@ -561,7 +561,9 @@ def _register_cycle3() -> None:
         ("EXP-025", "Do synthesized programs generalize to a larger universe?", "H21", c3.exp025),
         ("EXP-026", "Leaf count / witness cost vs withdrawal cap B", "H22", c3.exp026),
     ):
-        EXPERIMENTS[id_] = Experiment(id_, 1, q, (h,), fn)
+        # v2 for EXP-019..026: model revised after the independent expressibility review
+        # (research/reviews/expressibility-review.md); v1 records in research/experiments/v1/.
+        EXPERIMENTS[id_] = Experiment(id_, 1 if id_ == "EXP-018" else 2, q, (h,), fn)
 
 
 _register_cycle3()
