@@ -5,6 +5,13 @@ All notable changes are recorded here. Research results are versioned by experim
 ## [Unreleased]
 
 ### Added
+- Cycle 4:
+  - trace-level checker and synthesis (`protocol/`), with independent BFS and SMT oracles;
+  - stdlib BIP 340/341 tapscript lowering and an isolated regtest harness (`lowering/`);
+  - EXP-027..033 and H23–H29;
+  - novelty gate review;
+  - a fast CI experiment subset;
+  - first public release of the repository on GitHub (authorized by the owner, 2026-12-15).
 - Cycle 3:
   - Lean 4 mechanization of T6a/T6b/C-cal/T7/T8/T8′ (core Lean 4.37.0, axiom report, kernel
     replay, CI job), plus Python→Lean differential vectors.

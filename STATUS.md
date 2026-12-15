@@ -1,6 +1,30 @@
 # Status
 
-_Last updated: 2026-12-15, end of research cycle 3 (formal verification and Bitcoin Script
+_Last updated: 2026-12-15, research cycle 4 (trace-level synthesis), then cycle 3._
+
+## Cycle 4 headline
+1. **Trace-level bounded synthesis** for temporal invariants (`research/expressibility/protocol-synthesis.md`):
+   Lemma R1-T (paper proof) reduces safe+live realizability to maximal leaves of the honest steps;
+   a nogood search decides it completely for the vocabulary and bounds.
+2. **All seven pre-registered hypotheses were tested** (H23–H29, EXP-027..033): H23, H25, H26, H27,
+   H28, H29 supported; H24's cells supported but its T8-schema part **falsified**
+   (`research/negative-results/EXP-028-H24-schema.md`): minimized programs over-fit the initial
+   amount.
+3. **Results agree with the Lean theorems**: T8's window formula reproduced exactly (W = 1..5);
+   no CSV → none within bounds (T6a); exact calendar reset → none for every row (C-cal);
+   fragmentation breaks per-coin caps (T7).
+4. **Minimal primitive sets** for Window(2,1): {CSV,CCV,TXHASH}, {CSV,INTRO64},
+   {CLTV,EXPIRY,CCV,TXHASH}, {CLTV,EXPIRY,INTRO64} — selection from a fixed catalog, bounded.
+5. **Deployed-opcode lowering validated against Bitcoin Core v32.1.0** on isolated regtest: 15/15
+   boundary spends match the model (empirical). Covenant atoms are not lowered.
+6. **Three independent deciders agree** (DFS checker, BFS oracle, Z3): 0 disagreements.
+7. **Novelty** (`research/reviews/cycle-4-novelty-gate.md`): adopt with qualification; the owner's
+   proposed title overclaims. No new opcode is justified.
+8. **Published** on GitHub with the owner's authorization (2026-12-15). The phase-5 independent agent reviews of the cycle-4 results are still pending.
+
+_Cycle 3 status follows, unchanged._
+
+_Cycle 3: end of research cycle 3 (formal verification and Bitcoin Script
 expressibility). Cycle-2 status follows below, unchanged except where marked._
 
 ## Cycle 3 headline

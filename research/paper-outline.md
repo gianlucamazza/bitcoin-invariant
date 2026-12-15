@@ -1,6 +1,19 @@
 # Preliminary paper outline (working title)
 
-**On the Expressive Power of Bitcoin Script: Formal Classification and Synthesis of Spending Policies**
+**Bounded Synthesis and Minimal Primitive-Set Selection for Bitcoin Covenant Policies**
+
+*Earlier title (cycle 3):* "On the Expressive Power of Bitcoin Script: Formal Classification and
+Synthesis of Spending Policies".
+
+*Owner proposal (cycle 4):* "Automated Synthesis and Minimal Primitive Discovery for Bitcoin
+Script". It was **not adopted as worded**: the cycle-4 novelty gate
+(`research/reviews/cycle-4-novelty-gate.md`) found three overclaims.
+- "Script": no byte-level Script is synthesized.
+- "Discovery": the sets are selected from a fixed catalog.
+- "minimal": programs are irredundant, not minimum.
+
+The qualified title above is used internally. Any external novelty claim is deferred until the
+literature checks listed in the gate are done.
 
 Status: outline only. Not for external publication without the owner's authorization
 (AGENTS.md rule 6). Novelty claims are pending: `research/reviews/cycle-3-novelty-assessment.md`.
@@ -9,6 +22,9 @@ Status: outline only. Not for external publication without the owner's authoriza
    - The covenant debate lacks a shared semantics for "what can X enforce".
    - Contributions are listed honestly. The closure decision procedure is an application of a
      known technique (most-specific conjunctions).
+1b. **Trace-level synthesis (cycle 4).** Lemma R1-T, the sliding-window and calendar results,
+   fragmentation, lowering validated on regtest (`research/expressibility/protocol-synthesis.md`).
+   Credit the known methods: safety-game permissiveness, FCA closure, and DES sensor selection.
 2. **Background.**
    - Tapscript, BIP 65/68/112, and the covenant proposals: CTV, TXHASH, CCV, CAT+CSFS, APO,
      OP_VAULT, Simplicity.

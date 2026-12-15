@@ -14,8 +14,20 @@ The project actively tries to falsify its own hypotheses. A rigorous negative re
 
 ## Status
 
-Cycles 1–2 complete. Cycle 2 corrected cycle 1's T6: relative timelocks *can* enforce
-non-accumulating sliding-window limits (T8); no new opcode is justified. See [`STATUS.md`](STATUS.md) for verified results and open
+Cycles 1–3 are complete; cycle 4 is in progress.
+- **Cycle 2** corrected cycle 1's T6. Relative timelocks *can* enforce non-accumulating
+  sliding-window limits (T8).
+- **Cycle 3:**
+  - T6a–T8′ are mechanically verified in Lean 4.
+  - A finite-model expressibility framework was built: capability matrix, separation results,
+    minimal primitive sets.
+- **Cycle 4:**
+  - Bounded *trace-level* synthesis for temporal invariants.
+  - Deployed-opcode leaves lowered to tapscript and validated against Bitcoin Core on an isolated
+    regtest node.
+- No new opcode is justified.
+- Working paper title: *Bounded Synthesis and Minimal Primitive-Set Selection for Bitcoin
+  Covenant Policies*. Novelty claims are qualified in `research/reviews/cycle-4-novelty-gate.md`. See [`STATUS.md`](STATUS.md) for verified results and open
 questions, [`ROADMAP.md`](ROADMAP.md) for milestones, and
 [`research/prior-art/novelty-assessment.md`](research/prior-art/novelty-assessment.md) for an
 honest account of what is and is not new.
@@ -25,7 +37,10 @@ honest account of what is and is not new.
 ```sh
 make setup        # uv sync (Python 3.11, pinned dev tools)
 make check        # ruff + mypy --strict + full test suite
-make experiments  # regenerate research/results/ deterministically
+make experiments  # regenerate research/results/ deterministically (all: several hours)
+make experiments-ci  # the fast deterministic subset that CI re-checks
+make lean         # Lean 4 proofs, axiom report, kernel replay (needs elan)
+make regtest      # EXP-032 against an isolated regtest bitcoind (BITCOIN_BIN=...)
 ```
 
 ## Repository map
@@ -38,7 +53,7 @@ make experiments  # regenerate research/results/ deterministically
 | `research/reviews/` | Independent reviews (T6, Lean correspondence, CCV amounts, expressibility, novelty; summary in `cycle-3-independent-review.md`) |
 | `research/expressibility/` | Expressibility framework: formal model, policy language, capability matrix, separation results, minimal primitives, synthesis |
 | `research/experiments/`, `research/results/` | Experiment protocols and machine-readable results |
-| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model (incl. `temporal/`, `expressibility/`), independent oracles, provisional `invariant` CLI |
+| `src/bitcoin_invariant/` | Deterministic, stdlib-only reference model (incl. `temporal/`, `expressibility/`, `protocol/` trace synthesis, `lowering/` tapscript + regtest harness), independent oracles, provisional `invariant` CLI |
 | `tests/` | Unit, property-based, exhaustive, differential and vector tests |
 | `formal/` | Z3 bounded checks; Lean 4 development, mechanically verified (`make lean`, `formal/lean/SPEC.md`) |
 | `docs/` | ADRs, terminology, assumptions, threat model |

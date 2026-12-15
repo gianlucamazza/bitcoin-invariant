@@ -13,7 +13,7 @@ Milestones are conditional: a later milestone is pursued only if earlier evidenc
 | M6 | Covenant comparison and minimal primitive discovery | M1, M5 | Cycle 3: computed capability matrix and minimal sets (EXP-021/022); no new primitive justified |
 | M7 | Advanced resource algebra and capability semantics | M2, M4 | Planned |
 | M8 | Formal proofs (Lean 4) and complexity analysis | M2, M7 | Cycle 3: T6a/T6b/C-cal/T7/T8/T8′ mechanically verified (`formal/lean/`); separation lemmas not yet mechanized |
-| M9 | Isolated Bitcoin Core regtest prototype | M6 **and** a documented gap | Conditional — not justified as of cycle 1 |
+| M9 | Isolated Bitcoin Core regtest prototype | M6 **and** a documented gap | Cycle 4: regtest *validation* harness for deployed opcodes (EXP-032). A consensus prototype is still not justified. |
 | M10 | Research paper and reproducibility package | M4 | Planned |
 | M11 | Independent technical review | M10 | Planned |
 | M12 | Potential Bitcoin protocol proposal | all 12 BIP-readiness criteria | Conditional — criteria 1, 3, 11, 12 unmet |
@@ -25,6 +25,17 @@ A consensus proposal is prepared only when: (1) a concrete unsolved problem is i
 understood; (7) a reference implementation exists; (8) independent test vectors exist;
 (9) alternatives are compared; (10) limitations are documented; (11) a compelling use case is
 demonstrated; (12) the primitive is minimal.
+
+## Cycle 4 (in progress)
+Trace-level synthesis (EXP-027..031), lowering plus regtest (EXP-032), and an SMT cross-check
+(EXP-033). See `research/expressibility/protocol-synthesis.md`.
+
+Open items from cycle 4:
+- amount-uniform minimization, so that synthesized programs generalize (H24's schema part
+  failed);
+- transaction graphs beyond a single lineage;
+- negated hash atoms;
+- the literature checks listed in the novelty gate.
 
 ## Next cycle (priority order)
 1. Validate the atom vocabularies against an implementation: byte-level scripts for the L5
