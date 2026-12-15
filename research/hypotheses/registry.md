@@ -233,6 +233,114 @@ Pre-registered cell predictions (exact / safe+live):
   constant in `B` with INTRO64; for CTV `sweep_cold` safe+live needs 1 leaf.
 - **Falsify**: different growth class in the measured range `B ∈ {1,2,3}`.
 
+## Cycle 4 — trace-level (protocol) synthesis (registered 2026-12-15, before any EXP-027..033 code existed)
+
+**Trace model** (to be documented in `research/expressibility/protocol-synthesis.md`).
+- Initial state: one covenant coin, amount `A0`, created at height 0.
+- Each step spends one covenant coin at a height `h ≥` the previous step's height. Several steps
+  per block are allowed, including same-block chains.
+- A step is the cycle-3 spend context `Ctx` with `age = h − created`, `signers = {hot}` (the
+  adversary holds the hot key), `extra_in = 0`, ≤ 2 outputs, programs SELF / ANY / HOT, and data 0.
+- SELF outputs become new covenant coins created at `h`.
+- A step's withdrawal is `outflow = in − Σ SELF` (fees count as withdrawn).
+- Bounds: horizon `H` (heights `0..H−1`), at most `k` steps.
+- Two adversary models:
+  - *lineage* (≤ 1 SELF output per step, which is T8's `Lineage` hypothesis);
+  - *split* (any number of SELF outputs).
+- A program is a set of leaves over the cycle-3 atom vocabulary, with
+  `ages = heights = 0..H`. CTV is included, but its templates cannot name SELF (L3).
+
+**Specifications.**
+- `Window(W, L)`: in every window of `W` consecutive heights, total outflow ≤ L.
+- `Calendar(P, L)`: total outflow ≤ L in every period `[jP, (j+1)P)`.
+- Liveness: the given honest trace is accepted step by step.
+
+**Decision procedure** (Lemma R1 lifted to traces).
+- Every program that accepts an honest step contains the cone of one of that step's maximal
+  leaves (R1).
+- Trace safety is downward closed in the accepted step set.
+- So safe+live realizability holds iff some choice of maximal leaves for the honest steps is
+  trace-safe.
+- Outcome labels: found / none within bounds / impossibility via an independent theorem /
+  unknown or timeout.
+
+**Default parameters.** `D = 2`, `B = L = 1`, `A0 = 3`, `H = 8`, `k = 4`.
+- The honest Window trace withdraws `B` at heights `D, 2D, 3D` (2, 4, 6), each time to ANY,
+  keeping the rest in one SELF output.
+- Every "found" program is re-checked in a *sentinel* model: `H + 2D` and `k + 2`.
+
+### H23 — Trace checker correctness (EXP-027)
+- **Prediction.**
+  - Lineage model, program `P_T8 = sig(hot) ∧ older(D) ∧ INTRO64.outflow≤B`, every
+    `W ∈ {1, …, 2D+1}`: the maximum window outflow found by exhaustive search equals
+    `min(A0, B·⌈min(W, H−D)/D⌉)`. This is T8 plus a covering argument, capped by the funds and
+    the horizon.
+  - The window sums used by the checker agree with `temporal/windows.max_window_sum` on every
+    trace it explores.
+  - The checker agrees with an independently written naive trace oracle on every verdict in
+    EXP-028..031.
+- **Falsify**: any difference.
+
+### H24 — Rediscovering the sliding-window construction (EXP-028, lineage model)
+- **Prediction** for `Window(W = D, L = B)` with the honest trace above:
+  - **found** for every set that contains {CSV, CCV, TXHASH} or {CSV, INTRO64};
+  - **none within bounds** for E0 tapscript, E2 +CTV, E3 +TXHASH, E4 +CCV, E4 +CCV+CTV;
+  - **none within bounds** for {SIG, CLTV, CCV, TXHASH}: absolute-only locks let the adversary
+    delay a stage and catch up, as in T6a.
+- Each found program, after greedy minimization in the sentinel model, satisfies the T8 schema:
+  every leaf that permits outflow > 0 requires relative age ≥ D and enforces per-step
+  outflow ≤ B.
+- **Falsify**: any cell differs, or a minimized program does not meet the schema.
+
+### H25 — Fragmentation (EXP-030, split model)
+- **Prediction.**
+  - (a) The checker finds a Window(D, B) violation for the hand-written program
+    `sig(hot) ∧ older(D) ∧ INTRO64.outflow≤B`, which does not restrict the number of SELF
+    outputs. The violation is a T7/CE-style fragmentation.
+  - (b) With honest withdrawals to ANY: **none within bounds** for every set in H24's "found"
+    list. The vocabulary has no atom that forbids a second SELF output (no negation, see
+    `formal-model.md`). This is a statement about the model, which under-approximates TXHASH.
+  - (c) With honest withdrawals to the fixed program HOT: **found** for {CSV, CCV, TXHASH} and
+    {CSV, INTRO64}, because pinning the withdrawal destination serializes the lineage.
+- **Falsify**: (a) finds no violation, or (b) or (c) differ.
+
+### H26 — Calendar reset (EXP-029)
+- **Prediction.**
+  - `Calendar(P = D, L = B)` with the exact-reset honest trace (withdraw `B` at heights `P−1`
+    and `P`) is **none within bounds** for all ten cycle-3 primitive-set rows. The independent
+    theorem is C-cal: lower-bound locks are shift-closed (T6b).
+  - It is **found** when EXPIRY is added to {SIG, CLTV, CSV, INTRO64} and to
+    {SIG, CLTV, CSV, CCV, TXHASH}. These rows are hypothetical.
+  - The safety-only variant (honest trace `B` at `P, 2P, 3P`) is **found** with
+    {CSV, CCV, TXHASH} and {CSV, INTRO64} (`T8_calendar_safety`).
+- **Falsify**: any difference.
+
+### H27 — Minimal primitive sets for the window invariant (EXP-031, lineage model)
+- **Prediction.** Among the subsets of {SIG, CLTV, CSV, CTV, TXHASH, CCV, INTRO64, EXPIRY}, the
+  inclusion-minimal sets that realize `Window(D, B)` safe+live are exactly:
+  - {CSV, CCV, TXHASH};
+  - {CSV, INTRO64};
+  - {CLTV, EXPIRY, CCV, TXHASH};
+  - {CLTV, EXPIRY, INTRO64}.
+
+  SIG appears in none of them, because authorization is orthogonal to the window invariant.
+- **Falsify**: any other set of minimal sets.
+
+### H28 — Lowering of deployed-opcode leaves (EXP-032)
+- **Prediction.** Leaves over {`sig`, `older(n)`, `after(n)`} lowered to tapscript, at boundary
+  heights and sequences (n−1, n, n+1), give **0** accept/reject mismatches between the model and
+  an isolated regtest Bitcoin Core (mempool acceptance, then mining).
+- The address derived from our lowering equals Bitcoin Core's address for the equivalent
+  descriptor.
+- B'SST's reported conditions are recorded. No prediction is made for B'SST.
+- **Falsify**: any mismatch.
+
+### H29 — Independent SMT backend (EXP-033)
+- **Prediction.** For every program reported in EXP-027..031, a Z3 bounded encoding of the same
+  trace problem gives the same verdict (violation exists within `k` steps or not): **0**
+  disagreements.
+- **Falsify**: any disagreement.
+
 ## Amendments
 - 2026-12-14: EXP-005 bumped to v2 because a *check* (not an acceptance criterion) was
   mis-specified; H6 acceptance/falsification criteria are unchanged. See
