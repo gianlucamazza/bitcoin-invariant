@@ -155,6 +155,84 @@ Verdict vocabulary: *Open*, *Supported*, *Falsified*, *Inconclusive*, *Reformula
 - **Falsify** if static partition violates P1, or a policy achieves P4 with neither joint
   transactions nor conflicts while keeping 0 excess.
 
+## Cycle 3 — expressibility (registered 2026-12-15, before EXP-019..026 were run)
+
+Model for H15–H22: the finite spend-context model of `research/expressibility/formal-model.md`
+(`src/bitcoin_invariant/expressibility/`). A *program* is a set of taproot leaves, each a
+conjunction of assert-only atoms from a primitive family's vocabulary. *Exact realization*:
+accepted set = policy. *Safe+live*: accepted ⊆ policy and a fixed honest set `L` ⊆ accepted.
+Decision procedure: a context `c` is coverable iff the conjunction of all atoms true at `c` (with
+at most one CCV atom) is safe; this is complete **for the finite model and vocabulary**, so a
+negative answer is "none within bounds" — never a general impossibility unless a separate
+parametric proof is given in `separation-results.md`.
+
+### H14 — Lean verification (EXP-018) — *registered after execution*
+EXP-018 (Lean mechanization) was carried out before this entry was written; it is recorded here
+for completeness and is **not** a pre-registered test. Criteria (from the cycle-3 charter):
+no sorry/admit/custom axioms, axiom report, reproducible build, kernel replay, independent
+correspondence review. Outcome recorded in `research/experiments/EXP-018.md`.
+
+### H15 — Policy language semantics (EXP-019)
+- **Statement.** Each catalog policy has an executable semantics; an independently written
+  oracle (different code path) agrees on every context of the default universe; every honest set
+  `L` is non-empty and contained in its policy.
+- **Accept**: 0 disagreements, all `L ⊆ P`, all `P` non-empty and not universal.
+- **Falsify**: any disagreement.
+
+### H16 — Deployed Script baseline (EXP-020)
+- **Prediction.** E0 (SIG, CLTV, CSV) realizes exactly: `auth`, `auth_after`, `multisig`; and
+  nothing that depends on outputs or input count (`sweep_cold`, `vault`, `single_input`,
+  `conserve`, `spend_limit`, `rate_limit`, `state_step`, `attenuate`), neither exactly nor
+  safe+live; and not `expiry`.
+- **General backing** (to be proved on paper): E0 atoms are invariant under changes of outputs
+  and extra inputs; all non-EXPIRY atoms are monotone (upward closed) in height.
+- **Falsify**: any deviation from the prediction.
+
+### H17 — Capability matrix predictions (EXP-021)
+Pre-registered cell predictions (exact / safe+live):
+- `expiry`: only with EXPIRY. (all others: no / no)
+- CTV (E2): `vault`, `sweep_cold`, `single_input` safe+live yes, exact **no** (extra-input and
+  amount-split contexts); every SELF-dependent policy (`conserve`, `spend_limit`, `rate_limit`,
+  `state_step`, `attenuate`): no / no.
+- CCV (E4): `conserve`, `state_step`, `attenuate`, `sweep_cold` exact yes; `single_input` no / no;
+  `spend_limit`, `rate_limit`: no / no (agrees with `ccv-amount-review.md`).
+- CCV+TXHASH: `spend_limit`, `rate_limit` safe+live yes (exact-amount withdrawal leaves).
+- INTRO64 (and CATCSFS as modelled): every policy except `expiry` exact yes.
+- **Separations predicted**: CTV and CCV incomparable (`single_input` vs `conserve`).
+- **Falsify**: each cell independently; every mismatch is reported, none is silently re-labelled.
+
+### H18 — Minimal primitive sets (EXP-022)
+- **Prediction.** Minimal family sets (inclusion-minimal over {SIG, CLTV, CSV, CTV, TXHASH, CCV,
+  INTRO64, EXPIRY}) for exact `spend_limit`: {SIG, INTRO64} and {SIG, CCV, TXHASH}; for
+  `rate_limit` add CSV to each. No minimal set for `spend_limit` contains CTV.
+- **Falsify**: any other minimal set, or one of these failing.
+
+### H19 — Synthesis engine (EXP-023)
+- **Prediction.** CEGIS (start from 1 context, add counterexamples) reaches the same verdict as
+  the full decision procedure for every (policy, primitive set) cell, using < 10% of the universe
+  as examples on average. Every synthesized program re-checks as exact/safe+live on the full
+  universe.
+- **Falsify**: any verdict disagreement or failed re-check.
+
+### H20 — Separations (EXP-024)
+- **Prediction.** The finite model exhibits witnesses for: E0 ⊊ E2; E0 ⊊ E4; E2 ⊥ E4
+  (incomparable); E4 ⊊ E4+TXHASH; EXPIRY ⊥ all covenant families. For each, a parametric
+  (non-bounded) proof is written; separations without one are labelled *bounded*.
+- **Falsify**: a predicted witness not found.
+
+### H21 — Independent validation / generalization (EXP-025)
+- **Prediction.** Programs synthesized in the default universe are re-validated in a larger
+  universe (3 outputs, other amounts, more data values) against independently written policy
+  oracles. We expect **some** failures (finite-model artefacts, e.g. programs that bound only two
+  output indices); every failure is reported and classified.
+- **Accept** (engine soundness): every failure is explained by a universe parameter the program
+  was not synthesized for. **Falsify**: an unexplained failure.
+
+### H22 — Witness/size cost (EXP-026)
+- **Prediction.** Leaf count of exact `spend_limit` grows linearly in `B` with CCV+TXHASH and is
+  constant in `B` with INTRO64; for CTV `sweep_cold` safe+live needs 1 leaf.
+- **Falsify**: different growth class in the measured range `B ∈ {1,2,3}`.
+
 ## Amendments
 - 2026-12-14: EXP-005 bumped to v2 because a *check* (not an acceptance criterion) was
   mis-specified; H6 acceptance/falsification criteria are unchanged. See
