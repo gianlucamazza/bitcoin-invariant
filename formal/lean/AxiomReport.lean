@@ -34,3 +34,11 @@ open BitcoinInvariant BitcoinInvariant.Cycle2Draft
 -- Cycle-2 draft (Temporal.lean)
 #print axioms t8_window
 #print axioms t7_step_1x1
+-- Cycle 3 additions: executable bridge, sliding-window corollary, reviewer non-vacuity witnesses
+#print axioms admissibleB_iff
+#print axioms calendar_implies_sliding
+#print axioms BitcoinInvariant.Review.G6_adm
+#print axioms BitcoinInvariant.Review.G8_lin
+#print axioms BitcoinInvariant.Review.safe_holds
+#print axioms BitcoinInvariant.Review.ex7
+#print axioms BitcoinInvariant.Review.exE

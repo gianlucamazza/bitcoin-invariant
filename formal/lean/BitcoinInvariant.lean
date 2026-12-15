@@ -6,3 +6,5 @@ import BitcoinInvariant.RenewalCounterexamples
 import BitcoinInvariant.Escrow
 import BitcoinInvariant.Executable
 import BitcoinInvariant.Vectors
+import BitcoinInvariant.NonVacuity
+import BitcoinInvariant.CalSliding

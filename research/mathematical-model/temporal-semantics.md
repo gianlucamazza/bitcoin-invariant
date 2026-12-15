@@ -52,8 +52,11 @@ Write `W(I)` for total withdrawals in a set of heights `I`.
 
 **Theorem T6a (= original T6, correctly scoped).** *If a scheme's time conditions are absolute
 lower bounds only (CLTV / declared epochs / stored absolute timestamps), then any withdrawal
-sequence the scheme admits can be executed in a single block at the height of its last
-transaction.* By S3. Consequences unchanged: RB vests with unlimited carryover (C6a), and token
+sequence the scheme admits can be executed at a single height (that of its last
+transaction) *logically*, i.e. ignoring block capacity.* By S3. **Cycle-3 refinement:** physically,
+with at most `K` transactions per block, it fits in `⌈n/K⌉` consecutive blocks starting at that
+height (Lean `T6a_packing`); "a single block" holds only when `n ≤ K` (`one_block_needs_capacity`).
+Absolute locks here mean *earliest admissible height* (`nLockTime + 1` for height locks). Consequences unchanged: RB vests with unlimited carryover (C6a), and token
 buckets that refill from **absolute** timestamps do not bound bursts (C6b).
 *Status: formal proof.*
 
@@ -62,13 +65,18 @@ admissible withdrawal patterns of a lineage is closed under uniform shifts and s
 (S1, S2).* Therefore any guarantee a scheme can enforce for **all** admissible schedules must hold
 for every shifted copy of every admissible pattern. *Formal proof.*
 
-**Corollary C-cal (calendar alignment).** No scheme can simultaneously (i) guarantee
+**Corollary C-cal (calendar alignment; requires `D ≥ 2`, `B ≥ 1`, `k ≥ 1`).** No scheme can simultaneously (i) guarantee
 `W(period_k) ≤ B` for every calendar period `[kD, (k+1)D)` and (ii) admit, for every `k`, the pattern
 "`B` in the last block of period `k`, `B` in the first block of period `k+1`". *Proof.* By (ii), `B` at
 `(k+1)D − 1` followed by `B` at `(k+1)D` is admissible. By T6b, its shift by one block is
 admissible, and it puts `2B` inside period `k+1`, contradicting (i). ∎ *Formal proof.*
 So calendar-aligned "reset" semantics are not enforceable; the enforceable notion is a
 **sliding-window (arrival-curve)** limit, which is shift-invariant by definition.
+*Cycle 3:* mechanically verified as Lean `C_cal` (with `D ≥ 2`, `B ≥ 1`; without them it is false:
+for `D = 1` every period is one block). For lock-only schemes a calendar-period bound implies the
+same bound on every sliding window (Lean `calendar_implies_sliding`, contributed by the
+independent review). Scope: C-cal and T6b assume validity depends only on locks; race-based
+pseudo-deadlines (e.g. a counterparty's presigned CLTV sweep) are outside the model.
 
 **Theorem T8 (sliding-window enforceability; spacing).** *A single serialized lineage in which
 every withdrawal (i) spends the unique live state UTXO, (ii) withdraws `≤ B`, (iii) requires that
@@ -129,4 +137,5 @@ amount bound — amount introspection, which no Bitcoin BIP currently provides
 With 512-second granularity relative locks, elapsed *median-time-past* replaces block counts. MTP
 is non-decreasing but controlled by miner timestamps within consensus bounds; T8 then holds for MTP
 intervals, and wall-clock periods only up to timestamp skew (honest-miner assumption `[ECON]`).
-*Status: not formalized; open.*
+*Status (cycle 3):* the MTP-interval bound is mechanically verified (Lean `T8_mtp`, bound in MTP
+units, no monotonicity of MTP assumed). The wall-clock statement is not formalized.

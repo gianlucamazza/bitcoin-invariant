@@ -1,11 +1,10 @@
 /-
   Bitcoin Invariant — Lean 4 drafts for cycle-2 temporal results.
 
-  STATUS: NOT MACHINE-CHECKED. No Lean toolchain was available in the cycle-2 environment
-  (installing `elan` was blocked pending the project owner's approval). These files use only
-  core Lean 4 (no Mathlib) and the `omega` decision procedure, so that they can be checked with
-  `lean formal/lean/Temporal.lean` once a toolchain is installed. Until then they are
-  *statements with proof attempts*, not evidence.
+  STATUS (cycle 3): machine-checked with Lean 4.37.0 (`make lean`). In cycle 2 these drafts were
+  written without a toolchain and were not evidence; cycle 3 needed one fix (a non-existent core
+  lemma name replaced by `omega`) before they checked. The general developments that supersede
+  them are in `BitcoinInvariant/` (see SPEC.md).
 -/
 
 namespace BitcoinInvariant.Cycle2Draft

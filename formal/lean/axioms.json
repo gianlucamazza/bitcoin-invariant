@@ -4,8 +4,8 @@
     "Quot.sound",
     "propext"
   ],
-  "count": 28,
-  "expected": 28,
+  "count": 35,
+  "expected": 35,
   "ok": true,
   "theorems": {
     "C_cal": [
@@ -19,6 +19,31 @@
       "propext"
     ],
     "Cycle2Draft.t8_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.G6_adm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.G8_lin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.ex7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.exE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.safe_holds": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -94,6 +119,15 @@
       "propext"
     ],
     "T8prime_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleB_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "calendar_implies_sliding": [
       "Classical.choice",
       "Quot.sound",
       "propext"
